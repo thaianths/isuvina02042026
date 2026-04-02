@@ -1,0 +1,58 @@
+﻿@model IEnumerable<IsuVina.Models.Category>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container">
+    <div class="row">
+        <p style="margin-top:30px">
+            @*@Html.ActionLink("Create New", "Create")*@
+        </p>
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.NameVN)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NameEn)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.NameKorean)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NameVN)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NameEn)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.NameKorean)
+                    </td>
+                    <td>
+                        @*@Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+                            @Html.ActionLink("Details", "Details", new { id = item.Id }) |
+                            @Html.ActionLink("Delete", "Delete", new { id = item.Id })*@
+                        <a href="#">Create</a> |
+                        <a href="#">Edit</a> |
+                        <a href="#">Details</a> |
+                        <a href="#">Delete</a>
+                    </td>
+                </tr>
+            }
+
+        </table>
+    </div>
+</div>
+
+
+
+
+

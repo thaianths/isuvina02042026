@@ -1,0 +1,520 @@
+﻿<style>
+
+    .accordion {
+        display: block;
+        position: relative;
+        color: #000;
+        text-align: left;
+        padding: 12px 12px;
+        border: 0;
+        font-size: 20px;
+        font-family: 'pretendard', _sans-serif;
+        font-stretch: semi-expanded;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding-left: 30px;
+        background-color: #eee
+    }
+
+        .accordion a {
+            font-family: 'pretendard', _sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 7px 0;
+            font-size: 18px;
+            font-weight: 400;
+            padding-left: 40px;
+            color: #969696;
+            display: block;
+        }
+
+    .panel {
+        padding: 0 18px;
+        display: none;
+        background-color: #f2f2f2;
+        overflow: hidden;
+    }
+
+        .panel a {
+            display: block;
+            background-color: inherit;
+            color: black;
+            padding-top: 12px;
+            padding-left: 16px;
+            width: 100%;
+            border: none;
+            outline: none;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 17px;
+            text-decoration: none;
+        }
+
+        .panel .panela {
+            font-family: 'pretendard', _sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 7px 0;
+            font-size: 18px;
+            font-weight: 400;
+            padding-left: 40px;
+            color: #969696;
+            display: block;
+        }
+
+    .overlay {
+        height: 100%;
+        width: 85%;
+        display: none;
+        position: fixed;
+        z-index: 1;
+        top: 0;
+        right: 0;
+        background-color: #eee;
+    }
+
+    .overlay-content {
+        position: absolute;
+        top: 80px;
+        width: 100%;
+        text-align: center;
+        /*            margin-top: 30px;
+    */
+    }
+
+    .overlay a {
+        padding: 8px;
+        text-decoration: none;
+        font-size: 36px;
+        color: #818181;
+        display: block;
+        transition: 0.3s;
+    }
+
+        .overlay a:hover, .overlay a:focus {
+            color: #f1f1f1;
+        }
+
+    .overlay .closebtn {
+        position: absolute;
+        top: 15px;
+        left: 20px !important;
+        font-size: 40px;
+    }
+
+    #openNav1 {
+        display: none;
+    }
+
+    #myNav {
+        display: none;
+    }
+
+    #panel2 a {
+        font-family: 'pretendard', _sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 7px 0;
+        font-size: 18px;
+        font-weight: 400;
+        padding-left: 40px;
+        color: #969696;
+        display: block;
+    }
+
+    #panel3 a {
+        font-family: 'pretendard', _sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 7px 0;
+        font-size: 18px;
+        font-weight: 400;
+        padding-left: 40px;
+        color: #969696;
+        display: block;
+    }
+
+
+
+
+
+
+
+</style>
+
+<div id="myNav" class="overlay" style="z-index:300!important;position:fixed;">
+
+    <a href="javascript:void(0)" style="background-color:#eee" class="closebtn" onclick="closeNav()">&times;</a>
+    <input type="hidden" id="langChange" value="">
+
+
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+
+        <a id="kolang" onclick="changeLang('ko')" style="background-color: #eee; position: absolute; top: 30px; right: 110px !important;  font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400;cursor:pointer ">KOR</a>
+
+        <a id="enlang" style=" cursor: pointer; position: absolute; top: 30px; right: 60px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; color: green; background-color: #eee" onclick="changeLang('en')"><b>ENG</b></a>
+
+        <a id="vnlang" style="cursor: pointer; background-color: #eee; position: absolute; top: 30px; right: 20px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; " onclick="changeLang('vn')">VIE</a>
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+
+    {
+
+        <a id="kolang" onclick="changeLang('ko')" style="background-color: #eee;color:green; position: absolute; top: 30px; right: 110px !important;  font-weight: 600; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400;cursor:pointer "><b>KOR</b></a>
+
+        <a id="enlang" style=" cursor: pointer; position: absolute; top: 30px; right: 60px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; background-color: #eee " onclick="changeLang('en')">ENG</a>
+
+        <a id="vnlang" style="cursor: pointer; background-color: #eee; position: absolute; top: 30px; right: 20px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; " onclick="changeLang('vn')">VIE</a>
+
+    }
+    else
+    {
+        <a id="kolang" onclick="changeLang('ko')" style="background-color: #eee; position: absolute; top: 30px; right: 110px !important;  font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400;cursor:pointer ">KOR</a>
+
+        <a id="enlang" style=" cursor: pointer; position: absolute; top: 30px; right: 60px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; background-color: #eee " onclick="changeLang('en')">ENG</a>
+
+        <a id="vnlang" style="cursor: pointer; background-color: #eee;color:green; position: absolute; top: 30px; right: 20px !important; font-weight: 600;  font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; " onclick="changeLang('vn')"><b>VIE</b></a>
+    }
+
+
+    @*//menuEn*@
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+        ViewBag.panelEnglish = "display:block";
+        ViewBag.panelKorean = "display:none";
+        ViewBag.panelVietNamese = "display:none";
+        @Html.Partial("_MenuEn")
+        @Html.Partial("_MenuKo")
+        @Html.Partial("_MenuVn")
+
+    }
+    @*menuKo*@
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+
+    {
+
+        ViewBag.panelEnglish = "display:none";
+        ViewBag.panelKorean = "display:block";
+        ViewBag.panelVietNamese = "display:none";
+        @Html.Partial("_MenuEn")
+        @Html.Partial("_MenuKo")
+        @Html.Partial("_MenuVn")
+
+    }
+    @*menuVn*@
+    else
+    {
+
+        ViewBag.panelEnglish = "display:none";
+        ViewBag.panelKorean = "display:none";
+        ViewBag.panelVietNamese = "display:block";
+        @Html.Partial("_MenuEn")
+        @Html.Partial("_MenuKo")
+        @Html.Partial("_MenuVn")
+
+
+
+    }
+
+
+
+
+</div>
+<div id="openNav1" style="display:none;z-index:200">
+    <a href="~/Home/Index" style="float: left;margin-top:7px!important; margin-left: 10px; font-size: 20px; font-family: 'pretendard', _sans-serif; color: white; font-weight: 800; text-transform: uppercase; "> SEOHEUNG</a>
+    <span onclick="openNav()" style="float:right;margin-right:10px"> &#9776;</span>
+</div>
+<script>
+   @*document.getElementById("langChange").value = '@Session["lang"]';*@
+  function ChangeColor(para) {
+  }
+  var acc = document.getElementsByClassName("accordion");
+  var i;
+  for (i = 0; i < acc.length; i++) {
+      acc[i].addEventListener("click", function () {
+
+          var panel = this.nextElementSibling;
+          if (panel.style.display === "block") {
+              panel.style.display = "none";
+          } else {
+              panel.style.display = "block";
+          }
+      });
+  }
+  function changeContent() {
+      //document.getElementById("panel1").style.display = "block";
+
+      var langValue = document.getElementById('langChange').value;
+      var pal1 = document.getElementById('panel1');
+      var pal2 = document.getElementById('panel2');
+      var pal3 = document.getElementById('panel3');
+      //pal1.style.display = "block";/Home/Overview
+      switch (langValue) {
+          case "en":
+              //pal1.innerHTML = '<a  href="/Home/Overview"  class="panela">Overview</a><a  href="/Home/Vision"   class="panela" > Vision</a ><a  href="/Home/Contact"   class="panela" > Contact</a>'
+              //pal2.innerHTML = '<li><a href="/Home/MRO" title="" style="text-align:left">MRO</a></li ><li><a href="/Home/Construction" title="" style="text-align:left">Construction</a></li><li><a href="/Home/Print3D" title="" style="text-align:left">3D Print</a></li>'
+              //pal3.innerHTML = '<a href="/Home/Category/1?SubId1=20" style="text-align:left">Factory Supplies</a><a href = "/Home/Category/2?SubId1=27" style = "text-align:left" > Office Supplies </a ><a href="/Home/Category/3?SubId1=32" style="text-align:left">Service</a><a href="/Home/Category/4?SubId1=27" style="text-align:left">Packaging</a><a href="/Home/Category/5?SubId1=28" style="text-align:left">Medical</a><a href="/Home/Category/6?SubId1=29" style="text-align:left">Promotion</a><a href="/Home/Category/7?SubId1=30" style="text-align:left">Raw Material</a><a href="/Home/Category/8?SubId1=31" style="text-align:left">Spare Part</a>'
+              break;
+          case "ko":
+              //pal1.innerHTML = '<a href="/Home/Overview"   class="panela">개요</a> <a href="/Home/Vision"  class="panela" > 비전</a ><a href="/Home/Contact" class="panela">연락하다</a>'
+              //pal2.innerHTML = '<li> <a ref="~/Home/MRO" title="" style="text-align:left">MRO</a></li><li><a href="/Home/Construction" title="" style="text-align:left">혁신</a></li><li><a href="/Home/Print3D" style="text-align:left">3D </a></li>'
+              //pal3.innerHTML = '<a href="/Home/Category/1?SubId1=20" style="text-align:left">공장 공급품</a>    <a href = "/Home/Category/2?SubId1=27" style = "text-align:left" > 사무용품 장비</a><a href="/Home/Category/3?SubId1=32" style="text-align:left">서비스</a><a href="/Home/Category/4?SubId1=27" style="text-align:left">포장</a> <a href="/Home/Category/5?SubId1=28" style="text-align:left">의료</a><a href="/Home/Category/6?SubId1=29" style="text-align:left">홍보</a> <a href="/Home/Category/7?SubId1=30" style="text-align:left">원자재</a><a href="/Home/Category/8?SubId1=31" style="text-align:left">예비 부품</a>'
+              break;
+          case "vn":
+              //pal1.innerHTML = '<a href="/Home/Overview" class="panela">Tổng quan</a> <a href="/Home/Vision" class="panela" > Tầm nhìn</a ><a href="/Home/Contact" class="panela">Liên hệ</a>'
+              //pal2.innerHTML = '<li><a ref="~/Home/MRO" title="" style="text-align:left">MRO</a></li><li> <a href="/Home/Construction" title="" style="text-align:left">Xây dựng</a></li ><li><a href="/Home/Print3D" title="" style="text-align:left">In 3D</a></li>'
+              //pal3.innerHTML = '<a href="/Home/Category/1?SubId1=20" style="text-align:left">Vật tư nhà máy</a><a href = "~/Home/Category/2?SubId1=27" style = "text-align:left" > Vật tư văn phòng</a ><a href="/Home/Category/3?SubId1=32" style="text-align:left">Dịch vụ</a> <a href="/Home/Category/4?SubId1=27" style="text-align:left">Bao bì</a><a href="/Home/Category/5?SubId1=28" style="text-align:left">Y tế</a> <a href="/Home/Category/6?SubId1=29" style="text-align:left">Khuyến mại</a><a href="/Home/Category/7?SubId1=30" style="text-align:left">Nguyên liệu thô</a><a href="/Home/Category/8?SubId1=31" style="text-align:left">Phụ tùng</a>'
+              break;
+
+      }
+
+  }
+  function changeLang1() {
+
+  }
+  function changeLang(para) {
+      var pal1 = document.getElementById('panel1');
+      pal1.style.display = "none";
+
+      var pal2 = document.getElementById('panel2');
+      pal2.style.display = "none"
+
+      var pal3 = document.getElementById('panel3');
+      pal3.style.display = "none"
+
+
+
+      var palEnglish = document.getElementById('panelEnglish');
+      palEnglish.style.display = "none";
+      var palKorean = document.getElementById('panelKorean');
+      palKorean.style.display = "none";
+      var palVietNamese = document.getElementById('panelVietNamese');
+      palVietNamese.style.display = "none";
+
+      switch (para) {
+          case "en":
+              document.getElementById("enlang").style.color = "green";
+              document.getElementById("enlang").style.fontWeight = 'bold';
+              palVietNamese.style.display = "none";
+              palKorean.style.display = "none";
+              palEnglish.style.display = "block";
+              break;
+          case "ko":
+              document.getElementById("kolang").style.color = "green";
+              document.getElementById("kolang").style.fontWeight = 'bold';
+              palVietNamese.style.display = "none";
+              palKorean.style.display = "block";
+              palEnglish.style.display = "none";
+
+              break;
+          case "vn":
+              document.getElementById("vnlang").style.color = "green";
+              document.getElementById("vnlang").style.fontWeight = 'bold';
+              palVietNamese.style.display = "block";
+              palKorean.style.display = "none";
+              palEnglish.style.display = "none";
+
+
+
+              break;
+      }
+
+      document.getElementById('langChange').value = para;
+
+      document.getElementById("kolang").style.color = "black";
+      document.getElementById("kolang").style.fontWeight = 'normal';
+      document.getElementById("vnlang").style.color = "black";
+      document.getElementById("vnlang").style.fontWeight = 'normal';
+      document.getElementById("enlang").style.color = "black";
+      document.getElementById("enlang").style.fontWeight = 'normal';
+
+      switch (para) {
+          case "en":
+              document.getElementById("enlang").style.color = "green";
+              document.getElementById("enlang").style.fontWeight = 'bold';
+
+              break;
+          case "ko":
+              document.getElementById("kolang").style.color = "green";
+              document.getElementById("kolang").style.fontWeight = 'bold';
+              break;
+          case "vn":
+              document.getElementById("vnlang").style.color = "green";
+              document.getElementById("vnlang").style.fontWeight = 'bold';
+              break;
+      }
+      $.ajax({
+          type: 'GET',
+          cache: false,
+          url: '/Home/changeLang/',
+          data: { lang: para },
+          error: function () {
+          },
+          success: function (result) {
+
+          },
+          error: function (responce) { alert("error") }
+      });
+
+    }
+
+  function openNav() {
+  document.getElementById("myNav").style.display = "block";
+
+  }
+  function closeNav() {
+        document.getElementById("myNav").style.display = "none";
+        //document.getElementById("enlang").style.backgroundColor = "#eee";
+        //document.getElementById("kolang").style.backgroundColor = "#eee";
+        //document.getElementById("vnlang").style.backgroundColor = "#eee";
+
+    }
+  function openMenuMobile() {
+            document.getElementById("sectionMobile").style.display = "block";
+        }
+  function closeMenuMobile() {
+            document.getElementById("sectionMobile").style.width = "0%";
+        }
+  function myFunction1() {
+            document.getElementById("end").style.display = "block";
+            document.getElementById("dropdown_content1").style.display = "block";
+            document.getElementById("dropdown_content2").style.display = "block";
+            document.getElementById("dropdown_content3").style.display = "block";
+
+        }
+  function myFunction3() {
+            document.getElementById("end").style.display = "none";
+            document.getElementById("dropdown_content1").style.display = "none";
+            document.getElementById("dropdown_content2").style.display = "none";
+            document.getElementById("dropdown_content3").style.display = "none";
+
+        }
+  function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+  function myLang() {
+  var CheckSession = '@Session["lang"]';
+            var element;
+            element = document.getElementById("EnLanguage");
+            if (element.style.display == "none") {
+                element.style.display = "block";
+            }
+            else if (CheckSession != "en") {
+                element.classList.toggle("myEnLanguage");
+            }
+
+            //
+             element = document.getElementById("VnLanguage");
+            if (element.style.display == "none") {
+                element.style.display = "block";
+
+            }
+            else if (CheckSession != "vn") {
+                element.classList.toggle("myVnLanguage");
+
+            }
+
+            element = document.getElementById("KoLanguage");
+            if (element.style.display == "none") {
+                element.style.display = "block";
+
+            }
+            else if (CheckSession != "ko") {
+                element.classList.toggle("myKoLanguage");
+
+            }
+
+
+        }
+  function loadLang() {
+        var CheckSession = '@Session["lang"]';
+
+    //var element_En = document.getElementById("EnLanguage");
+    //var element_Ko = document.getElementById("KoLanguage");
+    //var element_Vn = document.getElementById("VnLanguage");
+    //element_En.style.display = "none";
+    //element_Ko.style.display = "none";
+    //element_Vn.style.display = "none";
+    alert(CheckSession);
+    if (CheckSession == "en") {
+        var element = document.getElementById("Enlanguage");
+        element.style.display = "block";
+        //element_Vn.style.display = "none";
+        //element_En.style.display = "none";
+        alert(CheckSession);
+    }
+    if (CheckSession == "ko") {
+        var element = document.getElementById("KoLanguage");
+        element.style.display = "block";
+        //element_Vn.style.display = "none";
+        //element_En.style.display = "none";
+        alert(CheckSession);
+
+    }
+
+    if (CheckSession == "vn") {
+        var element = document.getElementById("Vnlanguage");
+        element.style.display = "block";
+        //element_Vn.style.display = "none";
+        //element_En.style.display = "none";
+
+    }
+
+    //if (CheckSession.includes("en")) {
+    //    element_En.style.display = "block";
+    //    element_Vn.style.display = "none";
+    //    element_Ko.style.display = "none";
+    //}
+
+    //if (CheckSession.includes("vn")) {
+    //    element_Vn.style.display = "block";
+    //    element_En.style.display = "none";
+    //    element_Ko.style.display = "none";
+    //}
+
+    //switch (CheckSession) {
+    //    case "en":
+    //        element_En.style.display = "block";
+    //        break;
+    //    case "ko":
+    //        element_Ko.style.display = "block";
+    //        break;
+    //    case "vn":
+    //        element_Vn.style.display = "block";
+    //        break;
+
+
+    //}
+        }
+  window.onload = function () {
+            document.getElementById('preloader').classList.add('hidden');
+            document.getElementById('content').style.display = 'block';
+        };
+
+
+</script>
+   
+    <div class="dropdown">
+        <button class="dropbtn">Dropdown</button>
+        <div class="dropdown-content">
+            <a href="#">Link 1</a>
+            <a href="#">Link 2</a>
+            <a href="#">Link 3</a>
+        </div>
+    </div>
+
+   
+
+</body>
+</html>
+

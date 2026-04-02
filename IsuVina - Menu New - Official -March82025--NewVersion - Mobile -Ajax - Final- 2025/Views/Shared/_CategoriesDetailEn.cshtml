@@ -1,0 +1,51 @@
+﻿
+<style>
+    .sidebar-widget.brands ul li a, .sidebar-widget.category ul li a {
+        color: #0f005f !important;
+    }
+
+</style>
+
+<div class="sidebar-widget category">
+    <h2 class="title">
+        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+        {
+            <span style=" color: #0f005f !important; ">Category</span>
+
+        }
+        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+        {
+             <span style=" color: #0f005f !important; ">범주</span>
+
+
+        }
+        else
+        {
+            <span style=" color: #0f005f !important; ">Thể loại</span>
+
+
+        }
+    </h2>
+    <ul>
+        <!--<li><a href="~/Home/Category/2">Grinding/Cutting equipment</a><span></span></li>-->
+        @*<li><a href="~/Home/Category/2">Grinding/Cutting equipment & Parts</a><span></span></li>*@
+        <!--<li><a href="~/Home/Category/1">Welding equipment</a><span></span></li>
+    <li><a href="~/Home/Category/4">Hydraulic & Pneumatic</a><span></span></li>
+    <li><a href="~/Home/Category/3">Machine & Parts</a><span></span></li>
+    <li><a href="~/Home/Category/7">Filter</a><span></span></li>
+    <li><a href="~/Home/Category/7">Motor/Pump</a><span></span></li>
+    <li><a href="~/Home/Category/5">Pipe/Valve/Steel</a><span></span></li>
+    <li><a href="~/Home/Category/6">Bearing</a><span></span></li>
+    <li><a href="~/Home/Category/6">Fastener</a><span></span></li>
+    <li><a href="~/Home/Category/6">Electric heating appliance</a><span></span></li>
+    <li><a href="~/Home/Category/6">Electric / Control system</a><span></span></li>-->
+
+        @foreach (var p in (IEnumerable<IsuVina.Models.Category>)ViewBag.Categories)
+        {
+            <li><a href="~/Home/Category/@p.MaterialGroupId?SubId1=@p.Id"> @p.NameEn</a><ul></ul></li>
+             
+        }
+
+    </ul>
+</div>

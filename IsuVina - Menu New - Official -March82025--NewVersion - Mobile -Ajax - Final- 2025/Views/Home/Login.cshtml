@@ -1,0 +1,341 @@
+﻿
+
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<head>
+    <title>Isuvina</title>
+</head>
+
+@Html.Partial("_HeaderFont")
+
+@using (Html.BeginForm("Login", "Home", FormMethod.Post))
+{
+
+    @Html.AntiForgeryToken()
+
+    <!-- Breadcrumb End -->
+    <!-- Login Start -->
+    <div class="login" data-aos="fade-left" style="padding-top:100px!important">
+        <div class="breadcrumb-wrap">
+            <div class="container">
+                <ul class="breadcrumb" style="margin-bottom:10px">
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <li class="breadcrumb-item"><a href="#">Isuvina</a></li>
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">User</a></li>
+                        <li class="breadcrumb-item active" style="background-color:transparent!important">Login</li>
+
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <li class="breadcrumb-item"><a href="#">Isuvina</a></li>
+                        <li class="breadcrumb-item"><a href="#">집</a></li>
+                        <li class="breadcrumb-item"><a href="#">사용자</a></li>
+                        <li class="breadcrumb-item active" style="background-color:transparent!important">로그인</li>
+
+
+                    }
+                    else
+                    {
+                        <li class="breadcrumb-item"><a href="#">Isuvina</a></li>
+                        <li class="breadcrumb-item"><a href="#">Trang chủ</a></li>
+                        <li class="breadcrumb-item"><a href="#">Người dùng</a></li>
+                        <li class="breadcrumb-item active" style="background-color:transparent!important">Đăng &nbsp; nhập</li>
+
+
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="container">
+            <div class="section-header">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <h3 style="color: #0f005f !important;">User Registration & Login</h3>
+                    <p>
+                        User Registration & Login allow you to create login account .Please register an account to access other features of our IsuVina website. Thank you very much.
+                    </p>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <h3 style="color: #0f005f !important;">사용자 등록 및 로그인</h3>
+                    <p>
+                        사용자 등록 및 로그인을 통해 로그인 계정을 만들 수 있습니다. IsuVina 웹사이트의 다른 기능에 액세스하려면 계정을 등록하십시오. 매우 감사합니다
+                    </p>
+
+                }
+                else
+                {
+                    <h3 style="color: #0f005f !important;">Đăng ký và đăng nhập người dùng</h3>
+                    <p>
+                        Đăng ký & Đăng nhập Người dùng cho phép bạn tạo tài khoản đăng nhập. Vui lòng đăng ký tài khoản để truy cập các tính năng khác của trang web IsuVina của chúng
+
+
+
+
+
+
+
+
+
+
+                        tôi. Cảm ơn rất nhiều.
+                    </p>
+
+                }
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="login-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <label>
+                                        User name
+                                    </label>
+                                    <input id="user" name="user" class="form-control" type="text" placeholder="Usename">
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <label>사용자 이름</label>
+                                    <input id="user" name="user" class="form-control" type="text" placeholder="사용자 이름">
+
+
+                                }
+                                else
+                                {
+                                    <label>Tên người dùng</label>
+                                    <input id="user" name="user" class="form-control" type="text" placeholder="Tên đăng nhập">
+
+                                }
+
+                            </div>
+                            <div class="col-md-6">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <label>Password</label>
+                                    <input id="password" name="password" class="form-control" type="password" placeholder="Password">
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <label>비밀번호</label>
+                                    <input id="password" name="password" class="form-control" type="password" placeholder="비밀번호">
+
+
+                                }
+                                else
+                                {
+                                    <label>Mật khẩu</label>
+                                    <input id="password" name="password" class="form-control" type="password" placeholder="Mật khẩu">
+
+                                }
+                            </div>
+                            <div class="col-md-12">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="newaccount">
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <label class="custom-control-label" for="newaccount">Keep me signed in</label>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <label class="custom-control-label" for="newaccount">로그인 상태 유지</label>
+
+
+                                    }
+                                    else
+                                    {
+                                        <label class="custom-control-label" for="newaccount">Nhớ đăng nhập</label>
+
+                                    }
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <button style="background-color: #0f005f !important; color: white ">Submit</button>
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <button class="btn btn-dark" style="background-color: #0f005f !important; color: white ">제출하다</button>
+
+
+                                }
+                                else
+                                {
+                                    <button class="btn btn-dark" style="background-color: #0f005f !important; color: white ">Đăng  &nbsp; nhập</button>
+
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="register-form">
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <label>Full Name</label>
+                                    <input class="form-control" type="text" placeholder="Full Name">
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <label>이름</label>
+                                    <input class="form-control" type="text" placeholder="성명">
+
+
+
+                                }
+                                else
+                                {
+                                    <label>Họ tên</label>
+                                    <input class="form-control" type="text" placeholder="Họ tên">
+
+
+                                }
+                            </div>
+                            <div class="col-md-6">
+
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <label>Register</label>
+                                    <input id="MailSubject" class="form-control" type="text" placeholder="Register">
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <label>등록하다</label>
+
+                                    <input id="MailSubject" class="form-control" type="text" placeholder="등록하다">
+
+                                }
+                                else
+                                {
+                                    <label>Đăng kí</label>
+                                    <input id="MailSubject" class="form-control" type="text" placeholder="Đăng kí">
+
+                                }
+                            </div>
+                            <div class="col-md-6">
+
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <label>E-mail</label>
+                                    <input id="MailAddress" class="form-control" type="text" placeholder="E-mail">
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <label>이메일</label>
+
+                                    <input id="MailAddress" class="form-control" type="text" placeholder="이메일">
+
+                                }
+                                else
+                                {
+                                    <label>Thư điện tử</label>
+                                    <input id="MailAddress" class="form-control" type="text" placeholder="Thư điện tử">
+
+                                }
+                            </div>
+                            <div class="col-md-6">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <label>Mobile No</label>
+                                    <input id="MailBody" class="form-control" type="text" placeholder="Mobile No">
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <label>모바일 번호</label>
+
+                                    <input id="MailBody" class="form-control" type="text" placeholder="모바일 번호">
+
+                                }
+                                else
+                                {
+                                    <label>Số điện thoại</label>
+                                    <input id="MailBody" class="form-control" type="text" placeholder="Số điện thoại">
+
+                                }
+                            </div>
+                            <div class="col-md-12">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    @*<button class="btn">Submit</button>*@
+                                    <button class="btn btn-dark" style="background-color: #0f005f !important; color: white " onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value " type="button">Submit</button>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    @*<button class="btn">제출하다</button>*@
+                                    <button class="btn btn-dark" style="background-color: #0f005f !important; color: white " onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value " type="button">제출하다</button>
+
+
+                                }
+                                else
+                                {
+                                    @*<button type="button" class="btn">Đăng ký</button>*@
+                                    <button class="btn btn-dark" style="background-color: #0f005f !important; color: white " onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value " type="button">Đăng &nbsp; ký</button>
+
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @Html.Partial("_Error")
+}
+
+<script>
+    var myJsVariable = '@ViewBag.Error'
+    if (myJsVariable=='T')
+        $("#Error").modal('show');
+            /*  alert("Authentication fails")*/
+
+
+</script>
+
+@Html.Partial("_FooterJquery")
+
+<script src="~/Content/SubPages/lib/easing/easing.min.js"></script>
+<script src="~/Content/SubPages/lib/typed/typed.min.js"></script>
+<script src="~/Content/SubPages/lib/waypoints/waypoints.min.js"></script>
+<script src="~/Content/SubPages/lib/counterup/counterup.min.js"></script>
+<script src="~/Content/SubPages/lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="~/Content/SubPages/lib/isotope/isotope.pkgd.min.js"></script>
+<script src="~/Content/SubPages/lib/lightbox/js/lightbox.min.js"></script>
+<script src="~/Content/SubPages/lib/wow/wow.min.js"></script>
+<script src="~/Content/SubPages/js/main.js"></script>
+
+
+

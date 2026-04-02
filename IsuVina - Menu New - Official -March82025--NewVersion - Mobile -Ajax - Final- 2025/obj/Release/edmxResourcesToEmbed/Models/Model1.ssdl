@@ -1,0 +1,250 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="isuVinaModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="AspNetRoles">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="AspNetUserClaims">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ClaimType" Type="nvarchar" MaxLength="50" />
+    <Property Name="ClaimValue" Type="nvarchar" MaxLength="50" />
+    <Property Name="User_Id" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="AspNetUserLogins">
+    <Key>
+      <PropertyRef Name="UserId" />
+      <PropertyRef Name="LoginProvider" />
+      <PropertyRef Name="ProviderKey" />
+    </Key>
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="LoginProvider" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ProviderKey" Type="nvarchar" MaxLength="50" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetUserRoles">
+    <Key>
+      <PropertyRef Name="UserId" />
+      <PropertyRef Name="RoleId" />
+    </Key>
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="RoleId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetUsers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserName" Type="nvarchar" MaxLength="50" />
+    <Property Name="PasswordHash" Type="nvarchar" MaxLength="50" />
+    <Property Name="SecurityHash" Type="nvarchar" MaxLength="50" />
+    <Property Name="SecurityStamp" Type="nvarchar" MaxLength="50" />
+    <Property Name="Discriminator" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Categories">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NameVN" Type="nvarchar" MaxLength="50" />
+    <Property Name="NameEn" Type="nvarchar" MaxLength="50" />
+    <Property Name="NameKorean" Type="nvarchar" MaxLength="50" />
+    <Property Name="MaterialGroupId" Type="int" />
+    <Property Name="SourceGroupValue" Type="int" />
+    <Property Name="Note" Type="nchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="Customer">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Password" Type="nvarchar" MaxLength="50" />
+    <Property Name="Fullname" Type="nvarchar" MaxLength="50" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="Photo" Type="nvarchar" MaxLength="50" />
+    <Property Name="Activated" Type="bit" />
+    <Property Name="user" Type="nvarchar" MaxLength="50" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="50" />
+    <Property Name="Address" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Material_Group">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="MaterialGroupNameNameEn" Type="nvarchar" MaxLength="50" />
+    <Property Name="MaterialGroupNameNameKo" Type="nvarchar" MaxLength="50" />
+    <Property Name="MaterialGroupNameNameVn" Type="nvarchar" MaxLength="50" />
+    <Property Name="MaterialGroup" Type="int" />
+    <Property Name="Note" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Order">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CustomerId" Type="nvarchar" MaxLength="50" />
+    <Property Name="OrderDate" Type="datetime" />
+    <Property Name="RequireDate" Type="datetime" />
+    <Property Name="Receiver" Type="nvarchar" MaxLength="50" />
+    <Property Name="Address" Type="nvarchar" MaxLength="50" />
+    <Property Name="Description" Type="nvarchar" MaxLength="50" />
+    <Property Name="Amount" Type="float" />
+  </EntityType>
+  <EntityType Name="Order_Detail">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="OrderId" Type="int" />
+    <Property Name="ProductId" Type="int" />
+    <Property Name="UnitPrice" Type="float" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="Discount" Type="float" />
+  </EntityType>
+  <EntityType Name="Partners">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="PartnersName" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="NameVn" Type="nvarchar" MaxLength="50" />
+    <Property Name="UnitBrief" Type="nvarchar" MaxLength="50" />
+    <Property Name="UnitPrice" Type="float" />
+    <Property Name="Image" Type="nvarchar(max)" />
+    <Property Name="ProductDate" Type="nvarchar(max)" />
+    <Property Name="Available" Type="bit" />
+    <Property Name="Description" Type="nvarchar(max)" />
+    <Property Name="CategoryId" Type="int" />
+    <Property Name="SupplierId" Type="int" />
+    <Property Name="Quantity" Type="int" />
+    <Property Name="Discount" Type="int" />
+    <Property Name="Special" Type="bit" />
+    <Property Name="Latest" Type="nchar" MaxLength="10" />
+    <Property Name="Views" Type="int" />
+    <Property Name="NameEn" Type="nvarchar(max)" />
+    <Property Name="NameKorean" Type="nvarchar" MaxLength="50" />
+    <Property Name="DescriptionVn" Type="nvarchar(max)" />
+    <Property Name="DescriptionKorean" Type="nvarchar(max)" />
+    <Property Name="UploadDate" Type="datetime" />
+    <Property Name="cname" Type="nvarchar" MaxLength="50" />
+    <Property Name="branch" Type="nvarchar" MaxLength="50" />
+    <Property Name="spec" Type="nvarchar" MaxLength="50" />
+    <Property Name="cmodel" Type="nvarchar" MaxLength="50" />
+    <Property Name="origin" Type="nvarchar" MaxLength="50" />
+    <Property Name="package" Type="nvarchar" MaxLength="50" />
+    <Property Name="IdSourcingGroup" Type="int" />
+    <Property Name="IdMaterialGroup" Type="int" />
+    <Property Name="cnameKo" Type="nvarchar(max)" />
+    <Property Name="branchKo" Type="nvarchar(max)" />
+    <Property Name="specKo" Type="nvarchar(max)" />
+    <Property Name="cmodelKo" Type="nvarchar(max)" />
+    <Property Name="originKo" Type="nvarchar(max)" />
+    <Property Name="packageKo" Type="nvarchar(max)" />
+    <Property Name="cnameVn" Type="nvarchar(max)" />
+    <Property Name="branchVn" Type="nvarchar(max)" />
+    <Property Name="specVn" Type="nvarchar(max)" />
+    <Property Name="cmodelVn" Type="nvarchar(max)" />
+    <Property Name="originVn" Type="nvarchar(max)" />
+    <Property Name="packageVn" Type="nvarchar(max)" />
+    <Property Name="noteEn" Type="nvarchar(max)" />
+    <Property Name="noteKo" Type="nvarchar(max)" />
+    <Property Name="noteVn" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="Product_Customer">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CustomerId" Type="int" />
+    <Property Name="ProductId" Type="int" />
+    <Property Name="PurchaseDate" Type="datetime" />
+    <Property Name="Quantity" Type="int" />
+  </EntityType>
+  <EntityType Name="Shipment">
+    <Key>
+      <PropertyRef Name="iShipmentd" />
+    </Key>
+    <Property Name="iShipmentd" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="Orderid" Type="nvarchar" MaxLength="50" />
+    <Property Name="TrackingNumber" Type="nvarchar" MaxLength="50" />
+    <Property Name="TotalWeight" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Sourcing_Group">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="SourcingGroup" Type="int" />
+    <Property Name="SourcingGroupName" Type="nvarchar" MaxLength="50" />
+    <Property Name="MaterialGroup" Type="int" />
+    <Property Name="Note" Type="nvarchar" MaxLength="50" />
+    <Property Name="SourcingGroupNameVn" Type="nvarchar" MaxLength="50" />
+    <Property Name="SourcingGroupNameKo" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="Supplier">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="50" />
+    <Property Name="Logo" Type="nvarchar" MaxLength="50" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="Phone" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <Association Name="FK_Categories_Material_Group">
+    <End Role="Material_Group" Type="Self.Material_Group" Multiplicity="0..1" />
+    <End Role="Categories" Type="Self.Categories" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Material_Group">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="Categories">
+        <PropertyRef Name="MaterialGroupId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="isuVinaModelStoreContainer">
+    <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRoles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUserClaims" EntityType="Self.AspNetUserClaims" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUserLogins" EntityType="Self.AspNetUserLogins" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUserRoles" EntityType="Self.AspNetUserRoles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUsers" EntityType="Self.AspNetUsers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Categories" EntityType="Self.Categories" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Material_Group" EntityType="Self.Material_Group" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Order" EntityType="Self.Order" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Order_Detail" EntityType="Self.Order_Detail" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Partners" EntityType="Self.Partners" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Product_Customer" EntityType="Self.Product_Customer" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Shipment" EntityType="Self.Shipment" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Sourcing_Group" EntityType="Self.Sourcing_Group" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Supplier" EntityType="Self.Supplier" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Categories_Material_Group" Association="Self.FK_Categories_Material_Group">
+      <End Role="Material_Group" EntitySet="Material_Group" />
+      <End Role="Categories" EntitySet="Categories" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

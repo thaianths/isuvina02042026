@@ -1,0 +1,189 @@
+﻿
+<div class="category wow fadeInLeft" data-wow-delay="0.1s" style="margin-top:140px!important">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="category-img">
+               
+                    <img src="~/Content/HomePage/image/innovate1.png" />
+                    <a class="category-name" href="#">
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <h2>Innovation</h2>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            <h2>3D 프린팅</h2>
+
+                        }
+                        else
+                        {
+                            <h2>In 3D</h2>
+
+                        }
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="category-img">
+                    @*<img src="~/Content/img/category-3.jpg" />*@
+                    <img src="~/Content/HomePage/image/warehouse1.png" />
+
+                    <a class="category-name" href="~/Home/MRO">
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <h2>MRO</h2>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            <h2>문방구</h2>
+
+                        }
+                        else
+                        {
+                            <h2>Văn phòng phẩm</h2>
+
+                        }
+                    </a>
+                </div>
+                <div class="category-img">
+                    <img src="~/Content/HomePage/image/3d-machine11.png" />
+                    <a class="category-name" href="~/Home/Print3D">
+
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <h2>3D Print</h2>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            <h2>노동 보호</h2>
+
+                        }
+                        else
+                        {
+                            <h2>Dịch vụ</h2>
+
+                        }
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="category-img">
+                    <img src="~/Content/img/category-222.png" />
+                    <a class="category-name" href="~/Home/Construction">
+
+
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <h2>Construction</h2>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            <h2>전자제품</h2>
+
+                        }
+                        else
+                        {
+                            <h2>Điện tử</h2>
+
+                        }
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*<div class="container-fluid blog pb-5">
+        <div class="container pb-5">
+
+
+            <div class="row align-items-center product-slider product-slider-4">
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+
+                                <img src="~/Content/HomePage/image/slider23.jpg" alt="Product Image">
+                            </a>
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/slider24.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/slider25.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/slider24.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/slider23.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+                            <div class="ratting">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>*@

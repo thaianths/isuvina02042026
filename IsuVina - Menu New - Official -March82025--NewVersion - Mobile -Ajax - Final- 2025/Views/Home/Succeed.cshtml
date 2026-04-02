@@ -1,0 +1,46 @@
+﻿
+@{
+    ViewBag.Title = "Succeed";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@if ((string)@HttpContext.Current.Session["lang"] == "en")
+{
+  <div style="margin-left:auto;margin-right:auto;width:600px;margin-top:20px;margin-bottom:20px">
+      <h3>Purchased successfully</h3>
+      <h5>
+          Contact information
+      </h5>
+      <p>ISU VINA COMPANY LIMITED LOT D - ROAD NO. 1 - DONG AN INDUSTRIAL PARK - THUAN AN TX - BINH DUONG 0274.3765734 0274.3765733. MST: 0 3 0 3 3 4 9 9 0 7</p>
+      <a class="btn btn-dark" style="background-color: #3F69AA;" href="~/Home/ReturnURL">Back to purchase</a>
+  </div> 
+
+}
+else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+{
+<div style="margin-left:auto;margin-right:auto;width:600px;margin-top:20px;margin-bottom:20px">
+    <h3>성공적으로 구매됨</h3>
+    <h5>
+        연락처 정보
+    </h5>
+    <p>ISU VINA COMPANY LIMITED LOT D - ROAD NO. 1 - 동안산업단지 - THUAN TX - BINH DUONG 0274.3765734 0274.3765733. MST: 0 3 0 3 3 4 9 9 0 7</p>
+    <a class="btn btn-dark" style="background-color: #3F69AA;" href="~/Home/ReturnURL">구매로 돌아가기</a>
+</div>
+
+}
+else
+{
+<div style="margin-left:auto;margin-right:auto;width:600px;margin-top:20px;margin-bottom:20px">
+    <h3>Mua thành công</h3>
+    <h5>
+
+        Thông tin liên hệ
+    </h5>
+    <p>CÔNG TY TNHH ISU VINA LÔ D - ĐƯỜNG SỐ. 1 - KHU CÔNG NGHIỆP ĐỒNG AN - TX THUẬN AN - BÌNH DƯƠNG 0274.3765734 0274.3765733. MST: 0 3 0 3 3 4 9 9 0 7</p>
+    <a class="btn btn-dark" style="background-color: #3F69AA;" href="~/Home/ReturnURL">Quay về</a>
+</div>
+
+}
+

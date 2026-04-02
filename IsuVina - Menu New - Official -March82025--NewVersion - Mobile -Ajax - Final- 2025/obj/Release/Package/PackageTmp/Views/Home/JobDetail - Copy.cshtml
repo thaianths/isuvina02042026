@@ -1,0 +1,25 @@
+﻿@model IsuVina.Models.MailModel
+@{
+    ViewBag.Title = "JobDetail";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div style="margin-top:90px">
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+        @Html.Partial("_JobDetail_En");
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+    {
+        @Html.Partial("_JobDetail_Ko");
+
+
+    }
+    else
+    {
+        @Html.Partial("_JobDetail_Vn");
+
+
+    }
+</div>

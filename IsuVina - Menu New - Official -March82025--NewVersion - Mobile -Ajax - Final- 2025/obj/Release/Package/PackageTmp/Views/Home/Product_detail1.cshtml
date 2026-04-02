@@ -1,0 +1,300 @@
+﻿
+@{
+    ViewBag.Title = "Product_detail1";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<!-- IsuVina Company -->
+<!-- Breadcrumb Start -->
+<!-- Favicon -->
+<link href="~/Content/img/favicon.ico" rel="icon">
+
+<!-- Google Fonts -->
+@*<link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&display=swap" rel="stylesheet">*@
+<link href="~/Content/css/Google.ttf" rel="stylesheet">
+
+<!-- CSS Libraries -->
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+@*<link href="~/Content/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Content/css/font-awesome.min.css" rel="stylesheet" />*@
+
+<link href="~/Content/lib/slick/slick.css" rel="stylesheet">
+<link href="~/Content/lib/slick/slick-theme.css" rel="stylesheet">
+
+<!-- Template Stylesheet -->
+<link href="~/Content/css/style.css" rel="stylesheet">
+<link rel="stylesheet" href="~/Content/lib/animate/animate.min.css" />
+
+
+
+@model IsuVina.Models.ListProductDetail
+<!-- IsuVina Company -->
+<style>
+    .image {
+        opacity: 1;
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: .5s ease;
+        backface-visibility: hidden;
+    }
+    .active {
+        background-color: whitesmoke;
+        color: darkgray;
+    }
+    
+        /* background-color: #04AA6D; */
+        /* color: white; */
+    }
+    /* .product-slider-single:hover .image {
+        opacity: 0.6;
+    }*/
+</style>
+
+@*<div class="breadcrumb-wrap" style="margin-top: 90px!important; ">
+    <div class="container">
+        <ul class="breadcrumb">
+           
+                <li class="breadcrumb-item"><a href="#">홈페이지</a></li>
+                <li class="breadcrumb-item active">제품 세부정보</li>
+
+        </ul>
+    </div>
+</div>*@
+@if (Model.product != null)
+{
+    <div class="product-detail" style="margin-top: 90px!important; ">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9">
+                    <div class="row align-items-center product-detail-top">
+                        <div class="col-md-5">
+                            @*<div class="product-slider-single">
+                                    <img class="image" src="~/Content/img/@Model.product.Image" alt="Product Image">
+                                </div>*@
+                            <div class="sidebar-widget image">
+
+                                <a href="#">
+                                    <img src="~/Content/img/@Model.product.Image" alt="Image">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="product-content">
+                                <div class="title">
+
+                                    <h2>@Model.product.NameKorean</h2>
+
+                                </div>
+                                <div class="ratting">
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                    <i class="fa fa-star"></i>
+                                </div>
+                                <div class="price">@Model.product.Discount <span>@Model.product.UnitPrice</span></div>
+
+                                <div class="details">
+
+                                    <p>@Model.product.DescriptionKorean</p>
+
+                                </div>
+
+                                <div class="quantity">
+                                    <h4>Quantity:</h4>
+                                    <div class="qty">
+                                        <button class="btn-minus" disabled><i class="fa fa-minus"></i></button>
+                                        <input type="text" value="1">
+                                        <button class="btn-plus" disabled><i class="fa fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="action">
+                                    @*<a href="~/Home/CartList/@Model.product.Id" href="#"><i class="fa fa-cart-plus"></i></a>*@
+                                    <a href="~/Home/CartList/@Model.product.Id?PageName=Product_detail&CategoryId=@Model.product.CategoryId"><i class="fa fa-cart-plus"></i></a>
+                                    <a onclick="Feedback()" href="#"><i class="fa fa-heart"></i></a>
+                                    <a onclick="ShowImageCategory('@Model.product.Image')" href="#"><i class="fa fa-search"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row product-detail-bottom" data-aos="fade-right">
+                        <div class="col-lg-12">
+                            <ul class="nav nav-pills nav-justified">
+                                <li class="nav-item">
+
+                                    <a class="nav-link active" data-toggle="pill" href="#description">설명</a>
+
+
+                                </li>
+                                <li class="nav-item">
+
+                                    <a class="nav-link" data-toggle="pill" href="#specification">사양</a>
+
+
+                                </li>
+                                <li class="nav-item">
+
+                                    <a class="nav-link" data-toggle="pill" href="#reviews">리뷰 (1)</a>
+
+
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+                                <div id="description" class="container tab-pane active">
+                                    <br>
+
+                                    <h4>상품 설명</h4>
+
+                                    <p>@Model.product.DescriptionKorean</p>
+
+                                </div>
+                                <div id="specification" class="container tab-pane fade">
+                                    <br>
+
+
+                                    <h4>제품사양</h4>
+
+                                    <ul>
+                                        @*<li>Product specification1</li>
+                                            <li>Product specification2</li>
+                                            <li>Product specification3</li>
+                                            <li>Product specification4</li>
+                                            <li>Product specification5</li>*@
+                                    </ul>
+                                </div>
+                                <div id="reviews" class="container tab-pane fade">
+                                    <br>
+                                    <div class="reviews-submitted">
+
+                                        <div class="reviewer">@Model.product.NameKorean - <span>19 Sep 2024</span></div>
+
+
+
+
+
+
+                                        <div class="ratting">
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                        </div>
+
+                                        <p>@Model.product.DescriptionKorean</p>
+
+                                    </div>
+                                    <div class="reviews-submit">
+
+                                        <h4>리뷰를 남겨주세요:</h4>
+
+
+                                        <div class="ratting">
+                                            <i class="fa fa-star-o"></i>
+                                            <i class="fa fa-star-o"></i>
+                                            <i class="fa fa-star-o"></i>
+                                            <i class="fa fa-star-o"></i>
+                                            <i class="fa fa-star-o"></i>
+                                        </div>
+                                        <div class="row form">
+                                            <div class="col-sm-6">
+                                                <input id="MailSubject" type="text" placeholder="Name">
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <input id="MailAddress" type="email" placeholder="Email">
+                                            </div>
+                                            <div class="col-sm-12">
+                                                <textarea id="MailBody" placeholder="Review"></textarea>
+                                            </div>
+                                            <div class="col-sm-12">
+
+                                                @*<button>제출</button>*@
+                                                <button class="btn btn-dark" onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value " type="button">제출</button>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="container">
+                        <div class="section-header">
+
+                            <h3>관련 제품</h3>
+                            <p>
+                                관련제품은 해당 제품을 소유하거나 생산하는 관련회사, 주요성분, 용도에 대한 정보를 기재합니다
+                            </p>
+
+                        </div>
+                    </div>
+                    @*@Html.Partial("_ProductRelated")*@
+                    <div class="row align-items-center product-slider product-slider-3">
+                        @if (Model != null)
+                        {
+                            foreach (var p in Model.lstproduct)
+                            {
+                                <div class="col-lg-3">
+                                    <div class="product-item">
+                                        <div class="product-image">
+                                            <a href="~/Home/Product_detail/@p.Id?CategoryId=@p.CategoryId">
+                                                <img src="~/Content/img/@p.Image" alt="Product Image">
+                                            </a>
+                                            <div class="product-action">
+                                                <a href="~/Home/CartList/@p.Id" href="#"><i class="fa fa-cart-plus"></i></a>
+                                                <a onclick="Feedback()" href="#"><i class="fa fa-heart"></i></a>
+                                                <a onclick="ShowImageCategory('@p.Image')" href="#"><i class="fa fa-search"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="product-content">
+                                            <div class="title">
+
+                                                <a href="#">@p.NameKorean</a>
+
+                                            </div>
+                                            <div class="ratting">
+                                                <i class="fa fa-star"></i>
+                                                <i class="fa fa-star"></i>
+                                                <i class="fa fa-star"></i>
+                                                <i class="fa fa-star"></i>
+                                                <i class="fa fa-star"></i>
+                                            </div>
+                                            <div class="price">@p.Discount <span>@p.UnitPrice</span></div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                    </div>
+
+                </div>
+                @Html.Partial("_Categories1")
+            </div>
+        </div>
+    </div>
+}
+<a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+@Html.Partial("_enlarge1")
+@Html.Partial("_feedback")
+@*<input type="text" id="txtName" />
+    <a href="javascript:;" onclick="this.href='/Home/Product_detail/1?CategoryId=' + document.getElementById('txtName').value">Send</a>*@
+
+<!-- Jobs End -->
+<!-- JavaScript Libraries -->
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="~/Content/lib/easing/easing.min.js"></script>
+<script src="~/Content/lib/slick/slick.min.js"></script>
+
+<!-- Template Javascript -->
+<script src="~/Content/js/main.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+<link rel="icon" href="@Url.Content("~/Content/favicon.ico")" />
+<script src="~/Content/js/aos.js"></script>

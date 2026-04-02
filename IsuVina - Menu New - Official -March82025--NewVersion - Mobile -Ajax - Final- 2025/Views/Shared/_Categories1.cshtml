@@ -1,0 +1,43 @@
+﻿<div class="col-lg-3">
+    @*===============CategoriesDetail============*@
+    @*@Html.Partial("_CategoriesDetail")*@
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+        @Html.Partial("_CategoriesDetailEn")
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+    {
+        @Html.Partial("_CategoriesDetailKo")
+
+    }
+    else
+    {
+        @Html.Partial("_CategoriesDetailVn")
+
+    }
+    @*===============Featured============*@
+    @Html.Partial("_FeaturedProduct")
+    @*===============Recent Product============*@
+    @*@Html.Partial("_RecentProduct")*@
+    @*@Html.Partial("_RecentProduct")*@
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+        @Html.Partial("_RecentProductEn")
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+    {
+        @Html.Partial("_RecentProductKo")
+
+    }
+    else
+    {
+        @Html.Partial("_RecentProductVn")
+
+    }
+    @*===============Product Tags============*@
+    @Html.Partial("_ProductTags")
+</div>

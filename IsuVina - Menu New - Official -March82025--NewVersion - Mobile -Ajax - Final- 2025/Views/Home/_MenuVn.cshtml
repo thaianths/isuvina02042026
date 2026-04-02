@@ -1,0 +1,62 @@
+﻿<div id="panelVietNamese" class="overlay-content" style="@(ViewBag.panelVietNamese)">
+
+    <div  class="accordion" style="cursor:pointer">ABOUT US</div>
+    <div id="panel1" class="panel">
+
+        <a href="~/Home/Overview" class="panela">Giới thiệu </a>
+        <a  href="~/Home/Vision" class="panela">Tầm nhìn </a>
+        <a href="~/Home/Contact" class="panela">Liên hệ</a>
+
+
+    </div>
+
+
+    <div class="accordion" style="cursor:pointer">INNOVATION</div>
+    <div id="panel2" class="panel" style="cursor:pointer">
+
+
+
+
+        <a  href="~/Home/MRO" title="" style="text-align:left">MRO</a>
+        <a href="~/Home/Construction" title="" style="text-align:left">Xây dựng</a>
+        <a  href="~/Home/Print3D" title="" style="text-align:left">In 3D</a>
+
+    </div>
+
+    <div class="accordion" style="cursor:pointer">PRODUCTION</div>
+    <div id="panel3" class="panel">
+
+
+        <a class="panela" href="~/Home/Category/1?SubId1=20" style="text-align:left">Vật tư nhà máy</a>
+        <a class="panela" href="~/Home/Category/2?SubId1=27" style="text-align:left">Vật tư văn phòng</a>
+        <a class="panela" href="~/Home/Category/3?SubId1=32" style="text-align:left">Dịch vụ</a>
+        <a class="panela" href="~/Home/Category/4?SubId1=27" style="text-align:left">Bao bì</a>
+        <a class="panela" href="~/Home/Category/5?SubId1=28" style="text-align:left">Y tế</a>
+        <a class="panela" href="~/Home/Category/6?SubId1=29" style="text-align:left">Khuyến mại</a>
+        <a class="panela" href="~/Home/Category/7?SubId1=30" style="text-align:left">Nguyên liệu thô</a>
+        <a class="panela" href="~/Home/Category/8?SubId1=31" style="text-align:left">Phụ tùng</a>
+
+
+    </div>
+
+
+    <div class="accordion" style="cursor:pointer">CAREER</div>
+    @*<div class="panel">
+        </div>*@
+
+</div>
+@*<script>
+    function LangChange(para) {
+        $.ajax({
+            type: 'GET',
+            url: '/Home/changeLang/',
+            data: { lang: para },
+            error: function () {
+            },
+            success: function (result) {
+
+            },
+            error: function (responce) { alert("error") }
+        });
+    }
+</script>*@

@@ -1,0 +1,178 @@
+﻿
+@{
+    ViewBag.Title = "About";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<head>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+@Html.Partial("_HeaderFont")
+<!-- Spinner Start -->
+@*<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>*@
+<!-- Spinner End -->
+<!-- About Start -->
+<div class="container-fluid about py-5 wow fadeInLeft" style="margin-top:40px!important" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-xl-6 wow fadeInLeft" data-wow-delay="0.2s">
+                <div class="about-img rounded h-100">
+                    <img src="~/Content/HomePage/image/new_con1.jpg" class="img-fluid rounded h-100 w-100" style="object-fit: cover;" alt="">
+                    <div class="about-exp"><span>Many Years Experiance</span></div>
+                </div>
+
+            </div>
+            <div class="col-xl-6 wow fadeInRight" data-wow-delay="0.2s">
+                <div class="about-item">
+                    <h4 class="text-primary text-uppercase" style="color: #0f005f !important">About Us</h4>
+                    <h3 class="mb-3" style="color: #0f005f !important">We Deliver The Quality MRO</h3>
+                    <p class="mb-4">
+                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Harum quidem quas totam nostrum! Maxime rerum voluptatem sed, facilis unde a aperiam nulla voluptatibus excepturi ipsam iusto consequuntur
+                    </p>
+                    <div class="bg-light rounded p-4 mb-4">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex">
+                                    <div class="pe-4">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background-color: #0f005f !important "><i class="fas fa-tint text-white fa-2x"></i></div>
+                                    </div>
+                                    <div class="">
+                                        <a href="#" class="h4 d-inline-block mb-3" style="margin-left: 20px;color: #0f005f !important ">Satisfied Customer</a>
+                                        <p class="mb-0" style="margin-left:20px">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas provident maiores quisquam.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-light rounded p-4 mb-4">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="d-flex">
+                                    <div class="pe-4">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background-color: #0f005f !important"><i class="fas fa-laptop-house text-white fa-2x"></i></div>
+                                    </div>
+                                    <div class="">
+                                        <a href="#" class="h4 d-inline-block mb-3" style="margin-left: 20px; color: #0f005f !important ">Standard Product</a>
+                                        <p class="mb-0" style="margin-left:20px">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quas provident maiores quisquam.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="~/Home/MRO" class="btn btn-secondary rounded-pill py-3 px-5" style="background-color: #0f005f !important; ">Read More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+<!-- Fact Counter -->
+<div class="container-fluid counter py-5">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="counter-item">
+                    <div class="counter-item-icon mx-auto">
+                        <i class="fas fa-thumbs-up fa-3x text-white"></i>
+                    </div>
+                    <h4 class="text-white my-4">Happy Clients</h4>
+                    <div class="counter-counting">
+                        <span class="text-white fs-2 fw-bold" data-toggle="counter-up">456</span>
+                        <span class="h1 fw-bold text-white">+</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="counter-item">
+                    <div class="counter-item-icon mx-auto">
+                        <i class="fas fa-truck fa-3x text-white"></i>
+                    </div>
+                    <h4 class="text-white my-4">Transport</h4>
+                    <div class="counter-counting">
+                        <span class="text-white fs-2 fw-bold" data-toggle="counter-up">513</span>
+                        <span class="h1 fw-bold text-white">+</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.6s">
+                <div class="counter-item">
+                    <div class="counter-item-icon mx-auto">
+                        <i class="fas fa-users fa-3x text-white"></i>
+                    </div>
+                    <h4 class="text-white my-4">Employees</h4>
+                    <div class="counter-counting">
+                        <span class="text-white fs-2 fw-bold" data-toggle="counter-up">53</span>
+                        <span class="h1 fw-bold text-white">+</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.8s">
+                <div class="counter-item">
+                    <div class="counter-item-icon mx-auto">
+                        <i class="fas fa-heart fa-3x text-white"></i>
+                    </div>
+                    <h4 class="text-white my-4">Years Experiance</h4>
+                    <div class="counter-counting">
+                        <span class="text-white fs-2 fw-bold" data-toggle="counter-up">17</span>
+                        <span class="h1 fw-bold text-white">+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Fact Counter -->
+<!-- feature Start -->
+<div class="container-fluid feature bg-light py-5" style="margin-top:-40px!important">
+    <div class="container py-5" style="margin-top:-460px!important">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
+            <h4 class="text-uppercase text-primary" style="color: #0f005f !important">Our Feature</h4>
+            <h2 class="text-capitalize mb-3" style="color: #0f005f !important">A Trusted Name In MRO</h2>
+        </div>
+        <div class="row g-4" style="margin-top:-100px">
+            <div class=" col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="feature-item p-4">
+                    <div class="feature-icon mb-3"><i class="fas fa-hand-holding-water text-white fa-3x"></i></div>
+                    <a href="#" class="h4 mb-3" style="color: #0f005f !important">Quality Product</a>
+                    <p class="mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero repellat deleniti necessitatibus</p>
+                    <a href="~/Home/Production" style="color: #0f005f !important" class="btn text-secondary">Read More <i class="fa fa-angle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="feature-item p-4">
+                    <div class="feature-icon mb-3"><i class="fas fa-filter text-white fa-3x"></i></div>
+                    <a href="#" class="h4 mb-3" style="color: #0f005f !important">3D Print</a>
+                    <p class="mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero repellat deleniti necessitatibus</p>
+                    <a href="~/Home/Print3D" style="color: #0f005f !important" class="btn text-secondary">Read More <i class="fa fa-angle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.6s">
+                <div class="feature-item p-4">
+                    <div class="feature-icon mb-3"><i class="fas fa-recycle text-white fa-3x"></i></div>
+                    <a href="#" class="h4 mb-3" style="color: #0f005f !important">MRO</a>
+                    <p class="mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero repellat deleniti necessitatibus</p>
+                    <a href="~/Home/MRO" style="color: #0f005f !important" class="btn text-secondary">Read More <i class="fa fa-angle-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-6 col-xl-3 wow fadeInUp" data-wow-delay="0.8s">
+                <div class="feature-item p-4">
+                    <div class="feature-icon mb-3"><i class="fas fa-microscope text-white fa-3x"></i></div>
+                    <a href="#" class="h4 mb-3" style="color: #0f005f !important">Construction</a>
+                    <p class="mb-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero repellat deleniti necessitatibus</p>
+                    <a href="~/Home/Construction" style="color: #0f005f !important" class="btn text-secondary">Read More <i class="fa fa-angle-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Content/SubPages/lib/wow/wow.min.js"></script>
+<script src="~/Content/SubPages/js/main.js"></script>
+
+

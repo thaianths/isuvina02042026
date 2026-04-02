@@ -1,0 +1,42 @@
+﻿
+<div class="modal" id="feedback">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">IsuVina</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <h2 style="text-align:center">Thank you very much</h2>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+                {
+                    <h2 style="text-align:center">매우 감사합니다</h2>
+                }
+                else
+                {
+                    <h2 style="text-align:center">Cảm ơn rất nhiều</h2>
+                }
+
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+    function Feedback() {
+       $("#feedback").modal('show');
+    }
+</script>

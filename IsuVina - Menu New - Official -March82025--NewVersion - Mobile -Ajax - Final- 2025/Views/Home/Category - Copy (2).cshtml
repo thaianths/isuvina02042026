@@ -1,0 +1,235 @@
+﻿@{
+    ViewBag.Title = "Category";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<style>
+    .product-view .product-search button {
+        padding-top: 5px;
+        padding-left: 10px;
+    }
+
+    .bk {
+        background-color: #0f005f !important
+    }
+
+    * {
+        font-family: "pretendard";
+    }
+</style>
+@using (Html.BeginForm("Category", "Home", FormMethod.Post))
+{
+    @Html.Partial("_HeaderFont")
+    <!-- IsuVina Company -->
+    <!-- Breadcrumb Start -->
+    <div class="breadcrumb-wrap" style="margin-top:120px">
+        <div class="container" style="margin-top:90px">
+            <ul class="breadcrumb">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <li class="breadcrumb-item"><a style="color: #0f005f !important; " href="#">Seoheung</a></li>
+                    <li class="breadcrumb-item"><a style="color: #0f005f !important; " href="#">Home</a></li>
+                    <li class="breadcrumb-item active" style="background-color:transparent">Category</li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <li class="breadcrumb-item"><a style="color: #0f005f !important; " href="#">Seoheung</a></li>
+                    <li class="breadcrumb-item"><a style="color: #0f005f !important; " href="#">홈페이지</a></li>
+                    <li class="breadcrumb-item active" style="background-color:transparent">범주</li>
+
+                }
+                else
+                {
+                    <li class="breadcrumb-item"><a style="color: #0f005f !important; " href="#">Seoheung</a></li>
+                    <li class="breadcrumb-item"><a style="color: #0f005f !important; " href="#">Trang chủ</a></li>
+                    <li class="breadcrumb-item active" style="background-color:transparent">Thể loại</li>
+
+                }
+            </ul>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+    <!-- Product List Start -->
+    <div class="product-view" style="margin-top:-40px">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-9">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="product-search">
+                                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                        {
+                                            <input type="email" placeholder="Search" id="txtSearch">
+
+
+                                        }
+                                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                        {
+                                            <input type="text" placeholder="찾다" id="txtSearch">
+
+
+                                        }
+                                        else
+                                        {
+                                            <input type="email" placeholder="Tìm kiếm" id="txtSearch">
+
+                                        }
+                                        @*<button><i class="fa fa-search"></i></button>*@
+                                        @*<a style="display:inline-block" href="javascript:;" onclick="this.href='/Home/Product_detail/1?CategoryId=' + document.getElementById('txtSearch').value"><i class="fa fa-search"></i></a>*@
+                                        <button onclick="location.href='/Home/Search_Category/?Name=' + document.getElementById('txtSearch').value" type="button">
+                                            <i class="fa fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="product-short">
+                                        <div class="dropdown" style="width:100%">
+
+
+                                            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                            {
+                                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Product short by</a>
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <a style=" color: #0f005f!important; " href="~/Home/Newest/66" class="dropdown-item">Newest</a>
+                                                    <a style=" color: #0f005f!important; " href="~/Home/Popular/80" class="dropdown-item">Popular</a>
+                                                </div>
+                                            }
+                                            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                            {
+                                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">짧은 제품</a>
+
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <a style=" color: #0f005f!important; " href="~/Home/Newest/66" class="dropdown-item">최신</a>
+                                                    <a style=" color: #0f005f!important; " href="~/Home/Popular/80" class="dropdown-item">인기 있는</a>
+
+                                                </div>
+
+                                            }
+                                            else
+                                            {
+                                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">Tìm sản phẩm theo</a>
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <a style=" color: #0f005f!important; " href="~/Home/Newest/66" class="dropdown-item">Mới nhất</a>
+                                                    <a style=" color: #0f005f!important; " href="~/Home/Popular/80" class="dropdown-item">Phổ biến</a>
+                                                </div>
+                                            }
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @if (Model != null)
+                        {
+                            foreach (var p in Model)
+                            {
+                                <div class="col-lg-4">
+                                    <div class="product-item">
+                                        <div class="product-image">
+                                            <a href="~/Home/Product_detail/@p.Id?CategoryId=@p.CategoryId">
+                                                <img src="~/Content/img/@p.Image" alt="Product Image">
+                                            </a>
+                                            <div class="product-action">
+                                                <a href="~/Home/CartList/@p.Id?PageName=Category&CategoryId=@p.CategoryId"><i class="fa fa-cart-plus"></i></a>
+                                                <a onclick="Feedback()" href="#"><i class="fa fa-heart"></i></a>
+                                                <a onclick="ShowImage('@p.Image')" href="#"><i class="fa fa-search"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="product-content">
+                                            <div class="title">
+                                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                                {
+                                                    <a style=" color: #0f005f!important; " href="#">@p.NameEn</a>
+
+                                                }
+                                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                                {
+                                                    <a style=" color: #0f005f!important; " href="#">@p.NameKorean</a>
+
+                                                }
+                                                else
+                                                {
+                                                    <a style=" color: #0f005f!important; " href="#">@p.NameVn</a>
+
+                                                }
+                                            </div>
+                                            <div class="ratting">
+                                                <i style="color: #0f005f !important;" class="fa fa-star"></i>
+                                                <i style="color: #0f005f !important;" class="fa fa-star"></i>
+                                                <i style="color: #0f005f !important;" class="fa fa-star"></i>
+                                                <i style="color: #0f005f !important;" class="fa fa-star"></i>
+                                                <i style="color: #0f005f !important;" class="fa fa-star"></i>
+                                            </div>
+                                            @*<div style=" color: #0f005f!important; " class="price">@p.Discount <span>@p.UnitPrice</span></div>*@
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+
+                            @*<input type="hidden" id="hfCurrentPageIndex" name="currentPageIndex" />*@
+
+
+                        }
+
+                    </div>
+
+                    <div class="col-lg-12">
+                        <nav aria-label="Page navigation example">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item">
+                                    <a class="page-link" href="javascript:PagerClick(@IsuVina.Models.PageModel.CurrentPageIndex - 1);">Previous</a>
+                                </li>
+                                @for (int i = 1; i <= IsuVina.Models.PageModel.PageCount; i++)
+                                {
+                                    if (IsuVina.Models.PageModel.PageCount > 1)
+                                    {
+                                        if (i != IsuVina.Models.PageModel.CurrentPageIndex)
+                                        {
+                                            <li class="page-item" style=""><a class="page-link" href="javascript:PagerClick(@i);">@i</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li class="page-item"><a class="page-link" style="color: white !important; background-color: #3F69AA !important" href="javascript:PagerClick(@i);">@i</a></li>
+                                        }
+                                    }
+                                }
+                                <li class="page-item">
+                                    <a class="page-link" href="javascript:PagerClick(@IsuVina.Models.PageModel.CurrentPageIndex + 1);">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                @Html.Partial("_Categories")
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid bg-light my-5 py-6" id="service" style="padding-top:40px">
+        <div class="container">
+
+            @Html.Partial("_Partners")
+        </div>
+    </div>
+
+    <a href="#" style="background-color: #0f005f !important;" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+    @Html.Partial("_enlarge")
+    @Html.Partial("_feedback")
+    @Html.Partial("_FooterJquery")
+}
+    <script type="text/javascript">
+        function PagerClick(index) {
+            document.getElementById("hfCurrentPageIndex").value = index;
+            document.forms[0].submit();
+        }
+    </script>
+

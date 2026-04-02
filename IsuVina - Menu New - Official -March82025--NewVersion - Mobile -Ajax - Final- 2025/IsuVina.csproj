@@ -1,0 +1,1019 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{F6A05411-5BAF-4BB1-A5B3-1F6A7732A690}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>IsuVina</RootNamespace>
+    <AssemblyName>IsuVina</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.2.0.1\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>packages\Newtonsoft.Json.12.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AdminController.cs" />
+    <Compile Include="Controllers\CategoriesController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetRole.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUser.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUserClaim.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUserLogin.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AspNetUserRole.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Category.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Customer.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerHistory.cs" />
+    <Compile Include="Models\ListProductDetail.cs" />
+    <Compile Include="Models\ListCommon.cs" />
+    <Compile Include="Models\MailModel.cs" />
+    <Compile Include="Models\Material_Group.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Order.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Order_Detail.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PageModel.cs" />
+    <Compile Include="Models\CartList.cs" />
+    <Compile Include="Models\Partner.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Product.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Product_Customer.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Shipment.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sourcing_Group.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Supplier.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\User.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\Site.css" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\css\style.css" />
+    <Content Include="Content\css\bootstrap.min.css" />
+    <Content Include="Content\css\font-awesome.min.css" />
+    <None Include="Content\css\Google.ttf" />
+    <Content Include="Content\favicon.ico" />
+    <Content Include="Content\HomePage\bootstrap-grid.css" />
+    <Content Include="Content\HomePage\bootstrap-grid.min.css" />
+    <Content Include="Content\HomePage\bootstrap-grid.rtl.css" />
+    <Content Include="Content\HomePage\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\HomePage\bootstrap-reboot.css" />
+    <Content Include="Content\HomePage\bootstrap-reboot.min.css" />
+    <Content Include="Content\HomePage\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\HomePage\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\HomePage\bootstrap-utilities.css" />
+    <Content Include="Content\HomePage\bootstrap-utilities.min.css" />
+    <Content Include="Content\HomePage\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\HomePage\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\HomePage\bootstrap.css" />
+    <Content Include="Content\HomePage\bootstrap.min.css" />
+    <Content Include="Content\HomePage\bootstrap.rtl.css" />
+    <Content Include="Content\HomePage\bootstrap.rtl.min.css" />
+    <Content Include="Content\HomePage\css\animate.css" />
+    <Content Include="Content\HomePage\css\aos.css" />
+    <Content Include="Content\HomePage\css\common.css" />
+    <Content Include="Content\HomePage\css\layers.css" />
+    <Content Include="Content\HomePage\css\navigation.css" />
+    <Content Include="Content\HomePage\css\new_main.css" />
+    <Content Include="Content\HomePage\css\normalize.css" />
+    <Content Include="Content\HomePage\css\NotoSansKR-Hestia.css" />
+    <Content Include="Content\HomePage\css\pretendard.css" />
+    <Content Include="Content\HomePage\css\settings.css" />
+    <Content Include="Content\HomePage\css\styles.css" />
+    <Content Include="Content\HomePage\css\swiper.css" />
+    <Content Include="Content\HomePage\image\3d-machine.png" />
+    <Content Include="Content\HomePage\image\3d-machine11.png" />
+    <Content Include="Content\HomePage\image\3d1.jpg" />
+    <Content Include="Content\HomePage\image\3d2.jpg" />
+    <Content Include="Content\HomePage\image\3d4.jpg" />
+    <Content Include="Content\HomePage\image\3d5.jpg" />
+    <Content Include="Content\HomePage\image\3d6.jpg" />
+    <Content Include="Content\HomePage\image\3dprint.png" />
+    <Content Include="Content\HomePage\image\3dprint1.png" />
+    <Content Include="Content\HomePage\image\3dprint2.png" />
+    <Content Include="Content\HomePage\image\ace.png" />
+    <Content Include="Content\HomePage\image\apattern.jpg" />
+    <Content Include="Content\HomePage\image\con1.png" />
+    <Content Include="Content\HomePage\image\con2.png" />
+    <Content Include="Content\HomePage\image\con3.png" />
+    <Content Include="Content\HomePage\image\con4.png" />
+    <Content Include="Content\HomePage\image\con5.jpg" />
+    <Content Include="Content\HomePage\image\con6.png" />
+    <Content Include="Content\HomePage\image\consumable.jpg" />
+    <Content Include="Content\HomePage\image\consume_footer.png" />
+    <Content Include="Content\HomePage\image\f_logo.png" />
+    <Content Include="Content\HomePage\image\f_logo1.png" />
+    <Content Include="Content\HomePage\image\IMG_7523.JPG" />
+    <Content Include="Content\HomePage\image\IMG_7525.jpg" />
+    <Content Include="Content\HomePage\image\IMG_7530.JPG" />
+    <Content Include="Content\HomePage\image\IMG_7540.jpg" />
+    <Content Include="Content\HomePage\image\IMG_7546.jpg" />
+    <Content Include="Content\HomePage\image\IMG_7559.jpg" />
+    <Content Include="Content\HomePage\image\IMG_7565.JPG" />
+    <Content Include="Content\HomePage\image\IMG_7574.jpg" />
+    <Content Include="Content\HomePage\image\IMG_7579.jpg" />
+    <Content Include="Content\HomePage\image\IMG_7583.JPG" />
+    <Content Include="Content\HomePage\image\IMG_7588.jpg" />
+    <Content Include="Content\HomePage\image\IMG_7590.jpg" />
+    <Content Include="Content\HomePage\image\innovate1.png" />
+    <Content Include="Content\HomePage\image\instar.png" />
+    <Content Include="Content\HomePage\image\isuvinaGirl.mp4" />
+    <Content Include="Content\HomePage\image\ksm.png" />
+    <Content Include="Content\HomePage\image\labor.jpg" />
+    <Content Include="Content\HomePage\image\lan1.png" />
+    <Content Include="Content\HomePage\image\lan1w.png" />
+    <Content Include="Content\HomePage\image\lan2.png" />
+    <Content Include="Content\HomePage\image\lan2w.png" />
+    <Content Include="Content\HomePage\image\logo-white.png" />
+    <Content Include="Content\HomePage\image\m-loc-arrow-right.png" />
+    <Content Include="Content\HomePage\image\mro.jpg" />
+    <Content Include="Content\HomePage\image\new_ace.png" />
+    <Content Include="Content\HomePage\image\new_ace1.png" />
+    <Content Include="Content\HomePage\image\new_ace10.png" />
+    <Content Include="Content\HomePage\image\new_ace2.png" />
+    <Content Include="Content\HomePage\image\new_ace3.png" />
+    <Content Include="Content\HomePage\image\new_ace4.png" />
+    <Content Include="Content\HomePage\image\new_ace5.png" />
+    <Content Include="Content\HomePage\image\new_ace6.png" />
+    <Content Include="Content\HomePage\image\new_ace7.png" />
+    <Content Include="Content\HomePage\image\new_ace8.png" />
+    <Content Include="Content\HomePage\image\new_ace9.png" />
+    <Content Include="Content\HomePage\image\new_con1.jpg" />
+    <Content Include="Content\HomePage\image\new_con2.jpg" />
+    <Content Include="Content\HomePage\image\new_cw - Copy.png" />
+    <Content Include="Content\HomePage\image\new_cw.png" />
+    <Content Include="Content\HomePage\image\new_cw1.png" />
+    <Content Include="Content\HomePage\image\new_cw2.png" />
+    <Content Include="Content\HomePage\image\new_cw22.png" />
+    <Content Include="Content\HomePage\image\new_cw23.png" />
+    <Content Include="Content\HomePage\image\new_cw24.png" />
+    <Content Include="Content\HomePage\image\new_cw4.png" />
+    <Content Include="Content\HomePage\image\new_main.jpg" />
+    <Content Include="Content\HomePage\image\new_main10.jpg" />
+    <Content Include="Content\HomePage\image\new_main2.png" />
+    <Content Include="Content\HomePage\image\new_main3.png" />
+    <Content Include="Content\HomePage\image\new_main4.jpg" />
+    <Content Include="Content\HomePage\image\new_main5.jpg" />
+    <Content Include="Content\HomePage\image\new_main5.png" />
+    <Content Include="Content\HomePage\image\new_main7.jpg" />
+    <Content Include="Content\HomePage\image\new_main8.jpg" />
+    <Content Include="Content\HomePage\image\new_main9.jpg" />
+    <Content Include="Content\HomePage\image\office.jpg" />
+    <Content Include="Content\HomePage\image\overview1.png" />
+    <Content Include="Content\HomePage\image\overview2.png" />
+    <Content Include="Content\HomePage\image\overview3.png" />
+    <Content Include="Content\HomePage\image\overview4.png" />
+    <Content Include="Content\HomePage\image\overview5.png" />
+    <Content Include="Content\HomePage\image\overview6.png" />
+    <Content Include="Content\HomePage\image\overview7.png" />
+    <Content Include="Content\HomePage\image\partner_footer.png" />
+    <Content Include="Content\HomePage\image\safe_footer.png" />
+    <Content Include="Content\HomePage\image\slider-0.png" />
+    <Content Include="Content\HomePage\image\slider-1.jpg" />
+    <Content Include="Content\HomePage\image\slider-1.png" />
+    <Content Include="Content\HomePage\image\slider-10.jpg" />
+    <Content Include="Content\HomePage\image\slider-11.jpg" />
+    <Content Include="Content\HomePage\image\slider-11a.jpg" />
+    <Content Include="Content\HomePage\image\slider-11b.jpg" />
+    <Content Include="Content\HomePage\image\slider-11c.jpg" />
+    <Content Include="Content\HomePage\image\slider-11d.jpg" />
+    <Content Include="Content\HomePage\image\slider-11f.jpg" />
+    <Content Include="Content\HomePage\image\slider-11h.jpg" />
+    <Content Include="Content\HomePage\image\slider-11j.jpg" />
+    <Content Include="Content\HomePage\image\slider-12.jpg" />
+    <Content Include="Content\HomePage\image\slider-13.jpg" />
+    <Content Include="Content\HomePage\image\slider-14.jpg" />
+    <Content Include="Content\HomePage\image\slider-15.jpg" />
+    <Content Include="Content\HomePage\image\slider-16.jpg" />
+    <Content Include="Content\HomePage\image\slider-17.jpg" />
+    <Content Include="Content\HomePage\image\slider-18.jpg" />
+    <Content Include="Content\HomePage\image\slider-19.jpg" />
+    <Content Include="Content\HomePage\image\slider-2.jpg" />
+    <Content Include="Content\HomePage\image\slider-20.jpg" />
+    <Content Include="Content\HomePage\image\slider-21.jpg" />
+    <Content Include="Content\HomePage\image\slider-3.jpg" />
+    <Content Include="Content\HomePage\image\slider-4.jpg" />
+    <Content Include="Content\HomePage\image\slider-5.jpg" />
+    <Content Include="Content\HomePage\image\slider-6.jpg" />
+    <Content Include="Content\HomePage\image\slider-8.jpg" />
+    <Content Include="Content\HomePage\image\slider-88.jpg" />
+    <Content Include="Content\HomePage\image\slider-9.jpg" />
+    <Content Include="Content\HomePage\image\slider1.jpg" />
+    <Content Include="Content\HomePage\image\slider2.jpg" />
+    <Content Include="Content\HomePage\image\slider3.jpg" />
+    <Content Include="Content\HomePage\image\spair.png" />
+    <Content Include="Content\HomePage\image\t1.png" />
+    <Content Include="Content\HomePage\image\vision.png" />
+    <Content Include="Content\HomePage\image\warehouse1.png" />
+    <Content Include="Content\HomePage\image\z1.png" />
+    <Content Include="Content\HomePage\image\slider-22.jpg" />
+    <Content Include="Content\HomePage\image\slider23.jpg" />
+    <Content Include="Content\HomePage\image\slider24.jpg" />
+    <Content Include="Content\HomePage\image\slider25.jpg" />
+    <Content Include="Content\HomePage\image\slider26.jpg" />
+    <Content Include="Content\HomePage\javascript\AnimateText.js" />
+    <Content Include="Content\HomePage\javascript\aos.js" />
+    <Content Include="Content\HomePage\javascript\cbpAnimatedHeader-main.min.js" />
+    <Content Include="Content\HomePage\javascript\classie.js" />
+    <Content Include="Content\HomePage\javascript\common.js" />
+    <Content Include="Content\HomePage\javascript\jquery-3.7.1.min.js" />
+    <Content Include="Content\HomePage\javascript\jquery.min.js" />
+    <Content Include="Content\HomePage\javascript\jquery.themepunch.revolution.min.js" />
+    <Content Include="Content\HomePage\javascript\jquery.themepunch.tools.min.js" />
+    <Content Include="Content\HomePage\javascript\mobile.js" />
+    <Content Include="Content\HomePage\javascript\plyr.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.actions.min.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.carousel.min.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.kenburn.min.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.layeranimation.min.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.migration.min.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.navigation.min.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.parallax.min.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.slideanims.min.js" />
+    <Content Include="Content\HomePage\javascript\revolution.extension.video.min.js" />
+    <Content Include="Content\HomePage\javascript\swiper.js" />
+    <Content Include="Content\HomePage\Site.css" />
+    <Content Include="Content\img\200w.gif" />
+    <Content Include="Content\img\3d-1.jpg" />
+    <Content Include="Content\img\3d-10.jpg" />
+    <Content Include="Content\img\3d-11.jpg" />
+    <Content Include="Content\img\3d-12.jpg" />
+    <Content Include="Content\img\3d-13.jpg" />
+    <Content Include="Content\img\3d-14.jpg" />
+    <Content Include="Content\img\3d-15.jpg" />
+    <Content Include="Content\img\3d-16.jpg" />
+    <Content Include="Content\img\3d-17.jpg" />
+    <Content Include="Content\img\3d-18.jpg" />
+    <Content Include="Content\img\3d-2.jpg" />
+    <Content Include="Content\img\3d-20.jpg" />
+    <Content Include="Content\img\3d-21.jpg" />
+    <Content Include="Content\img\3d-22.jpg" />
+    <Content Include="Content\img\3d-23.jpg" />
+    <Content Include="Content\img\3d-3.jpg" />
+    <Content Include="Content\img\3d-4.jpg" />
+    <Content Include="Content\img\3d-5.jpg" />
+    <Content Include="Content\img\3d-6.jpg" />
+    <Content Include="Content\img\3d-7.jpg" />
+    <Content Include="Content\img\3d-8.jpg" />
+    <Content Include="Content\img\3d-9.jpg" />
+    <Content Include="Content\img\3D-Material.png" />
+    <Content Include="Content\img\3D-Material1.png" />
+    <Content Include="Content\img\3D-Material2.png" />
+    <Content Include="Content\img\3D-Material3.png" />
+    <Content Include="Content\img\3D-Material6.png" />
+    <Content Include="Content\img\3d\3D-Material.png" />
+    <Content Include="Content\img\3d\3D-Material1.png" />
+    <Content Include="Content\img\ace_icon.png" />
+    <Content Include="Content\img\b5cb19679d2477a9412cef0520f08992.gif" />
+    <Content Include="Content\img\Banhxecaosu6.png" />
+    <Content Include="Content\img\banhxenau5.png" />
+    <Content Include="Content\img\BanhxeNHM.png" />
+    <Content Include="Content\img\BanhxeONM.png" />
+    <Content Include="Content\img\Banhxexoay.png" />
+    <Content Include="Content\img\bg-header-digital.jpg" />
+    <Content Include="Content\img\bg-inno.png" />
+    <Content Include="Content\img\bg1.jpg" />
+    <Content Include="Content\img\brand-1.png" />
+    <Content Include="Content\img\brand-2.png" />
+    <Content Include="Content\img\brand-3.png" />
+    <Content Include="Content\img\brand-4.png" />
+    <Content Include="Content\img\brand-5.png" />
+    <Content Include="Content\img\brand-6.png" />
+    <Content Include="Content\img\bulongkim5.png" />
+    <Content Include="Content\img\butlongdau6.png" />
+    <Content Include="Content\img\c36501_ebaf95f9dca84638a3185a80cef641ee~mv2.gif" />
+    <Content Include="Content\img\category-1.jpg" />
+    <Content Include="Content\img\category-2.jpg" />
+    <Content Include="Content\img\category-222.png" />
+    <Content Include="Content\img\category-3.jpg" />
+    <Content Include="Content\img\category0.jpg" />
+    <Content Include="Content\img\overview1.png" />
+    <Content Include="Content\img\DAUTHUYLUC.png" />
+    <Content Include="Content\img\Dauthuyluc1.png" />
+    <Content Include="Content\img\Dautruyennhiet.png" />
+    <Content Include="Content\img\deinthoaimebong con.png" />
+    <Content Include="Content\img\depbaoholaodong6.png" />
+    <Content Include="Content\img\dienthoai5.png" />
+    <Content Include="Content\img\digital-vision22.jpg" />
+    <Content Include="Content\img\en.gif" />
+    <Content Include="Content\img\Eraser.png" />
+    <Content Include="Content\img\GangTayBaoHoLaoDong.png" />
+    <Content Include="Content\img\GiayBaoHoLaoDong.png" />
+    <Content Include="Content\img\giphy.gif" />
+    <Content Include="Content\img\global-map-4.png" />
+    <Content Include="Content\img\global.png" />
+    <Content Include="Content\img\godaddy.svg" />
+    <Content Include="Content\img\ImageFooter.jpg" />
+    <Content Include="Content\img\jakub-kusyk-druk-3d-cv-animacja.gif" />
+    <Content Include="Content\img\ko.gif" />
+    <Content Include="Content\img\logo.png" />
+    <Content Include="Content\img\logo1.png" />
+    <Content Include="Content\img\main.jpg" />
+    <Content Include="Content\img\MapIsuVina.PNG" />
+    <Content Include="Content\img\MayLanh.png" />
+    <Content Include="Content\img\MUNCUA.png" />
+    <Content Include="Content\img\new_dd.jpg" />
+    <Content Include="Content\img\new_dd.png" />
+    <Content Include="Content\img\NonBaoHoLaoDong.png" />
+    <Content Include="Content\img\norton.svg" />
+    <Content Include="Content\img\overview7.png" />
+    <Content Include="Content\img\pattern.jpg" />
+    <Content Include="Content\img\payment-method.png" />
+    <Content Include="Content\img\pen.png" />
+    <Content Include="Content\img\Pencil.png" />
+    <Content Include="Content\img\PencilBox.png" />
+    <Content Include="Content\img\product-1.png" />
+    <Content Include="Content\img\product-2.png" />
+    <Content Include="Content\img\product-3.png" />
+    <Content Include="Content\img\product-4.png" />
+    <Content Include="Content\img\product-5.png" />
+    <Content Include="Content\img\product-6.png" />
+    <Content Include="Content\img\product-7.png" />
+    <Content Include="Content\img\product-8.png" />
+    <Content Include="Content\img\product-9.png" />
+    <Content Include="Content\img\Product\en.gif" />
+    <Content Include="Content\img\Product\product-1.png" />
+    <Content Include="Content\img\Product\product-2.png" />
+    <Content Include="Content\img\Product\product-3.png" />
+    <Content Include="Content\img\Product\product-4.png" />
+    <Content Include="Content\img\Product\product-5.png" />
+    <Content Include="Content\img\Product\product-6.png" />
+    <Content Include="Content\img\Product\product-7.png" />
+    <Content Include="Content\img\Product\product-8.png" />
+    <Content Include="Content\img\Product\product-9.png" />
+    <Content Include="Content\img\QuanAoBaoHoLaoDong.png" />
+    <Content Include="Content\img\QuanAoBaoHoLaoDong5.png" />
+    <Content Include="Content\img\quatdien.png" />
+    <Content Include="Content\img\s1.png" />
+    <Content Include="Content\img\s2.png" />
+    <Content Include="Content\img\slider-1.jpg" />
+    <Content Include="Content\img\slider-18.jpg" />
+    <Content Include="Content\img\slider-2.jpg" />
+    <Content Include="Content\img\slider-3.jpg" />
+    <Content Include="Content\img\SONPU5.png" />
+    <Content Include="Content\img\SONputero6.png" />
+    <Content Include="Content\img\ssl.svg" />
+    <Content Include="Content\img\ThapEiffel5.png" />
+    <Content Include="Content\img\Tivi.png" />
+    <Content Include="Content\img\tochuccty.png" />
+    <Content Include="Content\img\TransferMoney.png" />
+    <Content Include="Content\img\TuinhuaPE.png" />
+    <Content Include="Content\img\Tulanh.png" />
+    <Content Include="Content\img\vi.png" />
+    <Content Include="Content\img\Vision.jfif" />
+    <Content Include="Content\img\VisionVn.png" />
+    <Content Include="Content\img\zalo.jpg" />
+    <Content Include="Content\img\zalo.png" />
+    <Content Include="Content\js\aos.js" />
+    <Content Include="Content\js\main.js" />
+    <Content Include="Content\lib\animate\animate.css" />
+    <Content Include="Content\lib\animate\animate.min.css" />
+    <Content Include="Content\lib\easing\easing.js" />
+    <Content Include="Content\lib\easing\easing.min.js" />
+    <Content Include="Content\lib\jquery.progressbar.js" />
+    <Content Include="Content\lib\jquery.progressbar.min.js" />
+    <Content Include="Content\lib\slick\ajax-loader.gif" />
+    <Content Include="Content\lib\slick\fonts\slick.svg" />
+    <Content Include="Content\lib\slick\slick-theme.css" />
+    <Content Include="Content\lib\slick\slick.css" />
+    <Content Include="Content\lib\slick\slick.js" />
+    <Content Include="Content\lib\slick\slick.min.js" />
+    <Content Include="Content\lib\wow\wow.js" />
+    <Content Include="Content\lib\wow\wow.min.js" />
+    <Content Include="Content\SubPages\css\bootstrap.min.css" />
+    <Content Include="Content\SubPages\css\style.css" />
+    <Content Include="Content\SubPages\img\about-2.jpg" />
+    <Content Include="Content\SubPages\img\about-3.png" />
+    <Content Include="Content\SubPages\img\bg.png" />
+    <Content Include="Content\SubPages\img\blog-1.jpg" />
+    <Content Include="Content\SubPages\img\blog-2.jpg" />
+    <Content Include="Content\SubPages\img\blog-3.jpg" />
+    <Content Include="Content\SubPages\img\carousel-1.jpg" />
+    <Content Include="Content\SubPages\img\carousel-2.jpg" />
+    <Content Include="Content\SubPages\img\carousel-3.jpg" />
+    <Content Include="Content\SubPages\img\customer-img-1.jpg" />
+    <Content Include="Content\SubPages\img\customer-img-2.jpg" />
+    <Content Include="Content\SubPages\img\customer-img-3.jpg" />
+    <Content Include="Content\SubPages\img\faq-img.jpg" />
+    <Content Include="Content\SubPages\img\project-3.jpg" />
+    <Content Include="Content\SubPages\img\projects-1.jpg" />
+    <Content Include="Content\SubPages\img\projects-2.jpg" />
+    <Content Include="Content\SubPages\img\service-1.jpg" />
+    <Content Include="Content\SubPages\img\service-2.jpg" />
+    <Content Include="Content\SubPages\img\service-3.jpg" />
+    <Content Include="Content\SubPages\img\service-4.jpg" />
+    <Content Include="Content\SubPages\img\team-1.jpg" />
+    <Content Include="Content\SubPages\img\team-2.jpg" />
+    <Content Include="Content\SubPages\img\team-3.jpg" />
+    <Content Include="Content\SubPages\img\team-4.jpg" />
+    <Content Include="Content\SubPages\img\testimonial-1.jpg" />
+    <Content Include="Content\SubPages\img\testimonial-2.jpg" />
+    <Content Include="Content\SubPages\img\testimonial-3.jpg" />
+    <Content Include="Content\SubPages\js\main.js" />
+    <Content Include="Content\SubPages\lib\animate\animate.css" />
+    <Content Include="Content\SubPages\lib\animate\animate.min.css" />
+    <Content Include="Content\SubPages\lib\counterup\counterup.min.js" />
+    <Content Include="Content\SubPages\lib\easing\easing.js" />
+    <Content Include="Content\SubPages\lib\easing\easing.min.js" />
+    <Content Include="Content\SubPages\lib\isotope\isotope.pkgd.js" />
+    <Content Include="Content\SubPages\lib\isotope\isotope.pkgd.min.js" />
+    <Content Include="Content\SubPages\lib\lightbox\css\lightbox.min.css" />
+    <Content Include="Content\SubPages\lib\lightbox\images\close.png" />
+    <Content Include="Content\SubPages\lib\lightbox\images\loading.gif" />
+    <Content Include="Content\SubPages\lib\lightbox\images\next.png" />
+    <Content Include="Content\SubPages\lib\lightbox\images\prev.png" />
+    <Content Include="Content\SubPages\lib\lightbox\js\lightbox.min.js" />
+    <Content Include="Content\SubPages\lib\owlcarousel\assets\ajax-loader.gif" />
+    <Content Include="Content\SubPages\lib\owlcarousel\assets\owl.carousel.css" />
+    <Content Include="Content\SubPages\lib\owlcarousel\assets\owl.carousel.min.css" />
+    <Content Include="Content\SubPages\lib\owlcarousel\assets\owl.theme.default.css" />
+    <Content Include="Content\SubPages\lib\owlcarousel\assets\owl.theme.default.min.css" />
+    <Content Include="Content\SubPages\lib\owlcarousel\assets\owl.theme.green.css" />
+    <Content Include="Content\SubPages\lib\owlcarousel\assets\owl.theme.green.min.css" />
+    <Content Include="Content\SubPages\lib\owlcarousel\assets\owl.video.play.png" />
+    <Content Include="Content\SubPages\lib\owlcarousel\owl.carousel.js" />
+    <Content Include="Content\SubPages\lib\owlcarousel\owl.carousel.min.js" />
+    <Content Include="Content\SubPages\lib\typed\typed.js" />
+    <Content Include="Content\SubPages\lib\typed\typed.min.js" />
+    <Content Include="Content\SubPages\lib\waypoints\waypoints.min.js" />
+    <Content Include="Content\SubPages\lib\wow\wow.js" />
+    <Content Include="Content\SubPages\lib\wow\wow.min.js" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Content\lib\slick\config.rb" />
+    <Content Include="Content\lib\slick\fonts\slick.eot" />
+    <Content Include="Content\lib\slick\fonts\slick.ttf" />
+    <Content Include="Content\lib\slick\fonts\slick.woff" />
+    <Content Include="Content\lib\slick\slick-theme.less" />
+    <Content Include="Content\lib\slick\slick-theme.scss" />
+    <Content Include="Content\lib\slick\slick.less" />
+    <Content Include="Content\lib\slick\slick.scss" />
+    <Content Include="Content\HomePage\bootstrap-grid.css.map" />
+    <Content Include="Content\HomePage\bootstrap-grid.min.css.map" />
+    <Content Include="Content\HomePage\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\HomePage\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\HomePage\bootstrap-reboot.css.map" />
+    <Content Include="Content\HomePage\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\HomePage\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\HomePage\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\HomePage\bootstrap-utilities.css.map" />
+    <Content Include="Content\HomePage\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\HomePage\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\HomePage\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\HomePage\bootstrap.css.map" />
+    <Content Include="Content\HomePage\bootstrap.min.css.map" />
+    <Content Include="Content\HomePage\bootstrap.rtl.css.map" />
+    <Content Include="Content\HomePage\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\HomePage\css\css2" />
+    <Content Include="Content\SubPages\lib\owlcarousel\LICENSE" />
+    <Content Include="Content\SubPages\lib\waypoints\links.php" />
+    <Content Include="Content\SubPages\scss\bootstrap.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\bootstrap-grid.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\bootstrap-reboot.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\bootstrap-utilities.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\bootstrap.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_floating-labels.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_form-check.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_form-control.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_form-range.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_form-select.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_form-text.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_input-group.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_labels.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\forms\_validation.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\helpers\_clearfix.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\helpers\_colored-links.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\helpers\_position.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\helpers\_ratio.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\helpers\_stretched-link.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\helpers\_text-truncation.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\helpers\_visually-hidden.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_alert.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_border-radius.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_box-shadow.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_breakpoints.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_buttons.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_caret.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_clearfix.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_color-scheme.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_container.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_deprecate.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_forms.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_gradients.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_grid.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_image.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_list-group.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_lists.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_pagination.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_reset-text.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_resize.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_table-variants.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_text-truncate.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_transition.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_utilities.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\mixins\_visually-hidden.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\utilities\_api.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\vendor\_rfs.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_accordion.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_alert.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_badge.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_breadcrumb.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_button-group.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_buttons.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_card.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_carousel.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_close.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_containers.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_dropdown.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_forms.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_functions.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_grid.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_helpers.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_images.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_list-group.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_mixins.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_modal.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_nav.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_navbar.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_offcanvas.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_pagination.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_popover.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_progress.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_reboot.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_root.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_spinners.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_tables.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_toasts.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_tooltip.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_transitions.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_type.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_utilities.scss" />
+    <Content Include="Content\SubPages\scss\bootstrap\scss\_variables.scss" />
+    <Content Include="Content\lib\progressbar.jquery.json" />
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Views\Home\bootstrap-ecommerce-template.jpg" />
+    <Content Include="Views\Shared\about.html" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Product.cshtml" />
+    <Content Include="Views\Shared\_Categories.cshtml" />
+    <Content Include="Views\Shared\_Categories1.cshtml" />
+    <Content Include="Views\Shared\_RecentProduct.cshtml" />
+    <Content Include="Views\Shared\_ProductTags.cshtml" />
+    <Content Include="Views\Shared\_CategoriesDetail.cshtml" />
+    <Content Include="Views\Shared\_FeaturedProduct.cshtml" />
+    <Content Include="Views\Home\MyAccount.cshtml" />
+    <Content Include="Views\Shared\_LayoutAdmin.cshtml" />
+    <Content Include="Views\Admin\Index.cshtml" />
+    <Content Include="Views\Shared\_ModalMail.cshtml" />
+    <Content Include="Views\Shared\_SliderBanner.cshtml" />
+    <Content Include="Views\Shared\_ProductRecent.cshtml" />
+    <Content Include="Views\Shared\_Partners.cshtml" />
+    <Content Include="Views\Shared\_ProductRelated.cshtml" />
+    <Content Include="Views\Shared\_Footer.cshtml" />
+    <Content Include="Views\Shared\_Header.cshtml" />
+    <Content Include="Views\Shared\_Slogan.cshtml" />
+    <Content Include="Views\Home\_Construction.cshtml" />
+    <Content Include="Views\Shared\_SubFooterLinksVn.cshtml" />
+    <Content Include="Views\Shared\_SubFooterLinksEn.cshtml" />
+    <Content Include="Views\Shared\_SubFooterLinksKo.cshtml" />
+    <Content Include="Views\Shared\_SubFooterUsefulEn.cshtml" />
+    <Content Include="Views\Shared\_SubFooterUsefulKo.cshtml" />
+    <Content Include="Views\Shared\_SubFooterUsefulVn.cshtml" />
+    <Content Include="Views\Shared\_MenuEn.cshtml" />
+    <Content Include="Views\Shared\_MenuVn.cshtml" />
+    <Content Include="Views\Shared\_MenuKo.cshtml" />
+    <Content Include="Views\Shared\_CategoriesDetailEn.cshtml" />
+    <Content Include="Views\Shared\_CategoriesDetailVn.cshtml" />
+    <Content Include="Views\Shared\_CategoriesDetailKo.cshtml" />
+    <Content Include="Views\Shared\_RecentProductEn.cshtml" />
+    <Content Include="Views\Shared\_RecentProductKo.cshtml" />
+    <Content Include="Views\Shared\_RecentProductVn.cshtml" />
+    <Content Include="Views\Shared\_enlarge.cshtml" />
+    <Content Include="Views\Shared\_enlarge1.cshtml" />
+    <Content Include="Views\Shared\_feedback.cshtml" />
+    <Content Include="Views\Home\AboutMe.cshtml" />
+    <Content Include="Views\Categories\Create.cshtml" />
+    <Content Include="Views\Categories\Delete.cshtml" />
+    <Content Include="Views\Categories\Details.cshtml" />
+    <Content Include="Views\Categories\Edit.cshtml" />
+    <Content Include="Views\Shared\_MenuEnAmin.cshtml" />
+    <Content Include="Views\Shared\_MenuKoAdmin.cshtml" />
+    <Content Include="Views\Shared\_MenuVnAdmin.cshtml" />
+    <Content Include="Views\Shared\_Error.cshtml" />
+    <Content Include="Views\Home\Search_detail.cshtml" />
+    <Content Include="Views\Home\NotFound.cshtml" />
+    <Content Include="Views\Shared\_LiveChat.cshtml" />
+    <Content Include="Views\Home\Customer.cshtml" />
+    <Content Include="Views\Shared\_Succeed.cshtml" />
+    <Content Include="Views\Home\Error.cshtml" />
+    <Content Include="Views\Categories\CustomerHistory.cshtml" />
+    <Content Include="Views\Home\Succeed.cshtml" />
+    <Content Include="Views\Shared\_CartList_En.cshtml" />
+    <Content Include="Views\Shared\_CartList_Vn.cshtml" />
+    <Content Include="Views\Shared\_CartList_Ko.cshtml" />
+    <Content Include="Views\Shared\MyAccount_En.cshtml" />
+    <Content Include="Views\Shared\MyAccount_Vn.cshtml" />
+    <Content Include="Views\Shared\MyAccount_Ko.cshtml" />
+    <Content Include="Views\Shared\_Recruitment_En.cshtml" />
+    <Content Include="Views\Shared\_Recruitment_Ko.cshtml" />
+    <Content Include="Views\Home\Recruitment_Ko.cshtml" />
+    <Content Include="Views\Shared\_Recruitment_Vn.cshtml" />
+    <Content Include="Views\Shared\_JobDetail_En.cshtml" />
+    <Content Include="Views\Shared\_JobDetail_Ko.cshtml" />
+    <Content Include="Views\Shared\_JobDetail_Vn.cshtml" />
+    <Content Include="Views\Shared\_Layout - Copy.cshtml" />
+    <Content Include="Views\Shared\_Slider2.cshtml" />
+    <Content Include="Views\Home\Location.cshtml" />
+    <Content Include="Views\Shared\_Layout2.cshtml" />
+    <Content Include="Views\Shared\_Footer2.cshtml" />
+    <Content Include="Views\Home\Recruitment1.cshtml" />
+    <Content Include="Views\Home\Category1.cshtml" />
+    <Content Include="Views\Home\Product_detail1.cshtml" />
+    <Content Include="Views\Home\History.cshtml" />
+    <Content Include="Views\Home\Mission.cshtml" />
+    <Content Include="Views\Home\Index - Copy.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Home\Category - Copy.cshtml" />
+    <Content Include="Views\Home\Category.cshtml" />
+    <Content Include="Views\Shared\_HeaderFont.cshtml" />
+    <Content Include="Views\Shared\_FooterJquery.cshtml" />
+    <Content Include="Views\Home\Product_detail - Copy.cshtml" />
+    <Content Include="Views\Home\Product_detail.cshtml" />
+    <Content Include="Views\Home\CartList - Copy.cshtml" />
+    <Content Include="Views\Home\Career - Copy.cshtml" />
+    <Content Include="Views\Home\Career.cshtml" />
+    <Content Include="Views\Home\Recruitment - Copy.cshtml" />
+    <Content Include="Views\Home\Recruitment.cshtml" />
+    <Content Include="Views\Home\JobDetail - Copy.cshtml" />
+    <Content Include="Views\Home\JobDetail.cshtml" />
+    <Content Include="Views\Home\Newest - Copy.cshtml" />
+    <Content Include="Views\Home\Newest.cshtml" />
+    <Content Include="Views\Home\Popular - Copy.cshtml" />
+    <Content Include="Views\Home\Popular.cshtml" />
+    <Content Include="Views\Home\CartList.cshtml" />
+    <Content Include="Views\Home\HistoryCompany.cshtml" />
+    <Content Include="Views\Shared\_Career_En.cshtml" />
+    <Content Include="Views\Shared\_Career_Ko.cshtml" />
+    <Content Include="Views\Shared\_Career_Vn.cshtml" />
+    <Content Include="Views\Home\Index1.cshtml" />
+    <Content Include="Views\Home\Contact - Copy.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Production.cshtml" />
+    <Content Include="Views\Home\Subwebpage1.cshtml" />
+    <Content Include="Views\Home\MRO.cshtml" />
+    <Content Include="Views\Home\Print3D.cshtml" />
+    <Content Include="Views\Home\Construction.cshtml" />
+    <Content Include="Views\Home\Vision - Copy.cshtml" />
+    <Content Include="Views\Home\Vision.cshtml" />
+    <Content Include="Views\Home\MRO - Copy.cshtml" />
+    <Content Include="Views\Home\Login - Copy.cshtml" />
+    <Content Include="Views\Categories\Index - Copy.cshtml" />
+    <Content Include="Views\Categories\Index.cshtml" />
+    <Content Include="Views\Home\Product1.cshtml" />
+    <Content Include="Views\Home\Product2.cshtml" />
+    <Content Include="Views\Home\Category - Copy %282%29.cshtml" />
+    <Content Include="Views\Home\History_Company.cshtml" />
+    <Content Include="Views\Home\Overview.cshtml" />
+    <Content Include="Views\Shared\_Layout3.cshtml" />
+    <Content Include="Views\Home\TestMobile.cshtml" />
+    <Content Include="Views\Home\TestDevices.cshtml" />
+    <Content Include="Views\Home\Tablet.cshtml" />
+    <Content Include="Views\Home\Mobile.cshtml" />
+    <Content Include="Views\Home\Television.cshtml" />
+    <Content Include="Views\Shared\_UploadContent.cshtml" />
+    <Content Include="Views\Categories\Upload2.cshtml" />
+    <Content Include="Views\Shared\_UploadContent2.cshtml" />
+    <Content Include="Views\Shared\_Layout4.cshtml" />
+    <Content Include="Views\Admin\Test.cshtml" />
+    <Content Include="Views\Home\Login.cshtml" />
+    <Content Include="Views\Shared\_ProductDetail.cshtml" />
+    <Content Include="Views\Home\About - Copy.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Innovation.cshtml" />
+    <Content Include="Views\Shared\_Layout1 - Copy.cshtml" />
+    <Content Include="Views\Shared\_Layout2 - Copy.cshtml" />
+    <Content Include="Views\Shared\_Slogan1.cshtml" />
+    <Content Include="Views\Home\CategoryRecent.cshtml" />
+    <Content Include="Views\Shared\_CategoriesRecent.cshtml" />
+    <Content Include="Views\Home\CategoryNewest.cshtml" />
+    <Content Include="Views\Home\CategoryPopular.cshtml" />
+    <Content Include="Views\Home\Search_Category - Copy.cshtml" />
+    <Content Include="Views\Home\Search_Category.cshtml" />
+    <Content Include="Views\Shared\_LayoutTestMobile.cshtml" />
+    <Content Include="Views\Home\TestDeviceMobile.cshtml" />
+    <Content Include="Views\Shared\_LayoutTestMobile1.cshtml" />
+    <Content Include="Views\Home\TestDeviceMobile1.cshtml" />
+    <Content Include="Views\Shared\_MobileInterface.cshtml" />
+    <Content Include="Views\Shared\_Layout1.cshtml" />
+    <Content Include="Views\Shared\_Layout3 - Copy.cshtml" />
+    <Content Include="Views\Shared\LayoutMobile.cshtml" />
+    <Content Include="Views\Shared\_Loading.cshtml" />
+    <Content Include="Views\Home\_MenuEn.cshtml" />
+    <Content Include="Views\Home\_MenuVn.cshtml" />
+    <Content Include="Views\Home\_MenuKo.cshtml" />
+    <Content Include="Views\Home\HandleLanguge.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Content\img\Chemical\" />
+    <Folder Include="Content\img\Electronic\" />
+    <Folder Include="Content\img\Shipping-Packaging\" />
+    <Folder Include="Content\img\Stationery\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50514</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:50514/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

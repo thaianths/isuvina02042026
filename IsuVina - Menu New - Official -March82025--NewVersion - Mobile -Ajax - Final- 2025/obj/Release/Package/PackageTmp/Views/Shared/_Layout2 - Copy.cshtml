@@ -1,0 +1,1192 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+    <link rel="stylesheet" type="text/css" href="https://fastly.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/HomePage/css/normalize.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/HomePage/css/common.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/HomePage/css/styles.css">
+    <link rel="stylesheet" type="text/css" href="~/Content/HomePage/css/new_main.css">
+
+    <script src="~/Content/HomePage/javascript/jquery.min.js"></script>
+    <script src="~/Content/HomePage/javascript/jquery-3.7.1.min.js"></script>
+    <script src="~/Content/HomePage/javascript/common.js"></script>
+    <script src="~/Content/HomePage/javascript/mobile.js"></script>
+
+    <link rel="stylesheet" href="~/Content/HomePage/css/animate.css">
+    <link rel="stylesheet" href="~/Content/HomePage/css/aos.css">
+    <script src="~/Content/HomePage/javascript/HomePage/aos.js"></script>
+
+    @*<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>*@
+
+    <meta content="Bootstrap Ecommerce Template" name="keywords">
+    <meta content="Bootstrap Ecommerce Template Free Download" name="description">
+
+    <!-- Favicon -->
+    <link href="~/Content/img/favicon.ico" rel="icon">
+
+
+    <style>
+        .back-to-top {
+            bottom:30px !important;
+            right: 52px !important;
+        }
+
+
+        .flex-container {
+            width: 100%;
+            display: flex;
+            flex-wrap: nowrap;
+            background-color: DodgerBlue;
+            justify-content: center
+        }
+
+            .flex-container > div {
+                background-color: #f1f1f1;
+                font-size: 20px;
+            }
+
+        body {
+            margin: 0;
+        }
+
+        .topnav {
+            overflow: hidden;
+            background-color: #333;
+            z-index: 1;
+        }
+
+            .topnav a {
+                float: left;
+                display: block;
+                color: #f2f2f2;
+                text-align: center;
+                padding: 14px 16px;
+                text-decoration: none;
+                font-size: 17px;
+            }
+
+        .active {
+            background-color: #04AA6D;
+            color: white;
+        }
+
+        .topnav .icon {
+            display: none;
+        }
+
+        .dropdown {
+            float: left;
+        }
+
+            .dropdown .dropbtn {
+                font-size: 17px;
+                border: none;
+                outline: none;
+                color: white;
+                padding: 14px 16px;
+                background-color: inherit;
+                font-family: inherit;
+                margin: 0;
+            }
+
+        .dropdown-content {
+            display: none;
+            background-color: #0f005f;
+            border-top: 1px solid white;
+            z-index: 1;
+            position: absolute;
+        }
+
+        .dropdown-content1 {
+            display: none;
+            background-color: greenyellow;
+            border-top: 1px solid white;
+            z-index: 1;
+            position: absolute;
+        }
+
+
+        .dropdown-content a {
+            float: none;
+            color: white;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            text-align: center;
+        }
+
+        .topnav a:hover, .dropdown:hover .dropbtn {
+            /*  background-color: #555;
+          color: white; */
+        }
+
+        /* .dropdown-content a:hover {
+          background-color: #ddd;
+          color: black;
+        } */
+
+        /* .topnav:hover .dropdown-content {
+          display: block;
+
+        } */
+
+
+        .myEnLanguage {
+            display: none !important;
+        }
+
+        .myVnLanguage {
+            display: none !important;
+        }
+
+        .myKoLanguage {
+            display: none !important;
+        }
+
+
+
+
+        .item {
+            text-decoration: none;
+        }
+
+            .item:hover {
+                text-decoration: underline;
+            }
+
+        /*    .item:hover .item .dropdown-content {
+                        display: block;
+                    } */
+
+
+        @@media screen and (max-width: 600px) {
+            #dreamup {
+                display: none
+            }
+            #ksmfactory {
+                display: none
+            }
+            #newspic{
+                display:none
+            }
+
+            .topnav a:not(:first-child), .dropdown .dropbtn {
+                display: none;
+            }
+
+            .topnav a.icon {
+                float: right;
+                display: block;
+            }
+
+            #subtopnav {
+                display: none
+            }
+        }
+
+        .MoveSubMenu {
+            margin-top: 35px;
+        }
+
+        .BackgroundColorForAll {
+            background-color: #0f005f !important;
+        }
+
+        .MarginTopSubMenu {
+            padding-top: 25px;
+        }
+
+        .NavSetting {
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 20px;
+            font-weight: 400;
+            white-space: nowrap;
+            text-align: center
+        }
+
+        a:hover {
+            color: white
+        }
+        * {
+            font-family: "pretendard";
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper" style="min-height: calc(100vh - 70px); ">
+    <div id="myTopnav" class="flex-container BackgroundColorForAll" style=" position:fixed;top:0px;z-index:20">
+        <div class="BackgroundColorForAll" style="background-color: blue; text-align: left; width: 350px; margin: 0 35px; padding: 35px 0">
+            <a href="~/Home/Index">
+                <img src="/Content/HomePage/image/new_cw23.png" style=" width: 128px; height: 18px;">
+            </a>
+            @*curtain*@
+            <div id="end" class="dropdown-content1 subtopnav MoveSubMenu BackgroundColorForAll" style="height: 480px; width: 100%; left: 0px">
+            </div>
+        </div>
+
+        @*    first elements *@
+
+        <div class="BackgroundColorForAll" onmousemove="myFunction1()" onmouseout="myFunction3()"
+             style="z-index:20;
+
+                        padding:35px 0;
+                        margin:0 35px;">
+            <div class="item BackgroundColorForAll NavSetting" style="
+                       ">
+                <a class="item BackgroundColorForAll NavSetting" href="~/Home/About" style="cursor:pointer!important">
+                    ABOUT US
+                </a>
+            </div>
+            @*
+            <div id="dropdown_content1" class="dropdown-content bgcolor" style="width:200px;position:absolute;z-index:20">
+            *@
+        <div id="dropdown_content1" class="dropdown-content MoveSubMenu BackgroundColorForAll MarginTopSubMenu" style="position:absolute;z-index:20;background-color:red">
+            @*<a href="~/Home/History">회사소개</a>
+        <a href="~/Home/Mission">회사 연혁</a>
+        <a href="#">회사 비전</a>
+        <a href="#">회사의 사명</a>*@
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <a href="~/Home/Overview" style="text-align:left">Overview</a>
+                <a href="~/Home/Vision" style="text-align:left">Vision</a>
+                <a href="~/Home/Contact" style="text-align:left">Contact</a>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+
+                <a href="~/Home/Overview" style="text-align:left">회사소개</a>
+                <a href="~/Home/Vision" style="text-align:left">회사 비전</a>
+                <a href="~/Home/Contact" style="text-align:left">연락하다</a>
+
+            }
+            else
+            {
+                <a href="~/Home/Overview" style="text-align:left">Giới thiệu </a>
+                <a href="~/Home/Vision" style="text-align:left">Tầm nhìn </a>
+                <a href="~/Home/Contact" style="text-align:left">Liên hệ</a>
+
+            }
+
+        </div>
+        </div>
+        @*    second elements *@
+        <div class="BackgroundColorForAll" onmousemove="myFunction1()" onmouseout="myFunction3()" style="z-index:20;
+                       padding:35px 0;
+                      margin:0 35px;">
+            <div class="item BackgroundColorForAll NavSetting">
+                
+                <a href="~/Home/Innovation" style="cursor:pointer!important">
+                    INNOVATION
+                </a>
+            </div>
+            <div id="dropdown_content2" class="dropdown-content MoveSubMenu BackgroundColorForAll MarginTopSubMenu" style="background-color:blue;position:absolute;z-index:20">
+                @*<a href="#">혁신</a>
+        <a href="#">혁신</a>*@
+
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+
+                    <li><a href="~/Home/MRO" title="" style="text-align:left">MRO</a></li>
+                    <li><a href="~/Home/Construction" title="" style="text-align:left">Construction</a></li>
+                    <li><a href="~/Home/Print3D" title="" style="text-align:left">3D Print</a></li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+
+                    <li><a href="~/Home/MRO" title="" style="text-align:left">MRO</a></li>
+                    <li><a href="~/Home/Construction" title="" style="text-align:left">건설</a></li>
+                    <li><a href="~/Home/Print3D" title="" style="text-align:left">3D</a></li>
+
+                }
+                else
+                {
+                    <li><a href="~/Home/MRO" style="text-align:left">MRO</a></li>
+                    <li><a href="~/Home/Construction" title="" style="text-align:left">Xây dựng</a></li>
+                    <li><a href="~/Home/Print3D" title="" style="text-align:left">In 3D</a></li>
+
+                }
+
+            </div>
+        </div>
+        @*    third elements *@
+
+        <div class="BackgroundColorForAll" onmousemove="myFunction1()" onmouseout="myFunction3()" style="z-index:20;
+                     padding:35px 0; margin:0 35px;">
+            <a class="item BackgroundColorForAll NavSetting"  href="~/Home/Production" style="cursor:pointer!important">
+                PRODUCTION
+            </a>
+            <div id="dropdown_content3" class="dropdown-content MoveSubMenu BackgroundColorForAll MarginTopSubMenu" style="background-color:aqua;position:absolute;z-index:20">
+
+
+                @*<a href="~/Home/Category/5" >화학적인</a>
+        <a href="~/Home/Category/1" >문방구</a>
+        <a href="~/Home/Category/6" >쇼핑-패키지</a>
+        <a href="~/Home/Category/3" >노동 보호</a>
+        <a href="~/Home/Category/4" >전자제품</a>*@
+
+
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+
+                    <a href="~/Home/Category/5" style="text-align:left">Factory Supplies</a>
+                    <a href="~/Home/Category/1" style="text-align:left">Office Supplies equipment</a>
+                    @*<a href="~/Home/Category/7" class="dropdown-item">건설</a>
+            <a href="~/Home/Category/2" class="dropdown-item">3D 프린팅</a>*@
+                    <a href="~/Home/Category/6" style="text-align:left">Service</a>
+                    <a href="~/Home/Category/3" style="text-align:left">Packaging</a>
+                    <a href="~/Home/Category/4" style="text-align:left">Medical</a>
+                    <a href="~/Home/Category/4" style="text-align:left">Promotion</a>
+                    <a href="~/Home/Category/4" style="text-align:left">Raw Material</a>
+                    <a href="~/Home/Category/4" style="text-align:left">Spare Part</a>
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+
+                    <a href="~/Home/Category/5" style="text-align:left">화학적인</a>
+                    <a href="~/Home/Category/1" style="text-align:left">문방구</a>
+                    @*<a href="~/Home/Category/7" class="dropdown-item">건설</a>
+            <a href="~/Home/Category/2" class="dropdown-item">3D 프린팅</a>*@
+                    <a href="~/Home/Category/6" style="text-align:left">쇼핑-패키지</a>
+                    <a href="~/Home/Category/3" style="text-align:left">노동 보호</a>
+                    <a href="~/Home/Category/4" style="text-align:left">전자제품</a>
+
+
+                }
+                else
+                {
+                    <a href="~/Home/Category/5" style="text-align:left">Hóa chất</a>
+                    <a href="~/Home/Category/1" style="text-align:left">Văn phòng phẩm</a>
+                    @*<a href="~/Home/Category/7" class="dropdown-item">건설</a>
+            <a href="~/Home/Category/2" class="dropdown-item">3D 프린팅</a>*@
+                    <a href="~/Home/Category/6" style="text-align:left">Đóng gói</a>
+                    <a href="~/Home/Category/3" style="text-align:left">Bảo hộ lao động</a>
+                    <a href="~/Home/Category/4" style="text-align:left">Thiết bị điện tử</a>
+
+                }
+
+            </div>
+        </div>
+        @*    forth elements *@
+
+        <div class="BackgroundColorForAll" onmousemove="myFunction1()" onmouseout="myFunction3()" style="z-index:20;padding:35px 0;margin-left:35px ">
+            <div class="item BackgroundColorForAll " style="
+                      ">
+
+                <a class="NavSetting" style="cursor:pointer" href="~/Home/Career">CAREER</a>
+            </div>
+        </div>
+
+       
+        <div class="BackgroundColorForAll" style="position:relative;text-align: right;width:435px; padding-top:35px;margin-right:35px;background-color:blue">
+            @*KOREAN*@
+            @*<div class="instar">*@
+            <div class="" style="position:absolute;top:32px;right:145px">
+                <a href="~/Home/Login" target="_blank">
+                    <img style="width:30px" src="~/Content/HomePage/image/instar.png" alt="instar">
+                </a>
+            </div>
+            <!--<ul class="top_new_lang" style="border: 3px solid rgb(255, 255, 255);height:0px">
+    <li class="new_lang lang-white" style="">
+        <img src="~/Content/HomePage/image/lan2w.png" style="top: 2px;left:-5px " class="new_limg1 t_new_limg1" alt="">
+        <div style="margin-left: 13px; margin-right: 13px">
+            <a  href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255);">Korean</a>-->
+            @*<a href="#" class="new_en t_new_en" style="color: rgb(255, 255, 255);">English1</a>*@
+            <!--<a id="EnLanguage"  href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);display:none!important">English</a>
+            </div>
+            <img onclick="myLang()" src="~/Content/HomePage/image/lan1w.png" style="top:8px!important" class="new_limg2 t_new_limg2" alt="">
+        </li>
+    </ul>-->
+            @*<ul class="top_new_lang" style="border: 3px solid rgb(255, 255, 255);height:0px">
+            <li class="new_lang lang-white" style="">
+                <img src="~/Content/HomePage/image/lan2w.png" style="top: 2px;left:-2px " class="new_limg1 t_new_limg1" alt="">
+                <div style="margin-left: 13px; margin-right: 6px; background-color: #0f005f; padding-right: 8px !important; padding-bottom: 4px ">
+
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+
+                        <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);">English</a>
+                        <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255);display:none!important ">Korean</a>
+                        <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important">VNese</a>
+
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+
+                        <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);display: none !important ">English</a>
+                        <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); ">Korean</a>
+                        <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important ">VNese</a>
+
+
+
+                    }
+                    else
+                    {
+                        <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important ">English</a>
+                        <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); display: none !important ">Korean</a>
+                        <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);  ">VNese</a>
+
+
+                    }
+
+
+                </div>
+                <img onclick="myLang()" src="~/Content/HomePage/image/lan1w.png" style="top:8px!important" class="new_limg2 t_new_limg2" alt="">
+            </li>
+        </ul>*@
+
+            <ul class="top_new_lang" style="border: 3px solid rgb(255, 255, 255);height:0px">
+                <li class="new_lang lang-white" style="">
+                    <img src="~/Content/HomePage/image/lan2w.png" style="top: 2px;left:-14px " class="new_limg1 t_new_limg1" alt="">
+                    <div style="margin-left: 13px; margin-right: 6px;  padding-right: 8px !important; padding-bottom: 2px; padding-top: 2px; ">
+                        @*<a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); display: none !important;">Korean</a>
+                    <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important; ">VNese</a>
+                    <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);display:none !important">English</a>*@
+
+
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+
+                            <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); width: 62px !important; margin-left: 4px; font-size: 16px;margin-bottom:-5px">English</a>
+                            <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); display: none !important; width: 62px !important; margin-left: 4px; font-size: 16px; margin-bottom: -5px ">Korean</a>
+                            <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important; width: 62px !important; margin-left: 1px; font-size: 16px; ">VNese</a>
+
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+
+                            <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); width: 62px !important; margin-left: 4px; font-size: 16px; display: none !important; ">English</a>
+                            <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); width: 62px !important; margin-left: 4px; font-size: 16px; ">Korean</a>
+                            <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important; width: 62px !important; margin-left: 1px; font-size: 16px; ">VNese</a>
+
+                        }
+                        else
+                        {
+                            <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); width: 62px !important; margin-left: 4px; font-size: 16px; display: none !important; ">English</a>
+                            <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); display: none !important; width: 62px !important; margin-left: 4px; font-size: 16px; ">Korean</a>
+                            <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);  width: 62px !important; margin-left: 1px; font-size: 16px; ">VNese</a>
+
+                        }
+
+
+                    </div>
+                    <img onclick="myLang()" src="~/Content/HomePage/image/lan1w.png" style="top:8px!important" class="new_limg2 t_new_limg2" alt="">
+                </li>
+            </ul>
+
+            <!--<ul class="top_new_lang" style="border: 3px solid rgb(255, 255, 255);height:0px">
+                <li class="new_lang lang-white" style="">
+                    <img src="~/Content/HomePage/image/lan2w.png" style="top: 2px;left:-14px " class="new_limg1 t_new_limg1" alt="">
+                    <div style="margin-left: 13px; margin-right: 6px;  padding-right: 8px !important; padding-bottom: 2px; padding-top: 2px; ">-->
+                        @*<a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); display: none !important;">Korean</a>
+                    <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important; ">VNese</a>
+                    <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);display:none !important">English</a>*@
+
+                        <!--<a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); width: 62px !important; margin-left: 4px; font-size: 16px; ">English</a>
+                        <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); display: none !important; width: 62px !important; margin-left: 4px; font-size: 16px; ">Korean</a>
+                        <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important; width: 62px !important; margin-left: 1px; font-size: 16px; ">VNese</a>-->
+
+
+
+                        @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+
+                        <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);">English</a>
+                        <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255);display:none!important ">Korean</a>
+                        <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important">VNese</a>
+
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+
+                        <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);display: none !important ">English</a>
+                        <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); ">Korean</a>
+                        <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important ">VNese</a>
+
+
+
+                    }
+                    else
+                    {
+                        <a id="EnLanguage" href="~/Home/HandleLanguge/en" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255); display: none !important ">English</a>
+                        <a id="KoLanguage" href="~/Home/HandleLanguge/ko" class="new_ko t_new_ko" style="color: rgb(255, 255, 255); display: none !important ">Korean</a>
+                        <a id="VnLanguage" href="~/Home/HandleLanguge/vn" class="new_en t_new_en new_bl2" style="color: rgb(255, 255, 255);  ">VNese</a>
+
+
+                    }*@
+
+
+                    <!--</div>
+                    <img onclick="myLang()" src="~/Content/HomePage/image/lan1w.png" style="top:8px!important" class="new_limg2 t_new_limg2" alt="">
+                </li>
+            </ul>-->
+
+        </div>
+    </div>
+
+    @*<img src="~/Content/image/slider-1.png" style="width: 100%!important; height: 100%" />*@
+
+
+    @RenderBody()
+</div>
+    <div class="new_footer" style="position: relative !important; padding-top:60px;margin-top:-20px">
+        <img style="position:absolute;bottom:0px;height:100%;width:100%" src="~/Content/HomePage/image/new_main3.png" />
+
+        <div class="f_logo" style="z-index:20">
+            <img src="~/Content/HomePage/image/f_logo.png" alt="IsuVina">
+        </div>
+        <ul class="f_text1" style="z-index:20">
+            <li>ABOUT US</li>
+            <li>INNOVATION</li>
+            <li><a href="~/Home/Production" style="cursor:pointer">PRODUCTION</a></li>
+            <li><a href="~/Home/Career" style="cursor:pointer">CAREER</a></li>
+            <p>COPYRIGHT © 2024 ISUVINA ALL RIGHTS RESERVED</p>
+        </ul>
+        <ul class="f_text2" style="z-index:20">
+            <li><a href="#" target="blank">위치안내</a></li>
+            <li><a href="#" target="blank">사이트 이용약관 / 이용지침</a></li>
+            <li><a href="#" target="blank">인재채용</a></li>
+            <li><a href="#" target="blank">사이트맵</a></li>
+        </ul>
+        <!--<div class="new_lang bbot">
+        <img src="~/Content/image/lan2.png" class="new_limg1" alt="창신">
+        <div>-->
+        @*<a href="#" class="new_ko">Korean</a>*@
+        <!--<a href="#" class="new_en b_new_en">English</a>
+            </div>
+            <img src="~/Content/image/lan1.png" class="new_limg2 b_new_limg2" alt="">
+            <span class="border_b"></span>
+        </div>-->
+        @*<ul class="new_top new_top2">*@
+
+        <a href="~/Home/Location/" target="blank"><img src="~/Content/HomePage/image/z1.png" style="position:absolute;right:50px;top:50px" alt=""></a>
+        @*<li><img src="~/Content/image/t1.png" class="go-top" alt=""></li>*@
+
+    </div>
+    <style>
+        @@media (max-width: 1000px) {
+            /* .test {
+            width: 100%;
+            height: 550px;
+            background-color: greenyellow
+        }*/
+            #mobile-header {
+                display: block !important
+            }
+
+            #myTopnav {
+                display: none !important
+            }
+            /*.resizelistener {
+                width: 100% !important;
+                object-fit: contain !important;
+                background-size: contain !important;
+                top: 50% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                background: #fff;
+            }*/
+        }
+
+        .go-top {
+            position: initial;
+            right: 0px;
+            font-size: 0;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            border: 0;
+            text-align: initial;
+            line-height: 0;
+            background: none;
+        }
+
+        .con-hide2 {
+            transition: 0.1s;
+            background-color: #0f005f !important;
+            border-bottom: 0 !important;
+        }
+
+            .con-hide2 .header-top .header-gnb .mainmenu > li > a.menu-black {
+                color: #fff !important;
+            }
+
+        .header-logo .logo-white {
+            background-image: url(~/Content/HomePage/image/new_cw.png) !important;
+        }
+
+        .con-hide2 .submenu ul li a {
+            color: #fff;
+        }
+
+        .con-hide2 .bg-submenu {
+            background-color: #0f005f;
+        }
+    </style>
+
+
+    <!-- Mobile Menu  -->
+    @*<div class="layer-mask" style="display:block"></div>*@
+
+<div id="mobile-header" onclick="openMenuMobile()" style="display: none;">
+    <header class="wrapper bg-header" style="display: block!important;">
+        <div class="header-nav">
+            <div class="m-header-logo">
+                <a href="#" class="logo-black logo-white"></a>
+            </div>
+            <div class="icon-toggle text-right">
+
+                <div style="display:inline-block">
+                    <div class="open-menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <section id="sectionMobile" class="wrapper gnb-wrapper" style="position: fixed; width: 424px; background-color: #fff; z-index: 10000; height: 100%; top: 0px; right: 0px;display: none !important;">
+        <div class="close-menu" onclick="javascript: void (0); closeMenuMobile();j">
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="mnb">
+            <div class="m-lang">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <a href="~/Home/HandleLanguge/ko" onclick="changeLang('ko')" class="kor">KOR</a>
+                    <a href="~/Home/HandleLanguge/en" onclick="changeLang('en')" class="active eng">ENG</a>
+                    <a href="~/Home/HandleLanguge/vn" onclick="changeLang('vn')" class="vie">VIE</a>
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <a href="~/Home/HandleLanguge/ko" onclick="changeLang('ko')" class="active kor">KOR</a>
+                    <a href="~/Home/HandleLanguge/en" onclick="changeLang('en')" class="eng">ENG</a>
+                    <a href="~/Home/HandleLanguge/vn" onclick="changeLang('vn')" class="vie">VIE</a>
+                }
+                else
+                {
+                    <a href="~/Home/HandleLanguge/ko" onclick="changeLang('ko')" class="kor">KOR</a>
+                    <a href="~/Home/HandleLanguge/en" onclick="changeLang('en')" class="eng">ENG</a>
+                    <a href="~/Home/HandleLanguge/vn" onclick="changeLang('vn')" class="active vie">VIE</a>
+
+                }
+
+
+            </div>
+            <div class="m-gnb">
+                <ul class="gnb_box ko_box">
+                    <li class="has_children">
+                        <a href="#none">ABOUT US</a>
+                        <ul onmousemove="myFunction1()" class="gnb_sub">
+
+
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <li><a href="~/Home/Overview" title="">Overview</a></li>
+                                    <li><a href="~/Home/Vision">Vision</a></li>
+                                    <li><a href="~/Home/Contact"> Contact </a></li>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <li><a href="~/Home/Overview" title="">우리에 대하여</a></li>
+                                    <li><a href="~/Home/Vision">비전</a></li>
+                                    <li><a href="~/Home/Contact"> 연락하다 </a></li>
+
+
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/Overview" title="">Giới thiệu</a></li>
+                                    <li><a href="~/Home/Vision">Tầm nhìn</a></li>
+                                    <li><a href="~/Home/Contact"> Liên hệ </a></li>
+
+
+                                }*@
+
+
+                            <li><a href="~/Home/Overview" title="">우리에 대하여</a></li>
+                            <li><a href="~/Home/Vision">비전</a></li>
+                            <li><a href="~/Home/Contact"> 연락하다 </a></li>
+
+
+
+
+                        </ul>
+
+                    </li>
+                    <li class="has_children">
+                        <a href="~/Home/Innovation">INNOVATION</a>
+                        <ul class="gnb_sub">
+                            @*<li><a href="#" title="">혁신</a></li>
+                                <li><a href="#" title="">혁신</a></li>*@
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">Construction</a></li>
+                                    <li><a href="~/Home/Print3D" title="">3D Print</a></li>
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">건설</a></li>
+                                    <li><a href="~/Home/Print3D" title="">3D 인쇄</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">Xây dựng</a></li>
+                                    <li><a href="~/Home/Print3D" title="">In3D</a></li>
+
+                                }*@
+
+                            <li><a href="~/Home/MRO" title="">MRO</a></li>
+                            <li><a href="~/Home/Construction" title="">건설</a></li>
+                            <li><a href="~/Home/Print3D" title="">3D 인쇄</a></li>
+
+                        </ul>
+
+                    </li>
+                    <li class="has_children">
+                        <a href="#none">PRODUCTION</a>
+                        <ul class="gnb_sub">
+
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <li><a href="~/Home/Category/5" title="">Chemical</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> Stationery</a></li>
+                                    <li><a href="~/Home/Category/6" title="">Shipping Package</a></li>
+                                    <li><a href="~/Home/Category/3" title=""> Labor protection</a></li>
+                                    <li><a href="~/Home/Category/4" title=""> Electronic products</a></li>
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+
+                                    <li><a href="~/Home/Category/5" title=""> 화학</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> 문구</a></li>
+                                    <li><a href="~/Home/Category/6" title=""> 배송 패키지</a></li>
+                                    <li><a href="~/Home/Category/3" title="">노동 보호</a></li>
+                                    <li><a href="~/Home/Category/4" title=""> 전자 제품</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/Category/5" title=""> Hóa chất</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> Văn phòng phẩm</a></li>
+                                    <li><a href="~/Home/Category/6" title=""> Đóng gói</a></li>
+                                    <li><a href="~/Home/Category/3" title=""> Bảo hộ lao động</a></li>
+                                    <li><a href="~/Home/Category/4" title="">Thiết bị điện tử</a></li>
+
+                                }*@
+
+
+                            <li><a href="~/Home/Category/5" title=""> 화학</a></li>
+                            <li><a href="~/Home/Category/1" title=""> 문구</a></li>
+                            <li><a href="~/Home/Category/6" title=""> 배송 패키지</a></li>
+                            <li><a href="~/Home/Category/3" title="">노동 보호</a></li>
+                            <li><a href="~/Home/Category/4" title=""> 전자 제품</a></li>
+
+                        </ul>
+                        <a href="~/Home/Career">Career</a>
+                    </li>
+                </ul>
+
+                <ul class="gnb_box en_box view">
+                    <li class="has_children">
+                        <a href="#none">ABOUT US</a>
+                        <ul onmousemove="myFunction1()" class="gnb_sub">
+
+
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <li><a href="~/Home/Overview" title="">Overview</a></li>
+                                    <li><a href="~/Home/Vision">Vision</a></li>
+                                    <li><a href="~/Home/Contact"> Contact </a></li>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <li><a href="~/Home/Overview" title="">우리에 대하여</a></li>
+                                    <li><a href="~/Home/Vision">비전</a></li>
+                                    <li><a href="~/Home/Contact"> 연락하다 </a></li>
+
+
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/Overview" title="">Giới thiệu</a></li>
+                                    <li><a href="~/Home/Vision">Tầm nhìn</a></li>
+                                    <li><a href="~/Home/Contact"> Liên hệ </a></li>
+
+
+                                }*@
+
+
+                            <li><a href="~/Home/Overview" title="">Overview</a></li>
+                            <li><a href="~/Home/Vision">Vision</a></li>
+                            <li><a href="~/Home/Contact"> Contact </a></li>
+
+
+
+
+                        </ul>
+
+                    </li>
+                    <li class="has_children">
+                        <a href="~/Home/Innovation">INNOVATION</a>
+                        <ul class="gnb_sub">
+                            @*<li><a href="#" title="">혁신</a></li>
+                                <li><a href="#" title="">혁신</a></li>*@
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">Construction</a></li>
+                                    <li><a href="~/Home/Print3D" title="">3D Print</a></li>
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">건설</a></li>
+                                    <li><a href="~/Home/Print3D" title="">3D 인쇄</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">Xây dựng</a></li>
+                                    <li><a href="~/Home/Print3D" title="">In3D</a></li>
+
+                                }*@
+
+                            <li><a href="~/Home/MRO" title="">MRO</a></li>
+                            <li><a href="~/Home/Construction" title="">Construction</a></li>
+                            <li><a href="~/Home/Print3D" title="">3D Print</a></li>
+
+                        </ul>
+
+                    </li>
+                    <li class="has_children">
+                        <a href="#none">PRODUCTION</a>
+                        <ul class="gnb_sub">
+
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <li><a href="~/Home/Category/5" title="">Chemical</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> Stationery</a></li>
+                                    <li><a href="~/Home/Category/6" title="">Shipping Package</a></li>
+                                    <li><a href="~/Home/Category/3" title=""> Labor protection</a></li>
+                                    <li><a href="~/Home/Category/4" title=""> Electronic products</a></li>
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+
+                                    <li><a href="~/Home/Category/5" title=""> 화학</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> 문구</a></li>
+                                    <li><a href="~/Home/Category/6" title=""> 배송 패키지</a></li>
+                                    <li><a href="~/Home/Category/3" title="">노동 보호</a></li>
+                                    <li><a href="~/Home/Category/4" title=""> 전자 제품</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/Category/5" title=""> Hóa chất</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> Văn phòng phẩm</a></li>
+                                    <li><a href="~/Home/Category/6" title=""> Đóng gói</a></li>
+                                    <li><a href="~/Home/Category/3" title=""> Bảo hộ lao động</a></li>
+                                    <li><a href="~/Home/Category/4" title="">Thiết bị điện tử</a></li>
+
+                                }*@
+
+
+                            <li><a href="~/Home/Category/5" title="">Chemical</a></li>
+                            <li><a href="~/Home/Category/1" title=""> Stationery</a></li>
+                            <li><a href="~/Home/Category/6" title="">Shipping Package</a></li>
+                            <li><a href="~/Home/Category/3" title=""> Labor protection</a></li>
+                            <li><a href="~/Home/Category/4" title=""> Electronic products</a></li>
+
+                        </ul>
+                        <a href="~/Home/Career">Career</a>
+                    </li>
+                </ul>
+
+
+                <ul class="gnb_box vn_box">
+                    <li class="has_children">
+                        <a href="#none">ABOUT US</a>
+                        <ul onmousemove="myFunction1()" class="gnb_sub">
+
+
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <li><a href="~/Home/Overview" title="">Overview</a></li>
+                                    <li><a href="~/Home/Vision">Vision</a></li>
+                                    <li><a href="~/Home/Contact"> Contact </a></li>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <li><a href="~/Home/Overview" title="">우리에 대하여</a></li>
+                                    <li><a href="~/Home/Vision">비전</a></li>
+                                    <li><a href="~/Home/Contact"> 연락하다 </a></li>
+
+
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/Overview" title="">Giới thiệu</a></li>
+                                    <li><a href="~/Home/Vision">Tầm nhìn</a></li>
+                                    <li><a href="~/Home/Contact"> Liên hệ </a></li>
+
+
+                                }*@
+
+
+                            <li><a href="~/Home/Overview" title="">Giới thiệu</a></li>
+                            <li><a href="~/Home/Vision">Tầm nhìn</a></li>
+                            <li><a href="~/Home/Contact"> Liên hệ </a></li>
+
+
+
+
+                        </ul>
+
+                    </li>
+                    <li class="has_children">
+                        <a href="#none">INNOVATION</a>
+                        <ul class="gnb_sub">
+                            @*<li><a href="#" title="">혁신</a></li>
+                                <li><a href="#" title="">혁신</a></li>*@
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">Construction</a></li>
+                                    <li><a href="~/Home/Print3D" title="">3D Print</a></li>
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">건설</a></li>
+                                    <li><a href="~/Home/Print3D" title="">3D 인쇄</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/MRO" title="">MRO</a></li>
+                                    <li><a href="~/Home/Construction" title="">Xây dựng</a></li>
+                                    <li><a href="~/Home/Print3D" title="">In3D</a></li>
+
+                                }*@
+
+                            <li><a href="~/Home/MRO" title="">MRO</a></li>
+                            <li><a href="~/Home/Construction" title="">Xây dựng</a></li>
+                            <li><a href="~/Home/Print3D" title="">In3D</a></li>
+
+                        </ul>
+
+                    </li>
+                    <li class="has_children">
+                        <a href="#none">PRODUCTION</a>
+                        <ul class="gnb_sub">
+
+
+                            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <li><a href="~/Home/Category/5" title="">Chemical</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> Stationery</a></li>
+                                    <li><a href="~/Home/Category/6" title="">Shipping Package</a></li>
+                                    <li><a href="~/Home/Category/3" title=""> Labor protection</a></li>
+                                    <li><a href="~/Home/Category/4" title=""> Electronic products</a></li>
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+
+                                    <li><a href="~/Home/Category/5" title=""> 화학</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> 문구</a></li>
+                                    <li><a href="~/Home/Category/6" title=""> 배송 패키지</a></li>
+                                    <li><a href="~/Home/Category/3" title="">노동 보호</a></li>
+                                    <li><a href="~/Home/Category/4" title=""> 전자 제품</a></li>
+                                }
+                                else
+                                {
+                                    <li><a href="~/Home/Category/5" title=""> Hóa chất</a></li>
+                                    <li><a href="~/Home/Category/1" title=""> Văn phòng phẩm</a></li>
+                                    <li><a href="~/Home/Category/6" title=""> Đóng gói</a></li>
+                                    <li><a href="~/Home/Category/3" title=""> Bảo hộ lao động</a></li>
+                                    <li><a href="~/Home/Category/4" title="">Thiết bị điện tử</a></li>
+
+                                }*@
+
+
+                            <li><a href="~/Home/Category/5" title=""> Hóa chất</a></li>
+                            <li><a href="~/Home/Category/1" title=""> Văn phòng phẩm</a></li>
+                            <li><a href="~/Home/Category/6" title=""> Đóng gói</a></li>
+                            <li><a href="~/Home/Category/3" title=""> Bảo hộ lao động</a></li>
+                            <li><a href="~/Home/Category/4" title="">Thiết bị điện tử</a></li>
+
+                        </ul>
+                        <a href="~/Home/Career">Career</a>
+                    </li>
+                </ul>
+
+
+            </div>
+        </nav>
+        <div class="mobile-footer">
+            <div class="copyright">
+                <p>©&nbsp;2023&nbsp;Seoheung</p>
+            </div>
+        </div>
+        <div class="m-location">
+            <a href="#" class="ko dis_bl">MAPS INFO.</a>
+            <a href="#" class="en">MAPS INFO.</a>
+        </div>
+    </section>
+
+
+
+</div>
+
+
+    <script>
+        function changeLang(para) {
+                $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '/Home/ChangeLang/',
+                data: { lang: para },
+                error: function () {
+                },
+                success: function (result) {
+                    //    alert("success")
+                },
+                error: function (responce) { alert("error") }
+            });
+        }
+        function openMenuMobile() {
+            document.getElementById("sectionMobile").style.display = "block";
+        }
+        function closeMenuMobile() {
+            document.getElementById("sectionMobile").style.width = "0%";
+        }
+        function myFunction1() {
+            document.getElementById("end").style.display = "block";
+            document.getElementById("dropdown_content1").style.display = "block";
+            document.getElementById("dropdown_content2").style.display = "block";
+            document.getElementById("dropdown_content3").style.display = "block";
+
+        }
+        function myFunction3() {
+            document.getElementById("end").style.display = "none";
+            document.getElementById("dropdown_content1").style.display = "none";
+            document.getElementById("dropdown_content2").style.display = "none";
+            document.getElementById("dropdown_content3").style.display = "none";
+
+        }
+        function myFunction() {
+            var x = document.getElementById("myTopnav");
+            if (x.className === "topnav") {
+                x.className += " responsive";
+            } else {
+                x.className = "topnav";
+            }
+        }
+         function myLang() {
+          var CheckSession = '@Session["lang"]';
+          var element;
+          element = document.getElementById("EnLanguage");
+          if (element.style.display == "none") {
+              element.style.display = "block";
+          }
+          else if (CheckSession != "en") {
+              element.classList.toggle("myEnLanguage");
+          }
+
+          //
+           element = document.getElementById("VnLanguage");
+          if (element.style.display == "none") {
+              element.style.display = "block";
+
+          }
+          else if (CheckSession != "vn") {
+              element.classList.toggle("myVnLanguage");
+
+          }
+
+          element = document.getElementById("KoLanguage");
+          if (element.style.display == "none") {
+              element.style.display = "block";
+
+          }
+          else if (CheckSession != "ko") {
+              element.classList.toggle("myKoLanguage");
+
+          }
+
+          //
+          //var element = document.getElementById("KoLanguage");
+          //if (element.style.display == "none") {
+          //    element.style.display = "block";
+          //}
+          //else {
+          //    element.classList.toggle("myKoLanguage");
+          //}
+      }
+
+    </script>
+    @*<script>
+            AOS.init();
+        </script>*@
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+
+
+</body>
+</html>

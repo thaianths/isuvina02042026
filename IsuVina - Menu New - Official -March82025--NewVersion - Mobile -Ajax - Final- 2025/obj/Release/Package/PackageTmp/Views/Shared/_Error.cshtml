@@ -1,0 +1,29 @@
+﻿<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<style>
+    .modal-backdrop {
+     background-color: rgba(0,0,0,0.1) !important;
+}
+</style>
+<form>
+    <div class="modal" id="Error">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h4 class="modal-title"></h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <p style="text-align:center">@ViewBag.Content</p>
+                </div>
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <button data-dismiss="modal" class="btn btn-danger">@ViewBag.End</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

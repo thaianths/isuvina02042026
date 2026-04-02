@@ -1,0 +1,108 @@
+﻿<style>
+    .product-view .product-search button {
+        padding-top: 5px;
+        padding-left: 10px;
+    }
+    .bk {
+        background-color: #0f005f !important
+    }
+    * {
+        font-family: "pretendard";
+    }
+</style>
+<form action="/Home/SendMail" method="post" enctype="multipart/form-data">
+    <!-- Job Detail Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gy-5 gx-4">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center mb-5">
+                        @*<img class="flex-shrink-0 img-fluid border rounded" src="img/com-logo-2.jpg" alt="" style="width: 80px; height: 80px;">*@
+                        <div class="text-start ps-4">
+                            <h3 class="mb-3">@ViewBag.Name</h3>
+                            <span class="text-truncate me-3"><i class="fa fa-map-marker-alt text-primary me-2"></i>Lot D, Binh Hoa An City, Binh Duong Province</span>
+                            <span class="text-truncate me-3"><i class="far fa-clock text-primary me-2"></i>Full Time</span>
+                            <span class="text-truncate me-0"><i class="far fa-money-bill-alt text-primary me-2"></i>$123 - $456</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h4 class="mb-3">Job description</h4>
+                        <p style="margin-top:10px">
+                            – Monitor working progress </br>
+
+                            – Working with customers: Report progress. Agreement on plans, process, etc. </ br >
+
+                            – Report on the status of work implementation.</ br >
+                            </ p >
+                            <h4 class="mb-3">Qualifications</h4>
+                        <p style="margin-top:10px">
+                            – Graduated from University in Viet Nam</br>
+
+                            – Fluent in English (required) </br>
+
+                            – Proficient in using computer </br>
+
+                            – Have experience working with foreign partners</br>
+                        </p>
+                    </div>
+                    <div class="">
+                        <h4 class="mb-4">Apply For The Job</h4>
+                        @*<form>*@
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <input id="Subject" name="Subject" type="text" class="form-control" placeholder="Your Name">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input id="To" name="To" type="email" class="form-control" placeholder="Your Email">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control" placeholder="Portfolio Website">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                @*<input id="PathFile" type="file" class="form-control bg-white">*@
+                                <input type="file" name="fileUploader" />
+                            </div>
+                            <div class="col-12">
+                                <textarea id="Body" name="Body" class="form-control" rows="5" placeholder="Coverletter"></textarea>
+                            </div>
+                            <div class="col-12">
+                                @*<button class="btn btn-primary w-100" type="submit">Apply Now</button>*@
+                                @*<button class="btn btn-primary w-100" onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value + '&PathFile=' + document.getElementById('PathFile').value" type="button">Send Mail</button>*@
+                                <input style="background-color: #3F69AA;font-size:16px!important;color:white!important;padding-top:8px!important;padding-bottom:8px!important;" class="bk btn btn-primary w-100" type="submit" value="Send" />
+                            </div>
+                        </div>
+                        @*</form>*@
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="bg-light rounded p-5 mb-4 wow slideInUp" data-wow-delay="0.1s">
+                        <h4 class="mb-4">Job Summery</h4>
+                        <p>Published On: 01 Oct, 2025</p>
+                        <p>Vacancy: 123 Position</p>
+                        <p>Job Nature: Full Time</p>
+                        <p>Salary: $123 - $456</p>
+                        <p>Location:Lot D, Binh Hoa An City, Binh Duong Province</p>
+                        <p class="m-0">Date Line: 01 Jan, 2025</p>
+                    </div>
+                    <div class="bg-light rounded p-5 wow slideInUp" data-wow-delay="0.1s">
+                        <h4 class="mb-4">Company Detail</h4>
+                        <p class="m-0">The company has 100% Korean capital and is a subsidiary of SeoHeung Group - a large corporation in Korea.Main business: Producing paper packaging for the leather shoe industry, contracting for construction of projects, factories, and a number of other commercial industries.The company has a staff of 80 people.A sociable and friendly working environment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Job Detail End -->
+    @Html.Partial("_Error")
+</form>
+@*<script src="~/Scripts/jquery-1.7.1.min.js"></script>*@
+<script>
+
+        if ('@ViewBag.Message' == 'Sent') {
+      
+            $("#Error").modal('show');
+        }
+    
+</script>

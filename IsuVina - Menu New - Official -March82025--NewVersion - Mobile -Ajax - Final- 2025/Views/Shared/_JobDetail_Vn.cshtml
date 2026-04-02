@@ -1,0 +1,101 @@
+﻿<style>
+    .bk {
+        background-color: #0f005f !important
+    }
+</style>
+<form action="/Home/SendMail" method="post" enctype="multipart/form-data">
+    <!-- Job Detail Start -->
+    <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+            <div class="row gy-5 gx-4">
+                <div class="col-lg-8">
+                    <div class="d-flex align-items-center mb-5">
+                        @*<img class="flex-shrink-0 img-fluid border rounded" src="img/com-logo-2.jpg" alt="" style="width: 80px; height: 80px;">*@
+                        <div class="text-start ps-4">
+                            <h3 class="mb-3">@ViewBag.Name</h3>
+                            <span class="text-truncate me-3"><i class="fa fa-map-marker-alt text-primary me-2"></i>Lô D, Thành Phố Bình Hòa An, Tỉnh Bình Dương</span>
+                            <span class="text-truncate me-3"><i class="far fa-clock text-primary me-2"></i>Toàn thời gian</span>
+                            <span class="text-truncate me-0"><i class="far fa-money-bill-alt text-primary me-2"></i>$123 - $456</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <h4 class="mb-3">Mô tả công việc</h4>
+                        <p style="margin-top:10px">
+                            – Theo dõi tiến độ làm việc </br>
+
+                            – Làm việc với khách hàng: Báo cáo tiến độ. Thỏa thuận về kế hoạch, quy trình, v.v.. </br>
+
+                            –Báo cáo tình hình thực hiện công việc.</br>
+                            </p>
+                        <h4 class="mb-3">Bằng cấp</h4>
+                        <p style="margin-top:10px">
+                            – Tốt nghiệp Đại học tại Việt Nam</br>
+
+                            – Thông thạo tiếng Anh (bắt buộc)</br>
+
+                            – Sử dụng thành thạo máy tính </br>
+
+                            – Có kinh nghiệm làm việc với đối tác nước ngoài</br>
+                        </p>
+                    </div>
+                    <div class="">
+                        <h4 class="mb-4">Nộp đơn xin việc</h4>
+                        @*<form>*@
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <input id="Subject" name="Subject" type="text" class="form-control" placeholder="Tên">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input id="To" name="To" type="email" class="form-control" placeholder="Địa chỉ thư">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <input type="text" class="form-control" placeholder="Trang web tham khảo">
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                @*<input id="PathFile" type="file" class="form-control bg-white">*@
+                                <input type="file" name="fileUploader" />
+                            </div>
+                            <div class="col-12">
+                                <textarea id="Body" name="Body" class="form-control" rows="5" placeholder="Coverletter"></textarea>
+                            </div>
+                            <div class="col-12">
+                                @*<button class="btn btn-primary w-100" type="submit">Apply Now</button>*@
+                                @*<button class="btn btn-primary w-100" onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value + '&PathFile=' + document.getElementById('PathFile').value" type="button">Send Mail</button>*@
+                                <input style="background-color: #3F69AA; font-size: 18px!important; color: white !important; padding-top: 8px !important; padding-bottom: 8px !important" class="btn btn-primary w-100 bk" type="submit" value="Gửi" />
+                            </div>
+                        </div>
+                        @*</form>*@
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="bg-light rounded p-5 mb-4 wow slideInUp" data-wow-delay="0.1s">
+                        <h4 class="mb-4">Công việc</h4>
+                        <p>Ngày đăng: 01 tháng 10 năm 2025</p>
+                        <p>Vị trí tuyển dụng: 123 Vị trí</p>
+                        <p>Tính chất công việc: Toàn thời gian</p>
+                        <p>Mức lương: $123 - $456</p>
+                        <p>Vị trí: Lô D, Thành phố Bình Hòa An, Tỉnh Bình Dương</p>
+                        <p class="m-0">ngày: 01 tháng 1 năm 2025</p>
+                    </div>
+                    <div class="bg-light rounded p-5 wow slideInUp" data-wow-delay="0.1s">
+                        <h4 class="mb-4">Chi tiết công ty</h4>
+                        <p class="m-0">Công ty 100% vốn Hàn Quốc và là công ty con của Tập đoàn SeoHeung - tập đoàn lớn tại Hàn Quốc. Ngành nghề kinh doanh chính: Sản xuất bao bì giấy phục vụ ngành giày da, nhận thầu xây dựng các dự án, nhà máy , và một số ngành thương mại khác. Công ty có đội ngũ nhân viên 80 người. Môi trường làm việc hòa đồng, thân thiện</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Job Detail End -->
+    @Html.Partial("_Error")
+</form>
+@*<script src="~/Scripts/jquery-1.7.1.min.js"></script>*@
+<script>
+
+        if ('@ViewBag.Message' == 'Sent') {
+            /* alert('Mail has been sent successfully');*/
+            $("#Error").modal('show');
+        }
+    
+</script>

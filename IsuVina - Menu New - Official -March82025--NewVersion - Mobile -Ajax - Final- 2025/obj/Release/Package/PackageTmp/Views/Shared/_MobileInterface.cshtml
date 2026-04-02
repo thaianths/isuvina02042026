@@ -1,0 +1,357 @@
+﻿<div id="openNav1" style="display:none" onclick="openNav()">
+    <span style="float:right;margin-right:10px"> &#9776;</span>
+</div>
+<div id="myNav" class="overlay" style="z-index:100!important;position:fixed;">
+    @*<img style=" position: absolute; top: 20px; left: 30px; " src="~/Content/img/vi.png" />
+        <img  style=" position: absolute; top: 20px; left: 60px; " src="~/Content/img/en.gif" />
+        <img  style=" position: absolute; top: 20px; left: 90px; " src="~/Content/img/ko.gif" />*@
+    <a href="javascript:void(0)" style="background-color:#eee" class="closebtn" onclick="closeNav()">&times;</a>
+
+
+
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+
+        <a id="kolang" onclick="changeLang('ko')" style="background-color: #eee; position: absolute; top: 30px; right: 110px !important;  font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400;cursor:pointer ">KOR</a>
+
+        <a id="enlang" style=" cursor: pointer; position: absolute; top: 30px; right: 60px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; color: green; background-color: #eee" onclick="changeLang('en')"><b>ENG</b></a>
+
+        <a id="vnlang" style="cursor: pointer; background-color: #eee; position: absolute; top: 30px; right: 20px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; " onclick="changeLang('vn')">VIE</a>
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+    {
+
+        <a id="kolang" onclick="changeLang('ko')" style="background-color: #eee;color:green; position: absolute; top: 30px; right: 110px !important;  font-weight: 600; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400;cursor:pointer "><b>KOR</b></a>
+
+        <a id="enlang" style=" cursor: pointer; position: absolute; top: 30px; right: 60px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; background-color: #eee " onclick="changeLang('en')">ENG</a>
+
+        <a id="vnlang" style="cursor: pointer; background-color: #eee; position: absolute; top: 30px; right: 20px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; " onclick="changeLang('vn')">VIE</a>
+
+    }
+    else
+    {
+        <a id="kolang" onclick="changeLang('ko')" style="background-color: #eee; position: absolute; top: 30px; right: 110px !important;  font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400;cursor:pointer ">KOR</a>
+
+        <a id="enlang" href="~/Home/HandleLanguge/en" style=" cursor: pointer; position: absolute; top: 30px; right: 60px !important; font-weight: 600; color: #000; font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; background-color: #eee " onclick="changeLang('en')">ENG</a>
+
+        <a id="vnlang" style="cursor: pointer; background-color: #eee;color:green; position: absolute; top: 30px; right: 20px !important; font-weight: 600;  font-size: 16px; font-family: 'pretendard', _sans-serif; font-weight: 400; " onclick="changeLang('vn')"><b>VIE</b></a>
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    @*<div style=" position:absolute;bottom:0px;height:40px;background-color:#969696;width:100%"></div>*@
+
+
+
+    <div class="overlay-content" style="">
+        @*<a href="#">About</a>
+            <a href="#">Services</a>
+            <a href="#">Clients</a>
+            <a href="#">Contact</a>*@
+
+
+
+        <button onclick="changeContent()" class="accordion" style="cursor:pointer">ABOUT US</button>
+        <div id="panel1" class="panel">
+            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+
+                    <a class="panela">Overview</a>
+                    <a class="panela">Vision</a>
+                    <a class="panela">Contact</a>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+
+                    <a class="panela">개요</a>
+                    <a class="panela">비전</a>
+                    <a class="panela">연락하다</a>
+
+                }
+                else
+                {
+                    <a class="panela">Tổng quan</a>
+                    <a class="panela" style=" font-family: 'pretendard', _sans-serif; font-size: 16px; font-weight: 600; padding: 7px 0; font-size: 18px; font-weight: 400; padding-left: 40px;  color: #969696; display: block;">Tầm nhìn</a>
+                    <a class="panela">Liên hệ</a>
+                }*@
+
+        </div>
+
+
+        <button class="accordion">INNOVATION</button>
+        <div id="panel2" class="panel" style="cursor:pointer">
+            @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+
+                    <a class="panela">MRO</a>
+                    <a class="panela">Construction</a>
+                    <a class="panela">3D Print</a>
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+
+                    <a class="panela">MRO</a>
+                    <a class="panela">건설</a>
+                    <a class="panela">3D 인쇄</a>
+
+                }
+                else
+                {
+                    <a class="panela">MRO</a>
+                    <a class="panela">Xây dựng</a>
+                    <a class="panela">In 3D</a>
+                }*@
+
+
+
+        </div>
+
+        <button class="accordion" style="cursor:pointer">PRODUCTION</button>
+        <div id="panel3" class="panel">
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <a class="panela" href="~/Home/Category/1?SubId1=20" style="text-align:left">Factory Supplies</a>
+                <a class="panela" href="~/Home/Category/2?SubId1=27" style="text-align:left">Office Supplies equipment</a>
+                <a class="panela" href="~/Home/Category/3?SubId1=32" style="text-align:left">Service</a>
+                <a class="panela" href="~/Home/Category/4?SubId1=27" style="text-align:left">Packaging</a>
+                <a class="panela" href="~/Home/Category/5?SubId1=28" style="text-align:left">Medical</a>
+                <a class="panela" href="~/Home/Category/6?SubId1=29" style="text-align:left">Promotion</a>
+                <a class="panela" href="~/Home/Category/7?SubId1=30" style="text-align:left">Raw Material</a>
+                <a class="panela" href="~/Home/Category/8?SubId1=31" style="text-align:left">Spare Part</a>
+
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+
+
+                <a class="panela" href="~/Home/Category/1?SubId1=20" style="text-align:left">공장 공급품</a>
+                <a class="panela" href="~/Home/Category/2?SubId1=27" style="text-align:left">사무용품 장비</a>
+                <a class="panela" href="~/Home/Category/3?SubId1=32" style="text-align:left">서비스</a>
+                <a class="panela" href="~/Home/Category/4?SubId1=27" style="text-align:left">포장</a>
+                <a class="panela" href="~/Home/Category/5?SubId1=28" style="text-align:left">의료</a>
+                <a class="panela" href="~/Home/Category/6?SubId1=29" style="text-align:left">홍보</a>
+                <a class="panela" href="~/Home/Category/7?SubId1=30" style="text-align:left">원자재</a>
+                <a class="panela" href="~/Home/Category/8?SubId1=31" style="text-align:left">예비 부품</a>
+
+
+
+            }
+            else
+            {
+                <a class="panela" href="~/Home/Category/1?SubId1=20" style="text-align:left">Vật tư nhà máy</a>
+                <a class="panela" href="~/Home/Category/2?SubId1=27" style="text-align:left">Vật tư văn phòng</a>
+                <a class="panela" href="~/Home/Category/3?SubId1=32" style="text-align:left">Dịch vụ</a>
+                <a class="panela" href="~/Home/Category/4?SubId1=27" style="text-align:left">Bao bì</a>
+                <a class="panela" href="~/Home/Category/5?SubId1=28" style="text-align:left">Y tế</a>
+                <a class="panela" href="~/Home/Category/6?SubId1=29" style="text-align:left">Khuyến mại</a>
+                <a class="panela" href="~/Home/Category/7?SubId1=30" style="text-align:left">Nguyên liệu thô</a>
+                <a class="panela" href="~/Home/Category/8?SubId1=31" style="text-align:left">Phụ tùng</a>
+
+            }
+
+
+
+
+
+
+        </div>
+
+
+        <button class="accordion" style="cursor:pointer">CAREER</button>
+        <div class="panel">
+
+        </div>
+        <input type="hidden" id="langChange" value="">
+        <script>
+
+
+                document.getElementById("langChange").value = '@Session["lang"]';
+
+        function LangChange(para) {
+
+        }
+        function ChangeColor(para) {
+
+
+        }
+
+        var acc = document.getElementsByClassName("accordion");
+        var i;
+
+        for (i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function () {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.display === "block") {
+                    panel.style.display = "none";
+                } else {
+                    panel.style.display = "block";
+                }
+            });
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        function changeContent() {
+            //document.getElementById("panel1").style.display = "block";
+            var langValue = document.getElementById('langChange').value;
+            var pal1 = document.getElementById('panel1');
+            var pal2 = document.getElementById('panel2');
+            var pal3 = document.getElementById('panel3');
+            //pal1.style.display = "block";
+            switch (langValue) {
+                case "en":
+                    pal1.innerHTML = '<a class="panela">Overview</a><a class="panela" > Vision</a ><a class="panela" > Contact</a >'
+                    pal2.innerHTML = '<li><a href="~/Home/MRO" title="" style="text-align:left">MRO</a></li ><li><a href="~/Home/Construction" title="" style="text-align:left">Construction</a></li><li><a href="~/Home/Print3D" title="" style="text-align:left">3D Print</a></li>'
+                    pal3.innerHTML = '<a href="~/Home/Category/1?SubId1=20" style="text-align:left">Factory Supplies</a><a href = "~/Home/Category/2?SubId1=27" style = "text-align:left" > Office Supplies </a ><a href="~/Home/Category/3?SubId1=32" style="text-align:left">Service</a><a href="~/Home/Category/4?SubId1=27" style="text-align:left">Packaging</a><a href="~/Home/Category/5?SubId1=28" style="text-align:left">Medical</a><a href="~/Home/Category/6?SubId1=29" style="text-align:left">Promotion</a><a href="~/Home/Category/7?SubId1=30" style="text-align:left">Raw Material</a><a href="~/Home/Category/8?SubId1=31" style="text-align:left">Spare Part</a>'
+                    break;
+                case "ko":
+                    pal1.innerHTML = '<a class="panela">개요</a> <a class="panela" > 비전</a ><a class="panela">연락하다</a>'
+                    pal2.innerHTML = '<li> <a ref="~/Home/MRO" title="" style="text-align:left">MRO</a></li><li><a href="~/Home/Construction" title="" style="text-align:left">혁신</a></li><li><a href="~/Home/Print3D" style="text-align:left">3D </a></li>'
+                    pal3.innerHTML = '<a href="~/Home/Category/1?SubId1=20" style="text-align:left">공장 공급품</a>    <a href = "~/Home/Category/2?SubId1=27" style = "text-align:left" > 사무용품 장비</a><a href="~/Home/Category/3?SubId1=32" style="text-align:left">서비스</a><a href="~/Home/Category/4?SubId1=27" style="text-align:left">포장</a> <a href="~/Home/Category/5?SubId1=28" style="text-align:left">의료</a><a href="~/Home/Category/6?SubId1=29" style="text-align:left">홍보</a> <a href="~/Home/Category/7?SubId1=30" style="text-align:left">원자재</a><a href="~/Home/Category/8?SubId1=31" style="text-align:left">예비 부품</a>'
+                    break;
+                case "vn":
+                    pal1.innerHTML = '<a class="panela">Tổng quan</a> <a class="panela" > Tầm nhìn</a ><a class="panela">Liên hệ</a>'
+                    pal2.innerHTML = '<li><a ref="~/Home/MRO" title="" style="text-align:left">MRO</a></li><li> <a href="~/Home/Construction" title="" style="text-align:left">Xây dựng</a></li ><li><a href="~/Home/Print3D" title="" style="text-align:left">In 3D</a></li>'
+                    pal3.innerHTML = '<a href="~/Home/Category/1?SubId1=20" style="text-align:left">Vật tư nhà máy</a><a href = "~/Home/Category/2?SubId1=27" style = "text-align:left" > Vật tư văn phòng</a ><a href="~/Home/Category/3?SubId1=32" style="text-align:left">Dịch vụ</a> <a href="~/Home/Category/4?SubId1=27" style="text-align:left">Bao bì</a><a href="~/Home/Category/5?SubId1=28" style="text-align:left">Y tế</a> <a href="~/Home/Category/6?SubId1=29" style="text-align:left">Khuyến mại</a><a href="~/Home/Category/7?SubId1=30" style="text-align:left">Nguyên liệu thô</a><a href="~/Home/Category/8?SubId1=31" style="text-align:left">Phụ tùng</a>'
+                    break;
+                    break;
+
+            }
+
+        }
+        function changeLang1() {
+
+        }
+        function changeLang(para) {
+            var pal1 = document.getElementById('panel1');
+            pal1.style.display = "none";
+
+            var pal2 = document.getElementById('panel2');
+            pal2.style.display = "none"
+
+            var pal3 = document.getElementById('panel3');
+            pal3.style.display = "none"
+
+            document.getElementById('langChange').value = para;
+            document.getElementById("kolang").style.color = "black";
+            document.getElementById("kolang").style.fontWeight = 'normal';
+            document.getElementById("vnlang").style.color = "black";
+            document.getElementById("vnlang").style.fontWeight = 'normal';
+            document.getElementById("enlang").style.color = "black";
+            document.getElementById("enlang").style.fontWeight = 'normal';
+
+            switch (para) {
+                case "en":
+                    document.getElementById("enlang").style.color = "green";
+                    document.getElementById("enlang").style.fontWeight = 'bold';
+
+                    break;
+                case "ko":
+                    document.getElementById("kolang").style.color = "green";
+                    document.getElementById("kolang").style.fontWeight = 'bold';
+                    break;
+                case "vn":
+                    document.getElementById("vnlang").style.color = "green";
+                    document.getElementById("vnlang").style.fontWeight = 'bold';
+                    break;
+            }
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '/Home/ChangeLang/',
+                data: { lang: para },
+                error: function () {
+                },
+                success: function (result) {
+                    /* alert("success")*/
+                },
+                error: function (responce) { alert("error") }
+            });
+        }
+        </script>
+
+
+
+    </div>
+
+
+</div>
+
+
+<script>
+    function myFunction1() {
+        document.getElementById("end").style.display = "block";
+        document.getElementById("dropdown_content1").style.display = "block";
+        document.getElementById("dropdown_content2").style.display = "block";
+        document.getElementById("dropdown_content3").style.display = "block";
+
+    }
+    function myFunction3() {
+        document.getElementById("end").style.display = "none";
+        document.getElementById("dropdown_content1").style.display = "none";
+        document.getElementById("dropdown_content2").style.display = "none";
+        document.getElementById("dropdown_content3").style.display = "none";
+
+    }
+    function myFunction() {
+        var x = document.getElementById("myTopnav");
+        if (x.className === "topnav") {
+            x.className += " responsive";
+        } else {
+            x.className = "topnav";
+        }
+    }
+        function openNav() {
+            document.getElementById("myNav").style.display = "block";
+
+        }
+
+        function closeNav() {
+            document.getElementById("myNav").style.display = "none";
+            //document.getElementById("enlang").style.backgroundColor = "#eee";
+            //document.getElementById("kolang").style.backgroundColor = "#eee";
+            //document.getElementById("vnlang").style.backgroundColor = "#eee";
+
+        }
+         var myJsVariable = '@ViewBag.Mobile'
+ if (myJsVariable=='T')
+     document.getElementById("myNav").style.display = "block";
+</script>

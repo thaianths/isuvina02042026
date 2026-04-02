@@ -1,0 +1,389 @@
+﻿
+@{
+    ViewBag.Title = "Seoheung";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+@model IsuVina.Models.ListCommon
+<head>
+    <style>
+        .middle {
+            transition: .5s ease;
+            opacity: 0;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            -ms-transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .home-slider:hover .middle {
+            opacity: 1;
+        }
+
+        .feature-content:hover .image {
+            opacity: 0.7;
+        }
+
+        .text {
+            opacity: 0.5;
+            background-color: #2980b9;
+            color: white;
+            font-size: 66px;
+            padding: 16px 32px;
+            font-weight: 100
+        }
+
+        .words {
+            font-size: 19px !important
+        }
+
+        .newsletter {
+            background: #0f005f !important;
+        }
+
+        .feature .feature-content i {
+            color: #0f005f !important;
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        * {
+            font-family: "pretendard";
+        }
+
+        .c-title {
+            text-align: center;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 1.2em;
+        }
+
+            .c-title::after {
+                content: "";
+                width: 60px;
+                height: .2em;
+                /* background-color: var(--c-title-underline-color); */
+                background: #0f005f !important;
+                position: absolute;
+                bottom: -10px;
+                left: 370px;
+            }
+    </style>
+    <title>Isuvina</title>
+</head>
+@Html.Partial("_HeaderFont")
+<!-- Main Slider Start -->
+<!-- Main Slider End -->
+<!-- Feature Start-->
+<div class="feature" style="margin-top:100px">
+    <div class="container-fluid">
+        <div class="row" data-aos="fade-left">
+            <div class="col-lg-3 col-md-6 feature-col ">
+                <div class="feature-content ">
+                    <i class="fa fa-shield image"></i>
+                    <!-- Replace with session -->
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <h2>Trusted Partners</h2>
+                        <p class="words">
+                            Trusted Partners provide high quality products and satisfy customers
+                        </p>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+                    {
+
+                        <h2>믿을 수 있는 파트너</h2>
+                        <p class="words">
+                            고품질의 제품과 고객 만족을 제공하는 신뢰받는 파트너
+                        </p>
+
+                    }
+                    else
+                    {
+
+                        <h2>Đối tác tin cậy</h2>
+                        <p class="words">
+                            Đối tác tin cậy cung cấp sản phẩm chất lượng cao và làm hài lòng khách hàng
+                        </p>
+
+                    }
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 feature-col">
+                <div class="feature-content">
+                    <i class="fa fa-shopping-bag image"></i>
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <h2>Quality Product</h2>
+                        <p class="words">
+                            Product quality refers to how well a product satisfies customer needs
+                        </p>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <h2>고품질 제품</h2>
+                        <p class="words">
+                            제품 품질은 제품이 고객 요구 사항을 얼마나 잘 충족시키는지를 나타냅니다
+                        </p>
+                    }
+                    else
+                    {
+                        <h2> Sản phẩm chất lượng </h2>
+                        <p class="words">
+                            Chất lượng sản phẩm phản ánh mức độ đáp ứng nhu cầu của khách hàng
+                        </p>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 feature-col">
+                <div class="feature-content">
+                    <i class="fa fa-truck image"></i>
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <h2>Timely shipping</h2>
+                        <p class="words">
+
+                            Products are shipped quickly from warehouse to customer.
+                        </p>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <h2>적시 배송</h2>
+                        <p class="words">
+
+                            제품은 창고에서 고객에게 신속하게 배송됩니다.
+                        </p>
+                    }
+                    else
+                    {
+                        <h2> Vận chuyển kịp thời </h2>
+                        <p class="words">
+
+                            Sản phẩm được vận chuyển nhanh chóng từ kho đến tay khách hàng
+                        </p>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 feature-col">
+                <div class="feature-content">
+                    <i class="fa fa-phone image"></i>
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <h2>Telephone Support</h2>
+                        <p class="words">
+                            Customer care and support center by phone 84-0342951025
+                        </p>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <h2>전화 지원</h2>
+                        <p class="words">
+                            고객 관리 및 지원 센터 전화 84-0342951025
+                        </p>
+                    }
+                    else
+                    {
+                        <h2> Hỗ trợ qua điện thoại</h2>
+                        <p class="words">
+                            Trung tâm hỗ trợ và chăm sóc khách hàng qua điện thoại 84 - 0342951025
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.Partial("_ModalMail")
+@Html.Partial("_Slogan")
+<!-- Category End-->
+<!-- Featured Product Start -->
+
+
+
+
+
+<div class="newsletter" data-aos="fade-left">
+    <div class="container">
+        <div class="section-header">
+            <!-- Replace with session -->
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <h3>ISUVINA MRO Integrated Service</h3>
+                <p class="words">
+                    ISUVINA's MRO Division is the first foreign-invested company to obtain a license for the distribution of MRO consumable materials from the Vietnamese government.
+                </p>
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <h3>이스비나 MRO 통합 서비스</h3>
+                <p class="words">
+                    Isubina의 MRO 사업부는 베트남 정부로부터 MRO 소모품 유통 라이센스를 획득한 최초의 외국인 투자 기업입니다
+                </p>
+            }
+            else
+            {
+                <h3> Dịch vụ tích hợp ISUVINA MRO </h3>
+                <p>
+                    Bộ phận MRO của ISUVINA là công ty có vốn đầu tư nước ngoài đầu tiên được chính phủ Việt Nam cấp giấy phép phân phối vật tư tiêu hao MRO từ chính phủ Việt Nam.
+                </p>
+            }
+        </div>
+        @*<div class="form">
+                <input id="_MailAddress" type="email" placeholder="Your email here">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#myModal" onclick="myChangeFunction()">Submit</button>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#myModal">제출</button>
+
+
+                }
+                else
+                {
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#myModal">Gửi</button>
+
+                }
+            </div>*@
+    </div>
+</div>
+
+<div class="recent-product">
+    <div class="container">
+        <div class="section-header">
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <h3 class="c-title" style=" color: #0f005f !important;">Recent Product</h3>
+                <p class="words">
+                    The recent products are provided to customers on time with guaranteed quality and reasonable price and help customers save time, cost and risk.
+                </p>
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <h3 class="c-title" style=" color: #0f005f !important;">최근 제품</h3>
+                <p class="words">
+                    최신 제품은 보장된 품질과 합리적인 가격으로 고객에게 적시에 제공되며 고객의 시간, 비용 및 위험을 절약하는 데 도움이 됩니다
+                </p>
+            }
+            else
+            {
+                <h3 class="c-title" style=" color: #0f005f !important;"> Sản phẩm gần đây </h3>
+                <p class="words">
+                    Các sản phẩm gần đây được cung cấp cho khách hàng đúng thời hạn với chất lượng đảm bảo và giá cả hợp lý, giúp khách hàng tiết kiệm thời gian, chi phí và rủi ro.cost and risk.
+                </p>
+            }
+        </div>
+        <!-- Featured Recent Product  -->
+        <div class="row align-items-center product-slider product-slider-4">
+
+            @if (Model != null)
+            {
+                foreach (var p in Model.lstRecentProduct)
+                {
+                  
+                    <div class="col-lg-3">
+                        <div class="product-item">
+                            <div class="product-image">
+                                <a href="~/Home/Product_detail/@p.Id?CategoryId=@p.CategoryId&&MatGroup=@p.IdMaterialGroup">
+                                    <img src="~/Content/img/@p.Image" height="300" width="200" alt="Product Image">
+                                </a>
+                                <div class="product-action">
+                                    <a style=" color: #0f005f!important;" href=""><i class="fa fa-cart-plus"></i></a>
+                                    <a style=" color: #0f005f!important;" onclick="Feedback()" href="#"><i class="fa fa-heart"></i></a>
+                                    <a style=" color: #0f005f!important;" onclick="ShowImage('@p.Image')" href="#"><i class="fa fa-search"></i></a>
+                                </div>
+                            </div>
+                            <div class="product-content">
+                                <div class="title">
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <a style=" color: #0f005f!important;" href="">@p.NameEn</a>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <a style=" color: #0f005f!important;" href="">@p.NameKorean</a>
+
+                                    }
+                                    else
+                                    {
+                                        <a style=" color: #0f005f!important;" href="">@p.NameVn</a>
+
+                                    }
+                                </div>
+                                <div class="ratting">
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                </div>
+                                @*<div  style=" color: #0f005f!important;" class="price">@p.Discount <span>@p.UnitPrice</span></div>*@
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<div class="brand">
+    <div class="container">
+        <div class="section-header">
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <h3 class="c-title" style=" color: #0f005f !important; border-color: #0f005f !important;">Our Partners</h3>
+                <p class="words" style=" border-color: #0f005f !important;">
+                    List of partners always accompanying our company to provide the best products for customers
+                </p>
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <h3 class="c-title" style=" color: #0f005f !important;"> 우리의 파트너</h3>
+                <p class="words">
+                    파트너 목록은 항상 우리 회사와 함께 고객에게 최고의 제품을 제공합니다
+                </p>
+            }
+            else
+            {
+                <h3 style=" color: #0f005f !important;"> Đối tác của chúng tôi</h3>
+                <p class="words">
+                    Danh sách đối tác luôn đồng hành cùng công ty chúng tôi để cung cấp những sản phẩm tốt nhất cho khách hàng
+                </p>
+            }
+        </div>
+
+        @Html.Partial("_Partners")
+    </div>
+</div>
+@*<a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>*@
+
+
+@Html.Partial("_enlarge")
+@Html.Partial("_feedback")
+@*@Html.Partial("_LiveChat")*@
+<script type="text/javascript">
+    function myChangeFunction() {
+        var input2 = document.getElementById('MailAddress');
+        var input1 = document.getElementById('_MailAddress');
+        input2.value = input1.value;
+    }
+</script>
+@Html.Partial("_FooterJquery")
+<a style="background-color: #0f005f !important;" href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+
+

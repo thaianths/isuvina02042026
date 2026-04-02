@@ -1,0 +1,97 @@
+﻿<head>
+    <style>
+        .grid-container {
+            display: grid;
+            grid-template-columns: 30% 70%
+        }
+    </style>
+</head>
+
+
+    @*<h1>Grid Example</h1>
+
+    <p>Align three DIV elements side by side.</p>*@
+
+<div class="grid-container">
+
+
+
+
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+        <div style="font-size:16px">
+
+            <p>Name </p>
+            <p>Branch </p>
+            <p>SPEC</p>
+            <p>Model </p>
+            <p>Origin </p>
+            <p>Package </p>
+
+
+        </div>
+
+        <div style="font-size:16px">
+
+            <p>@Model.product.NameEn</p>
+            <p>@Model.product.branch</p>
+            <p>@Model.product.spec</p>
+            <p>@Model.product.cmodel</p>
+            <p>@Model.product.origin</p>
+            <p>@Model.product.package</p>
+        </div>
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+    {
+        <div style="font-size:16px">
+
+            <p>이름 </p>
+            <p>나뭇가지 </p>
+            <p>투기</p>
+            <p>모델 </p>
+            <p>기원 </p>
+            <p>패키지 </p>
+
+
+        </div>
+
+        <div style="font-size:16px">
+
+            <p>@Model.product.NameEn</p>
+            <p>@Model.product.branch</p>
+            <p>@Model.product.spec</p>
+            <p>@Model.product.cmodel</p>
+            <p>@Model.product.origin</p>
+            <p>@Model.product.package</p>
+        </div>
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+    {
+        <div style="font-size:16px">
+
+            <p>Tên </p>
+            <p>Chi nhánh </p>
+            <p>Tiêu chuẩn KT</p>
+            <p>Kiểu </p>
+            <p>Nguồn gốc </p>
+            <p>Đóng gói </p>
+
+
+        </div>
+
+        <div style="font-size:16px">
+
+            <p>@Model.product.NameEn</p>
+            <p>@Model.product.branch</p>
+            <p>@Model.product.spec</p>
+            <p>@Model.product.cmodel</p>
+            <p>@Model.product.origin</p>
+            <p>@Model.product.package</p>
+        </div>
+    }
+
+
+
+</div>

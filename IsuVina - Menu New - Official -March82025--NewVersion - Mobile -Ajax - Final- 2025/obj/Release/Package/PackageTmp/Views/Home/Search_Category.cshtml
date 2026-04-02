@@ -1,0 +1,172 @@
+﻿
+@{
+    ViewBag.Title = "Search_Category";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<head>
+    <style>
+        .product-view .product-search button {
+            padding-top: 5px;
+            padding-left: 10px;
+        }
+
+        .bk {
+            background-color: #0f005f !important
+        }
+        /*.product-view .product-short .dropdown a.dropdown-toggle {
+            display: block;
+            width: 100%!important;
+            height: 35px;
+            padding: 5px 10px;
+            background: #ffffff;
+            border: 1px solid #3F69AA;
+            text-align: left;
+        }*/
+
+        * {
+            font-family: "pretendard";
+        }
+    </style>
+    <title>Isuvina</title>
+</head>
+@Html.Partial("_HeaderFont")
+<div class="breadcrumb-wrap" style="margin-top:120px;margin-bottom:-40px!important">
+    <div class="container">
+        <ul class="breadcrumb">
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <li class="breadcrumb-item"><a href="#">Isuvina</a></li>
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Products</a></li>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <li class="breadcrumb-item"><a href="#">Isuvina</a></li>
+                <li class="breadcrumb-item"><a href="#">홈페이지</a></li>
+                <li class="breadcrumb-item"><a href="#">제품</a></li>
+
+            }
+            else
+            {
+                <li class="breadcrumb-item"><a href="#">Isuvina</a></li>
+                <li class="breadcrumb-item"><a href="#">Trang chủ</a></li>
+                <li class="breadcrumb-item"><a href="#">Sản phẩm</a></li>
+
+            }
+        </ul>
+    </div>
+</div>
+<!-- Breadcrumb End -->
+<!-- Product List Start -->
+
+<div class="product-view" style="">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-9">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="product-search">
+                                    <input type="email" placeholder="Search" id="txtSearch">
+                                    @*<button><i class="fa fa-search"></i></button>*@
+                                    @*<a style="display:inline-block" href="javascript:;" onclick="this.href='/Home/Product_detail/1?CategoryId=' + document.getElementById('txtSearch').value"><i class="fa fa-search"></i></a>*@
+                                    <button onclick="location.href='/Home/Search_Category/?Name=' + document.getElementById('txtSearch').value" type="button">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="product-short">
+                                    <div class="dropdown" style="width:100%!important">
+                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Product short by</a>
+                                        <div class="dropdown-menu dropdown-menu-right">
+                                            <a href="~/Home/Category/@ViewBag.MateralGroup?SubId1=18" class="dropdown-item">Newest</a>
+                                            <a href="~/Home/Category/@ViewBag.MateralGroup?SubId1=19" class="dropdown-item">Popular</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model != null)
+                    {
+                        foreach (var p in Model)
+                        {
+                            <div class="col-lg-4">
+                                <div class="product-item">
+                                    <div class="product-image">
+                                        <a href="~/Home/Product_detail/@p.Id?CategoryId=@p.CategoryId&MatGroup=@ViewBag.MateralGroup">
+                                            <img src="~/Content/img/@p.Image" height="300" width="200" alt="Product Image">
+                                        </a>
+                                        <div class="product-action">
+                                            <a href="~/Home/CartList/@p.Id" href="#"><i class="fa fa-cart-plus"></i></a>
+                                            <a onclick="Feedback()" href="#"><i class="fa fa-heart"></i></a>
+                                            <a onclick="ShowImage('@p.Image')" href="#"><i class="fa fa-search"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="product-content">
+                                        <div class="title">
+                                            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                            {
+                                                <a href="#">@p.NameEn</a>
+
+                                            }
+                                            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                            {
+                                                <a href="#">@p.NameKorean</a>
+
+                                            }
+                                            else
+                                            {
+                                                <a href="#">@p.NameVn</a>
+
+                                            }
+                                        </div>
+                                        <div class="ratting">
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                        </div>
+                                        <div class="price">@p.Discount <span>@p.UnitPrice</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+
+                </div>
+
+                <div class="col-lg-12">
+                    @*<nav aria-label="Page navigation example">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item disabled">
+                                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                                </li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item">
+                                    <a class="page-link" href="#">Next</a>
+                                </li>
+                            </ul>
+                        </nav>*@
+                </div>
+            </div>
+            @Html.Partial("_Categories")
+        </div>
+    </div>
+</div>
+
+@*<a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>*@
+@Html.Partial("_enlarge")
+@Html.Partial("_feedback")
+@*<input type="text" id="txtName" />
+    <a href="javascript:;" onclick="this.href='/Home/Product_detail/1?CategoryId=' + document.getElementById('txtName').value">Send</a>*@
+
+

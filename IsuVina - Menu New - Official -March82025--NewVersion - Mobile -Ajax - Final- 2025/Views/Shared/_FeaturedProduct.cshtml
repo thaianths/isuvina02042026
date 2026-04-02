@@ -1,0 +1,27 @@
+﻿<div class="sidebar-widget image">
+    <h2 class="title" style=" color: #0f005f!important; ">
+        
+        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+        {
+            <span style=" color: #0f005f!important; ">Featured Product</span>
+
+        }
+        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+        {
+         <span style=" color: #0f005f!important; ">뛰어난 제품</span>
+
+
+        }
+        else
+        {
+          <span style=" color: #0f005f!important; ">Sản phẩm nổi bật</span>
+
+
+        }
+    </h2>
+    <a href="~/Home/Category/2">
+        <img src="~/Content/img/category-1.jpg" alt="Image">
+    </a>
+</div>
+

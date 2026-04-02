@@ -1,0 +1,224 @@
+﻿<!-- Footer Start -->
+<div class="footer">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-widget">
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <h1>Isu Vina</h1>
+                        <p>
+                            To create the best space with technology and beauty, ISU VINA constantly strive to manage construction technology and work effictively.
+                            We provides soft landing support for enterprises in Vietnam on a pracical level based on years of experience in construction in Vietnam.
+                        </p>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+                    {
+                        <h1>이수 비나</h1>
+                        <p>
+                            이수비나는 기술과 아름다움으로 최고의 공간을 창조하기 위해 건설기술을 관리하고 효율적으로 업무를 수행하기 위해 끊임없이 노력하고 있습니다.
+                            다년간의 베트남 건설 경험을 바탕으로 베트남 기업의 연착륙을 실무적인 차원에서 지원하고 있습니다.
+                        </p>
+                    }
+                    else
+                    {
+                        <h1>Isu Vina</h1>
+                        <p>
+                            Để tạo ra không gian tốt nhất về công nghệ và vẻ đẹp, ISU VINA không ngừng nỗ lực quản lý công nghệ xây dựng và làm việc hiệu quả.
+                            Chúng tôi cung cấp hỗ trợ hạ cánh mềm cho các doanh nghiệp tại Việt Nam ở mức độ thực tế dựa trên kinh nghiệm nhiều năm xây dựng tại Việt Nam.
+                        </p>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-widget">
+                    <h3 class="title">
+                      
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <span>  Useful Pages</span>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                          <span>빠른 링크</span>
+
+                        }
+                        else
+                        {
+                            <span>Trang hữu ích</span>
+
+                        }
+                    </h3>
+                    <ul>
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            @Html.Partial("_SubFooterUsefulEn")
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            @Html.Partial("_SubFooterUsefulKo")
+
+                        }
+                        else
+                        {
+                            @Html.Partial("_SubFooterUsefulVn")
+
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-widget">
+                    <h3 class="title">
+                        
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <span>Quick Links</span>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            <span>빠른 링크</span>
+
+                        }
+                        else
+                        {
+                           <span>Liên kết nhanh</span>
+
+                        }
+                    </h3>
+                    <ul>
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            @Html.Partial("_SubFooterLinksEn")
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            @Html.Partial("_SubFooterLinksKo")
+
+                        }
+                        else
+                        {
+                            @Html.Partial("_SubFooterLinksVn")
+
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="footer-widget">
+                    <h3 class="title">
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <span>Get in Touch</span>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            <span>연락하기</span>
+
+                        }
+                        else
+                        {
+                            <span>Liên hệ</span>
+
+                        }
+                    </h3>
+                    <div class="contact-info">
+                        <p>
+                            <i class="fa fa-map-marker"></i> @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                            {
+                                <span>Lot D, Binh Hoa An City, Binh Duong Province</span>
+                            }
+                            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                            {
+                                <span>빈증성 빈호아안시 Lot D</span>
+
+                            }
+                            else
+                            {
+                                <span>Lô D, Thành Phố Bình Hòa An, Tỉnh Bình Dương</span>
+
+                            }
+                        </p>
+                        <p><i class="fa fa-envelope"></i> an.phan@shcglobal.co.kr</p>
+                        <p><i class="fa fa-phone"></i>+84-342951025</p>
+                        <div class="social">
+                            <a href=""><i class="fa fa-twitter"></i></a>
+                            <a target="_blank" href="https://www.facebook.com/groups/1397420090447242/posts/2506358879553352/?_rdr"><i class="fa fa-facebook"></i></a>
+                            <a href=""><i class="fa fa-linkedin"></i></a>
+                            <a href="http://zalo.me/0342951025"><i class="fa fa-instagram"></i></a>
+                            <a href="https://www.youtube.com/watch?v=9qx4T5Ds298"><i class="fa fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @*<div class="row payment">
+            <div class="col-md-6">
+                <div class="payment-method">
+
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <p>We Accept:</p>
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <p>수락합니다:</p>
+
+
+                    }
+                    else
+                    {
+                        <p>Chấp nhận</p>
+
+
+                    }
+                    <img src="~/Content/img/payment-method.png" alt="Payment Method" />
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="payment-security">
+                
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                       <p>Secured By:</p>
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                           <p>보안 주체:</p>
+
+
+                    }
+                    else
+                    {
+                           <p>Bảo đảm bởi:</p>
+
+
+                    }
+                    <img src="~/Content/img/godaddy.svg" alt="Payment Security" />
+                    <img src="~/Content/img/norton.svg" alt="Payment Security" />
+                    <img src="~/Content/img/ssl.svg" alt="Payment Security" />
+                </div>
+            </div>
+        </div>*@
+    </div>
+</div>
+<!-- Footer End -->

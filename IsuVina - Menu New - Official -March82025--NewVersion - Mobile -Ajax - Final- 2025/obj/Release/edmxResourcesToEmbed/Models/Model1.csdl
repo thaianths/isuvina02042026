@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="isuVinaModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="AspNetRole">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="AspNetUserClaim">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ClaimType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ClaimValue" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="User_Id" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="AspNetUserLogin">
+    <Key>
+      <PropertyRef Name="UserId" />
+      <PropertyRef Name="LoginProvider" />
+      <PropertyRef Name="ProviderKey" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="LoginProvider" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ProviderKey" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetUserRole">
+    <Key>
+      <PropertyRef Name="UserId" />
+      <PropertyRef Name="RoleId" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="RoleId" Type="Int32" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetUser">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PasswordHash" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SecurityHash" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SecurityStamp" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Discriminator" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Category">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NameVN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="NameEn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="NameKorean" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MaterialGroupId" Type="Int32" />
+    <Property Name="SourceGroupValue" Type="Int32" />
+    <Property Name="Note" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+    <NavigationProperty Name="Material_Group" Relationship="Self.FK_Categories_Material_Group" FromRole="Categories" ToRole="Material_Group" />
+  </EntityType>
+  <EntityType Name="Customer">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Fullname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Photo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Activated" Type="Boolean" />
+    <Property Name="user" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Material_Group">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaterialGroupNameNameEn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MaterialGroupNameNameKo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MaterialGroupNameNameVn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MaterialGroup" Type="Int32" />
+    <Property Name="Note" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Categories" Relationship="Self.FK_Categories_Material_Group" FromRole="Material_Group" ToRole="Categories" />
+  </EntityType>
+  <EntityType Name="Order">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CustomerId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="OrderDate" Type="DateTime" Precision="3" />
+    <Property Name="RequireDate" Type="DateTime" Precision="3" />
+    <Property Name="Receiver" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Amount" Type="Double" />
+  </EntityType>
+  <EntityType Name="Order_Detail">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="OrderId" Type="Int32" />
+    <Property Name="ProductId" Type="Int32" />
+    <Property Name="UnitPrice" Type="Double" />
+    <Property Name="Quantity" Type="Int32" />
+    <Property Name="Discount" Type="Double" />
+  </EntityType>
+  <EntityType Name="Partner">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="PartnersName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="NameVn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="UnitBrief" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="UnitPrice" Type="Double" />
+    <Property Name="Image" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="ProductDate" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Available" Type="Boolean" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="CategoryId" Type="Int32" />
+    <Property Name="SupplierId" Type="Int32" />
+    <Property Name="Quantity" Type="Int32" />
+    <Property Name="Discount" Type="Int32" />
+    <Property Name="Special" Type="Boolean" />
+    <Property Name="Latest" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+    <Property Name="Views" Type="Int32" />
+    <Property Name="NameEn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="NameKorean" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DescriptionVn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="DescriptionKorean" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="UploadDate" Type="DateTime" Precision="3" />
+    <Property Name="cname" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="branch" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="spec" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="cmodel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="origin" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="package" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IdSourcingGroup" Type="Int32" />
+    <Property Name="IdMaterialGroup" Type="Int32" />
+    <Property Name="cnameKo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="branchKo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="specKo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="cmodelKo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="originKo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="packageKo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="cnameVn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="branchVn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="specVn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="cmodelVn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="originVn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="packageVn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="noteEn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="noteKo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="noteVn" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Product_Customer">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CustomerId" Type="Int32" />
+    <Property Name="ProductId" Type="Int32" />
+    <Property Name="PurchaseDate" Type="DateTime" Precision="3" />
+    <Property Name="Quantity" Type="Int32" />
+  </EntityType>
+  <EntityType Name="Shipment">
+    <Key>
+      <PropertyRef Name="iShipmentd" />
+    </Key>
+    <Property Name="iShipmentd" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Orderid" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TrackingNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TotalWeight" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Sourcing_Group">
+    <Key>
+      <PropertyRef Name="id" />
+    </Key>
+    <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SourcingGroup" Type="Int32" />
+    <Property Name="SourcingGroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="MaterialGroup" Type="Int32" />
+    <Property Name="Note" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SourcingGroupNameVn" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="SourcingGroupNameKo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Supplier">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Logo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Phone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="sysdiagram">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <Association Name="FK_Categories_Material_Group">
+    <End Role="Material_Group" Type="Self.Material_Group" Multiplicity="0..1" />
+    <End Role="Categories" Type="Self.Category" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Material_Group">
+        <PropertyRef Name="id" />
+      </Principal>
+      <Dependent Role="Categories">
+        <PropertyRef Name="MaterialGroupId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="isuVinaEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRole" />
+    <EntitySet Name="AspNetUserClaims" EntityType="Self.AspNetUserClaim" />
+    <EntitySet Name="AspNetUserLogins" EntityType="Self.AspNetUserLogin" />
+    <EntitySet Name="AspNetUserRoles" EntityType="Self.AspNetUserRole" />
+    <EntitySet Name="AspNetUsers" EntityType="Self.AspNetUser" />
+    <EntitySet Name="Categories" EntityType="Self.Category" />
+    <EntitySet Name="Customers" EntityType="Self.Customer" />
+    <EntitySet Name="Material_Group" EntityType="Self.Material_Group" />
+    <EntitySet Name="Orders" EntityType="Self.Order" />
+    <EntitySet Name="Order_Detail" EntityType="Self.Order_Detail" />
+    <EntitySet Name="Partners" EntityType="Self.Partner" />
+    <EntitySet Name="Products" EntityType="Self.Product" />
+    <EntitySet Name="Product_Customer" EntityType="Self.Product_Customer" />
+    <EntitySet Name="Shipments" EntityType="Self.Shipment" />
+    <EntitySet Name="Sourcing_Group" EntityType="Self.Sourcing_Group" />
+    <EntitySet Name="Suppliers" EntityType="Self.Supplier" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+    <AssociationSet Name="FK_Categories_Material_Group" Association="Self.FK_Categories_Material_Group">
+      <End Role="Material_Group" EntitySet="Material_Group" />
+      <End Role="Categories" EntitySet="Categories" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,148 @@
+﻿
+<!-- Breadcrumb End -->
+<!-- My Account Start -->
+<div class="my-account">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
+                    <a class="nav-link active" id="orders-nav" data-toggle="pill" href="#orders-tab" role="tab">Đơn hàng</a>
+                    @*<a class="nav-link active" id="orders-nav" data-toggle="pill" href="~/Home/MyAccount" role="tab">Orders</a>*@
+                <a class="nav-link" id="payment-nav" data-toggle="pill" href="#payment-tab" role="tab">Phương thức thanh toán</a>
+                <a class="nav-link" id="address-nav" data-toggle="pill" href="#address-tab" role="tab">Địa chỉ</a>
+                <a class="nav-link" id="account-nav" data-toggle="pill" href="#account-tab" role="tab">Chi tiết tài khoản</a>
+                    @*<a class="nav-link" href="#">Logout</a>*@
+                </div>
+            </div>
+            <div class="col-md-9">
+                <div class="tab-content">
+                    @*<div class="tab-pane fade show active" id="dashboard-tab" role="tabpanel" aria-labelledby="dashboard-nav">
+            <h4>Dashboard</h4>
+            <p>
+                Welcome to Isuvina company's shopping website. Please see the shopping cart list
+            </p>
+        </div>*@
+
+
+                    <div class="tab-pane fade show active" id="orders-tab" role="tabpanel">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="thead-dark">
+                                    <tr>
+                                        <th>STT</th>
+                                        <th>Sản phẩm</th>
+                                        <th>Ngày</th>
+                                        <th>Giá</th>
+                                        <th>Số lượng</th>
+                                        <th>Tác động</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int rowNo = 0;
+                                    }
+                                    @if (HttpContext.Current.Session["CartList"] != null)
+                                    {
+                                        foreach (var p in (List<IsuVina.Models.CartList>)HttpContext.Current.Session["CartList"])
+                                        {
+
+                                            <tr>
+                                                <td>@(rowNo += 1)</td>
+                                                <td>@p.NameEn</td>
+                                                <td>@DateTime.Now</td>
+                                                <td>@p.UnitPrice</td>
+                                                <td>@p.Quantity</td>
+                                                <td><a href="~/Home/RemoveCartList/@p.Id">Xóa</a></td>
+                                            </tr>
+                                        }
+                                        <tr>
+
+                                            <td colspan="3"><b>Tổng</b></td>
+                                            <td>@ViewBag.SumUnitPrice</td>
+                                            <td>@ViewBag.SumQuantity</td>
+                                            <td><a onclick="Showsucceed()" href="#">Mua hàng</a></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="payment-tab" role="tabpanel" aria-labelledby="payment-nav" style="overflow:hidden">
+                        <h4>
+                            Phương thức thanh toán
+                        </h4>
+                        <p>
+                            Bạn có thể chuyển khoản thanh toán cho công ty IsuVina theo số tài khoản của công ty 0342951025
+                        </p>
+                        <img src="~/Content/img/TransferMoney.png" style="float:right;right:0px;" />
+                    </div>
+                    <div class="tab-pane fade" id="address-tab" role="tabpanel" aria-labelledby="address-nav">
+                        <h4>
+                            Địa chỉ
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5>Địa chỉ thanh toán</h5>
+                                <p> Lô D, Thành Phố Bình Hòa An, Tỉnh Bình Dương</p>
+                                <p>Điện thoại: 012-345-6789</p>
+                                <button>Sửa địa chỉ</button>
+                            </div>
+                            <div class="col-md-6">
+                                <h5>Địa chỉ giao hàng</h5>
+                                <p>@ViewBag.Address</p>
+                                <p>@ViewBag.Phone</p>
+                                <button>Sửa địa chỉ</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="account-tab" role="tabpanel" aria-labelledby="account-nav">
+                        <h4>Chi tiết tài khoản</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="text" placeholder="@ViewBag.User">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" placeholder="@ViewBag.Fullname">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" placeholder="0342951025">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" placeholder="@ViewBag.Email">
+                            </div>
+                            <div class="col-md-12">
+                                <input type="text" placeholder="@ViewBag.Address">
+                            </div>
+                            <div class="col-md-12">
+                                <button>Cập nhật tài khoản</button>
+                                <br><br>
+                            </div>
+                        </div>
+                        <h4>
+                            Thay đổi mật khẩu
+                        </h4>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="password" placeholder="Mật khẩu hiện tại">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" placeholder="Mật khẩu mới">
+                            </div>
+                            <div class="col-md-6">
+                                <input type="text" placeholder="Xác nhận mật khẩu">
+                            </div>
+                            <div class="col-md-12">
+                                <button>
+                                    Lưu thay đổi
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+@Html.Partial("_Succeed")

@@ -1,0 +1,1295 @@
+﻿
+@{
+    ViewBag.Title = "Vision";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<style>
+    .c-title {
+        text-align: center;
+        position: relative;
+        text-transform: uppercase;
+        font-size: 1.2em;
+    }
+
+        .c-title::after {
+            content: "";
+            width: 60px;
+            height: .2em;
+            /* background-color: var(--c-title-underline-color); */
+            background: #0f005f !important;
+            position: absolute;
+            bottom: -10px;
+            left: 370px;
+        }
+</style>
+
+<head>
+
+    <script src="~/Content/lib/jquery.progressbar.js"></script>
+    <script src="~/Content/lib/jquery.progressbar.min.js"></script>
+    <a href="~/Content/lib/progressbar.jquery.json">~/Content/lib/progressbar.jquery.json</a>
+    <script src="~/Content/SubPages/lib/isotope/isotope.pkgd.min.js"></script>
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Libraries Stylesheet -->
+    <link href="~/Content/SubPages/lib/animate/animate.min.css" rel="stylesheet">
+    <link href="~/Content/SubPages/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+    <link href="~/Content/SubPages/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="~/Content/SubPages/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/SubPages/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Template Stylesheet -->
+    <link href="~/Content/SubPages/css/style.css" rel="stylesheet">
+    <style>
+        .progressBar {
+            display: -ms-flexbox;
+            display: flex;
+            height: 0.2rem;
+            overflow: hidden;
+            font-size: .75rem;
+            background-color: #0f005f;
+            border-radius: .25rem;
+        }
+
+        #myProgress3 {
+            width: 100%;
+            background-color: #ddd;
+        }
+
+        #myBar3 {
+            width: 1%;
+            height: 30px;
+            background-color: #0f005f !important;
+        }
+
+        #myProgress4 {
+            width: 100%;
+            background-color: #ddd;
+        }
+
+        #myBar4 {
+            width: 1%;
+            height: 30px;
+            background-color: #0f005f !important;
+        }
+
+        #myProgress5 {
+            width: 100%;
+            background-color: #ddd;
+        }
+
+        #myBar5 {
+            width: 1%;
+            height: 30px;
+            background-color: #0f005f !important;
+        }
+
+        .c-title {
+            text-align: center;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 1.2em;
+            ;
+            width: fit-content
+        }
+
+            .c-title::after {
+                content: "";
+                width: 60px;
+                height: .2em;
+                background: #0f005f !important;
+                position: absolute;
+                bottom: -10px;
+                left: 35%
+            }
+        #mission {
+            font-size: 55px !important;
+            font-weight: 475 !important;
+            position: absolute;
+            top: -95px;
+            left: -30px !important;
+            color: #0f005f
+        }
+        #vision {
+            font-size: 55px !important;
+            font-weight: 475 !important;
+            position: absolute;
+            bottom: -85px;
+            left: -150px;
+            color: #0f005f
+        }
+        #value {
+            font-size: 55px !important;
+            font-weight: 475 !important;
+            position: absolute;
+            bottom: -85px;
+            left: 130px;
+            color: #0f005f
+        }
+
+        #visionLast {
+            color: #0f005f !important;
+            font-size: 35px !important;
+            font-weight: 35 !important;
+            margin-top: 10px;
+        }
+        #visionMRO i {
+            
+        }
+        .col-lg-6  p{
+            font-size: 17px !important;
+           
+        }
+}
+
+
+
+    </style>
+
+    <title>Isuvina</title>
+
+</head>
+@Html.Partial("_HeaderFont")
+
+<body onload="move()">
+    @*<div class="breadcrumb-wrap" style="padding-bottom: 10px !important; background-image: url('../Content/img/main.jpg'); background-size: cover; height: 420px; width: 100% ">
+        <div class="container" style="">*@
+            @*<ul class="breadcrumb">
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Seoheung</a></li>
+                        <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Vision</a></li>
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Seoheung</a></li>
+                        <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Vision</a></li>
+
+                    }
+                    else
+                    {
+                        <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Seoheung</a></li>
+                        <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Vision</a></li>
+
+                    }
+                </ul>*@
+            @*<img  class="wow fadeInUp" src="~/Content/img/ace_icon.png" style="width:100%;height:auto;margin-top:170px" />*@
+        @*</div>
+    </div>*@
+
+    <div class="container-fluid bg-light my-5 py-6" id="skill" style="margin-top:100px!important">
+        <div class="container">
+            <div class="row g-5">
+
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <img  id="img2" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width: 100%; height: auto; background-color:#0f005f !important;" src="/Content/HomePage/image/vision.png" />
+
+                        <div class="row " style="margin-top:20px">
+                            <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="font-weight-bold">
+                                            Vision
+                                        </h5>
+                                    </div>
+                                    <div id="myProgress3" class="progressBar">
+                                        <div id="myBar3" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div  class="d-flex justify-content-between">
+                                        <p id="visionVs">
+                                            As an essential basis for building the foundation of a business, core values ​​influence the decisions and actions of an organization. The core value of a business must be unique. It not only reflects the unique QUALITY of the business, but also helps the brand stand out and separate itself from competitors in the industry.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between" style="">
+                                        <h5 class="font-weight-bold">
+                                            Mission
+                                        </h5>
+
+                                    </div>
+                                    <div id="myProgress4" class="progressBar">
+                                        <div id="myBar4" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div  class="d-flex justify-content-between">
+                                        <p id="missionMs">
+                                            As an essential basis for building the foundation of a business, core values ​​influence the decisions and actions of an organization. The core value of a business must be unique. It not only reflects the unique QUALITY of the business, but also helps the brand stand out and separate itself from competitors in the industry.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-4 wow fadeInUp" style="background-color:transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+
+                                        <h5 class="font-weight-bold">
+                                            Values
+                                        </h5>
+
+
+                                    </div>
+                                    <div id="myProgress5" class="progressBar">
+                                        <div id="myBar5" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div  class="d-flex justify-content-between">
+                                        <p id="valueVl">
+                                            As an essential basis for building the foundation of a business, core values ​​influence the decisions and actions of an organization. The core value of a business must be unique. It not only reflects the unique QUALITY of the business, but also helps the brand stand out and separate itself from competitors in the industry.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <img id="img2" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width: 100%; height: auto; background-color:#0f005f !important;" src="~/Content/img/s1.png" />
+
+                        <div class="row " style="margin-top:20px">
+                            <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="font-weight-bold">
+                                            비전
+                                        </h5>
+                                    </div>
+                                    <div id="myProgress3" class="progressBar">
+                                        <div id="myBar3" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <p id="visionVs">
+                                            사업의 기반을 구축하는 데 필수적인 기초로서 핵심 가치는 조직의 결정과 행동에 영향을 미칩니다. 사업의 핵심 가치는 고유해야 합니다. 그것은 사업의 고유한 품질을 반영할 뿐만 아니라 브랜드가 돋보이고 업계의 경쟁자와 차별화되도록 도와줍니다.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between" style="">
+                                        <h5 class="font-weight-bold">
+                                            사명
+                                        </h5>
+
+                                    </div>
+                                    <div id="myProgress4" class="progressBar">
+                                        <div id="myBar4" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <p id="missionMs">
+                                            사업의 기반을 구축하는 데 필수적인 기초로서 핵심 가치는 조직의 결정과 행동에 영향을 미칩니다. 사업의 핵심 가치는 고유해야 합니다. 그것은 사업의 고유한 품질을 반영할 뿐만 아니라 브랜드가 돋보이고 업계의 경쟁자와 차별화되도록 도와줍니다.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-4 wow fadeInUp" style="background-color:transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+
+                                        <h5 class="font-weight-bold">
+                                            가치
+                                        </h5>
+
+
+                                    </div>
+                                    <div id="myProgress5" class="progressBar">
+                                        <div id="myBar5" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <p id=valueVl>
+                                            사업의 기반을 구축하는 데 필수적인 기초로서 핵심 가치는 조직의 결정과 행동에 영향을 미칩니다. 사업의 핵심 가치는 고유해야 합니다. 그것은 사업의 고유한 품질을 반영할 뿐만 아니라 브랜드가 돋보이고 업계의 경쟁자와 차별화되도록 도와줍니다.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                {
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                        <img id="img2" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width: 100%; height: auto; background-color:#0f005f !important;" src="~/Content/img/s1.png" />
+
+                        <div class="row " style="margin-top:20px">
+                            <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="font-weight-bold">
+                                            Tầm nhìn
+                                        </h5>
+                                    </div>
+                                    <div id="myProgress3" class="progressBar">
+                                        <div id="myBar3" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <p id="visionVs">
+                                            Là nền tảng thiết yếu để xây dựng nền tảng của một doanh nghiệp, các giá trị cốt lõi ảnh hưởng đến các quyết định và hành động của một tổ chức. Giá trị cốt lõi của một doanh nghiệp phải là duy nhất. Nó không chỉ phản ánh CHẤT LƯỢNG độc đáo của doanh nghiệp mà còn giúp thương hiệu nổi bật và tách biệt với các đối thủ cạnh tranh trong ngành.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between" style="">
+                                        <h5 class="font-weight-bold">
+                                            Nhiệm vụ
+                                        </h5>
+
+                                    </div>
+                                    <div id="myProgress4" class="progressBar">
+                                        <div id="myBar4" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <p id="missionMs">
+                                            Là nền tảng thiết yếu để xây dựng nền tảng của một doanh nghiệp, các giá trị cốt lõi ảnh hưởng đến các quyết định và hành động của một tổ chức. Giá trị cốt lõi của một doanh nghiệp phải là duy nhất. Nó không chỉ phản ánh CHẤT LƯỢNG độc đáo của doanh nghiệp mà còn giúp thương hiệu nổi bật và tách biệt với các đối thủ cạnh tranh trong ngành.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="col-md-4 wow fadeInUp" style="background-color:transparent">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+
+                                        <h5 class="font-weight-bold">
+                                            Giá trị
+                                        </h5>
+
+
+                                    </div>
+                                    <div id="myProgress5" class="progressBar">
+                                        <div id="myBar5" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <p id="valueVl">
+                                            Là nền tảng thiết yếu để xây dựng nền tảng của một doanh nghiệp, các giá trị cốt lõi ảnh hưởng đến các quyết định và hành động của một tổ chức. Giá trị cốt lõi của một doanh nghiệp phải là duy nhất. Nó không chỉ phản ánh CHẤT LƯỢNG độc đáo của doanh nghiệp mà còn giúp thương hiệu nổi bật và tách biệt với các đối thủ cạnh tranh trong ngành.
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                }
+
+
+
+
+
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+
+                        <div class="tab-content">
+                            <h5>
+                                <b>
+                                    The strength of MRO Business Division, ISU VINA
+                                </b>
+                            </h5>
+
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important;' class='fas'>&#xf105;</i>
+                                Sourcing Professionals
+                                (Mechanical &
+                                Electrical majors)
+
+                                Maintenance Service  Personnel
+                                (Refrigeration &
+                                Air Conditioning)
+
+                                Personnel with 20 years of purchasing experience
+
+                            </p>
+
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                Integrated Purchase using
+                                ASIA network
+                                (Korea & Indonesia)
+
+                                Build an online sales system (Plan 2025)
+
+                            </p>
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                Own 5 delivery vehicles
+                                (2.5t & 1.8t Truck )
+
+
+                                One-Stop delivery system
+                                (Collaboration with
+                                suppliers)
+
+
+                            </p>
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                Regularly communicate with customers
+
+                                Assign staff to work directly with customers
+
+
+                            </p>
+                            <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style="width:100%;height:380px" src="~/Content/HomePage/image/slider-22.jpg" />
+
+                            <p>
+                                Regularly communicate with customers
+
+                                Assign staff to work directly with customers
+
+                            </p>
+
+                        </div>
+                    </div>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+
+                        <div class="tab-content">
+                            <h5>
+                                <b>
+                                    ISU VINA MRO 사업부의 강점
+                                </b>
+                            </h5>
+
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important;' class='fas'>&#xf105;</i>
+                                소싱 전문가
+                                (기계 및
+                                전기 전공)
+
+                                유지 관리 서비스 인력
+                                (냉장 및
+                                에어컨)
+
+                                20년의 구매 경험을 가진 인력
+
+                            </p>
+
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                통합구매
+
+                                ASIA 네트워크
+                                (한국 & 인도네시아)
+
+                                온라인 판매 시스템 구축(2025년 계획)
+
+                            </p>
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                5대의 배송 차량 보유
+                                (2.5t & 1.8t 트럭)
+
+                                원스톱 배송 시스템
+                                (공급업체와의 협업)
+
+
+                            </p>
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                고객과 정기적으로 소통
+
+                                직원을 배정하여 고객과 직접 일하게 함
+
+
+                            </p>
+                            <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style="width:100%;height:380px" src="~/Content/HomePage/image/slider-22.jpg" />
+
+                            <p>
+                                고객과 정기적으로 소통
+
+                                직원을 배정하여 고객과 직접 일하게 함
+
+                            </p>
+
+                        </div>
+                    </div>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                {
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+
+                        <div class="tab-content">
+                            <h5>
+                                <b>
+                                    Điểm mạnh của Bộ phận Kinh doanh MRO, ISU VINA
+                                </b>
+                            </h5>
+
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important;' class='fas'>&#xf105;</i>
+                                Chuyên gia cung ứng
+                                (Chuyên ngành Cơ khí &
+                                Điện)
+
+                                Nhân viên dịch vụ bảo trì
+                                (Lạnh &
+                                Điều hòa không khí)
+
+                                Nhân viên có 20 năm kinh nghiệm mua hàng
+
+                            </p>
+
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                Mua hàng tích hợp sử dụng
+                                mạng lưới ASIA
+                                (Hàn Quốc & Indonesia)
+
+                                Xây dựng hệ thống bán hàng trực tuyến (Kế hoạch 2025)
+
+                            </p>
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                Sở hữu 5 xe giao hàng
+                                (Xe tải 2,5 tấn và 1,8 tấn)
+
+                                Hệ thống giao hàng một cửa
+                                (Hợp tác với
+                                nhà cung cấp)
+
+
+                            </p>
+                            <p>
+                                <i style='font-size: 16px; color: #0f005f !important; ' class='fas'>&#xf105;</i>
+                                Thường xuyên giao tiếp với khách hàng
+
+                                Phân công nhân viên làm việc trực tiếp với khách hàng
+
+
+                            </p>
+                            <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style="width:100%;height:380px" src="~/Content/HomePage/image/slider-22.jpg" />
+
+                            <p>
+                                Thường xuyên giao tiếp với khách hàng
+
+                                Phân công nhân viên làm việc trực tiếp với khách hàng
+
+                            </p>
+
+
+
+
+
+                        </div>
+                    </div>
+
+                }
+
+
+            </div>
+
+        </div>
+    </div>
+
+
+    @*id="newspic"*@
+    <div class="newsletter" data-aos="fade-left" style="background-color: transparent; padding-bottom: 220px!important;">
+
+        <div class="container" style="display: block; margin: auto; position: relative; ">
+            <div class="row g-4">
+                <span id="mission" class="wow fadeInUp" style="">Mission</span>
+                <span id="vision" class=" wow fadeInUp" style="">Vision</span>
+                <span id="value" class="wow fadeInUp" style="">Values</span>
+
+                <img src="~/Content/img/new_dd.jpg" />
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid bg-light my-5 py-6" id="service" style="margin-top: -50px !important; padding-top: 40px; padding-bottom: 30px; background-image: url('../Content/img/global-map-4.png'); background-repeat: no-repeat; background-attachment: fixed; ">
+        <div class="container">
+
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <div class="row g-4">
+                    <div  class="col-lg-12 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:-30px;">
+
+                        <h4><b> MRO Business </b></h4>
+                    </div>
+
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:-60px">
+                        <h5><b> Cost Reduction </b></h5>
+
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Reduce direct & indirect costs of MRO materials  <br />
+                            TCO Reduction
+                        </p>
+
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:-80px">
+                        <h5><b> Purchase History Management</b></h5>
+                        <p>
+                            <i style=' ' class='fas'>&#xf105;</i>
+                            Standardize customer purchase data <br />
+                            Analyze the purchasing cycle
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <div class="row g-4">
+                    <div   class="col-lg-12 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:-30px;">
+
+                        <h4><b> MRO 사업 </b></h4>
+                    </div>
+
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:-60px">
+                        <h5><b> 비용 절감 </b></h5>
+
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            MRO 자재의 직간접 비용 절감  <br />
+                            TCO 감소
+                        </p>
+
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:-80px">
+                        <h5><b> 구매 내역 관리</b></h5>
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            고객 구매 데이터 표준화 <br />
+                            구매주기를 분석하다
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+                <div class="row g-4">
+                    <div  class="col-lg-12 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:-30px;">
+
+                        <h4><b>Kinh doanh MRO </b></h4>
+                    </div>
+
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:-60px">
+                        <h5><b> Giảm chi phí </b></h5>
+
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Giảm chi phí trực tiếp và gián tiếp cho vật liệu MRO <br />
+                            Giảm TCO
+                        </p>
+
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:-80px">
+                        <h5><b> Quản lý lịch sử mua hàng</b></h5>
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Chuẩn hóa dữ liệu mua hàng của khách hàng <br />
+                            Phân tích chu kỳ mua hàng
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <div class="row g-4">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+                        <h5><b>  Supply stability </b></h5>
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Just-in-time supply of inventory base <br />
+                            Daily Delivery Service
+                        </p>
+
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+                        <h5><b>Unification of work</b></h5>
+
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Visualize monthly trading performance analysis   <br />
+                            Transparency of the entire purchase process
+
+
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <div class="row g-4">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+                        <h5><b>  공급 안정성 </b></h5>
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            재고 기반의 적시 공급 <br />
+                            일일 배송 서비스
+                        </p>
+
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+                        <h5><b>업무의 통합</b></h5>
+
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            월별 거래 성과 분석을 시각화합니다 <br />
+                            구매 프로세스 전체의 투명성
+
+
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+                <div class="row g-4">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+                        <h5><b> Sự ổn định của nguồn cung </b></h5>
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Cung cấp cơ sở hàng tồn kho đúng lúc <br />
+                            Dịch vụ giao hàng hằng ngày
+                        </p>
+
+                    </div>
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+                        <h5><b>Thống nhất công việc</b></h5>
+
+                        <p>
+                            <i style=' ' class='fas'>&#xf105;</i>
+                            Hình dung phân tích hiệu suất giao dịch hàng tháng  <br />
+                            Tính minh bạch của toàn bộ quá trình mua hàng
+
+
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+
+
+
+
+
+
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <div class="row g-4">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+                        <h5><b>Unification of work</b></h5>
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Unification of distributed purchasing tasks by form and department
+                            Unify payments from multiple suppliers
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-6 wow fadeInUp sidebar-widget brands" data-wow-delay="0.3s" style="padding-top:30px">
+                        <h5><b> Work efficiency</b></h5>
+
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Concentrate distributed purchasing tasks <br />
+                            Increase efficiency by reducing purchase steps & time
+
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <div class="row g-4">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+                        <h5><b>업무의 통합</b></h5>
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            양식 및 부서별 분산 구매 업무 통합
+                            여러 공급업체의 지불 통합
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-6 wow fadeInUp sidebar-widget brands" data-wow-delay="0.3s" style="padding-top:30px">
+                        <h5><b>업무 효율성</b></h5>
+
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            분산된 구매 업무에 집중하세요 <br />
+                            구매 단계와 시간을 줄여 효율성을 높이세요
+
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+                <div class="row g-4">
+                    <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+                        <h5><b>Unification of work</b></h5>
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Thống nhất các nhiệm vụ mua hàng phân tán theo hình thức và phòng ban
+                            Thống nhất thanh toán từ nhiều nhà cung cấp
+                        </p>
+
+                    </div>
+
+                    <div class="col-lg-6 wow fadeInUp sidebar-widget brands" data-wow-delay="0.3s" style="padding-top:30px">
+                        <h5><b> Hiệu quả công việc</b></h5>
+
+                        <p>
+                            <i style='' class='fas'>&#xf105;</i>
+                            Tập trung các nhiệm vụ mua sắm phân tán<br />
+                            Tăng hiệu quả bằng cách giảm các bước mua hàng và thời gian
+
+
+                        </p>
+
+
+                    </div>
+
+                </div>
+
+            }
+
+
+
+        </div>
+
+    </div>
+
+
+
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+       <div class="container-fluid blog pb-5" style="margin-bottom:-50px">
+           <div class="container pb-5">
+
+               <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                   <h4 class="text-primary c-title" style="color: #0f005f!important;margin:auto">Our Images</h4>
+                   <h3 id="visionLast" class="display-4" style="">Explore images of our company - Seoheung company</h3>
+               </div>
+
+               <div class="row align-items-center product-slider product-slider-4">
+                   <div class="col-lg-3">
+                       <div class="product-item">
+                           <div class="product-image">
+                               <a href="#">
+                                   <img src="~/Content/HomePage/image/IMG_7523.JPG" alt="Product Image">
+                               </a>
+
+                           </div>
+
+                       </div>
+                   </div>
+                   <div class="col-lg-3">
+                       <div class="product-item">
+                           <div class="product-image">
+                               <a href="#">
+                                   <img src="~/Content/HomePage/image/IMG_7525.jpg" alt="Product Image">
+
+                               </a>
+
+                           </div>
+
+                       </div>
+                   </div>
+                   <div class="col-lg-3">
+                       <div class="product-item">
+                           <div class="product-image">
+                               <a href="#">
+                                   <img src="~/Content/HomePage/image/IMG_7530.JPG" alt="Product Image">
+
+                               </a>
+
+                           </div>
+
+                       </div>
+                   </div>
+                   <div class="col-lg-3">
+                       <div class="product-item">
+                           <div class="product-image">
+                               <a href="#">
+                                   <img src="~/Content/HomePage/image/IMG_7540.jpg" alt="Product Image">
+
+                               </a>
+
+                           </div>
+
+                       </div>
+                   </div>
+                   <div class="col-lg-3">
+                       <div class="product-item">
+                           <div class="product-image">
+                               <a href="#">
+                                   <img src="~/Content/HomePage/image/IMG_7559.jpg" alt="Product Image">
+
+                               </a>
+
+                           </div>
+
+                       </div>
+                   </div>
+               </div>
+
+           </div>
+       </div>
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+    {
+<div class="container-fluid blog pb-5" style="margin-bottom:-50px">
+    <div class="container pb-5">
+
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h4 class="text-primary c-title" style="color: #0f005f!important;margin:auto">우리의 이미지</h4>
+            <h3 id="visionLast" class="display-4" style="">우리 회사 이미지 살펴보기 - 서흥기업</h3>
+        </div>
+
+        <div class="row align-items-center product-slider product-slider-4">
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7523.JPG" alt="Product Image">
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7525.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7530.JPG" alt="Product Image">
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7540.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7559.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+    {
+<div class="container-fluid blog pb-5" style="margin-bottom:-50px">
+    <div class="container pb-5">
+
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h4 class="text-primary c-title" style="color: #0f005f!important;margin:auto">Hình ảnh công ty</h4>
+            <h3 id="visionLast" class="display-4" style="">Hình ảnh công ty - Seoheung company</h3>
+        </div>
+
+        <div class="row align-items-center product-slider product-slider-4">
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7523.JPG" alt="Product Image">
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7525.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7530.JPG" alt="Product Image">
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7540.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="product-detail.html">
+                            <img src="~/Content/HomePage/image/IMG_7559.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+    }
+
+    
+
+
+    <div class="container-fluid bg-light my-5 py-6" id="service" style="padding-top:40px">
+        <div class="container">
+
+
+            @Html.Partial("_Partners")
+        </div>
+    </div>
+    @Html.Partial("_FooterJquery")
+    <a href="#" style="background-color: #0f005f!important" class="back-to-top"><i style="color: white!important" class="fa fa-chevron-up"></i></a>
+</body>
+    
+   
+
+    <script src="~/Content/SubPages/lib/easing/easing.min.js"></script>
+    <script src="~/Content/SubPages/lib/typed/typed.min.js"></script>
+    <script src="~/Content/SubPages/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/Content/SubPages/lib/counterup/counterup.min.js"></script>
+    <script src="~/Content/SubPages/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="~/Content/SubPages/lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="~/Content/SubPages/lib/lightbox/js/lightbox.min.js"></script>
+    <script src="~/Content/SubPages/lib/wow/wow.min.js"></script>
+    <script src="~/Content/SubPages/js/main.js"></script>
+
+
+    <script>
+        function DivOpacity(pic) {
+            document.getElementById(pic).style.opacity = "0.5";
+
+        }
+        function DivOpacityNormal(pic) {
+            document.getElementById(pic).style.opacity = "1";
+
+        }
+    </script>
+
+    <script>
+        var i = 0;
+        var j = 0;
+        var k = 0;
+        function move() {
+            if (i == 0) {
+                i = 1;
+                var elem = document.getElementById("myBar3");
+                var width = 1;
+                var id = setInterval(frame, 30);
+                function frame() {
+                    if (width >= 100) {
+                        clearInterval(id);
+                        i = 0;
+                    } else {
+                        width++;
+                        elem.style.width = width + "%";
+                    }
+                }
+            }
+
+            if (j == 0) {
+                j = 1;
+                var elem1 = document.getElementById("myBar4");
+                var width = 1;
+                var id1 = setInterval(frame, 30);
+                function frame() {
+                    if (width >= 100) {
+                        clearInterval(id1);
+                        j = 0;
+                    } else {
+                        width++;
+                        elem1.style.width = width + "%";
+                    }
+                }
+            }
+
+            if (k == 0) {
+                k = 1;
+                var elem2 = document.getElementById("myBar5");
+                var width = 1;
+                var id2 = setInterval(frame, 30);
+                function frame() {
+                    if (width >= 100) {
+                        clearInterval(id2);
+                        k = 0;
+                    } else {
+                        width++;
+                        elem2.style.width = width + "%";
+                    }
+                }
+            }
+        }
+    </script>
+
+ 

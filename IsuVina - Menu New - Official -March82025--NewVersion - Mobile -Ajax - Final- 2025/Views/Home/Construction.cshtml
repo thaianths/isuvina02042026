@@ -1,0 +1,1398 @@
+﻿
+@{
+    ViewBag.Title = "Construction";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<head>
+    <style>
+
+        .progressBar {
+            display: -ms-flexbox;
+            display: flex;
+            height: 0.2rem;
+            overflow: hidden;
+            font-size: .75rem;
+            background-color: #0f005f;
+            border-radius: .25rem;
+        }
+
+        .column {
+            float: left;
+            width: 50%;
+            padding: 5px;
+        }
+
+        /* Clearfix (clear floats) */
+        .row::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        .z1:hover {
+            transform: scale(0.9); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+        }
+
+        .z6:hover {
+            transform: scale(0.9); /* (150% zoom - Note: if the zoom is too large, it will go outside of the viewport) */
+        }
+
+        .column {
+            float: left;
+            width: 50%;
+            padding: 10px;
+            background-color: #f9f9f9 !important;
+        }
+
+        .row:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: "pretendard";
+        }
+
+        .newsletter {
+            background: #0f005f !important;
+        }
+
+        .trapezoid {
+            margin-top: 20px;
+            border-bottom: 50px solid #0f005f;
+            border-right: 25px solid transparent;
+            height: 0;
+            width: 250px;
+            color: white;
+            padding-left: 20px !important
+        }
+
+        .cl {
+            color: #0f005f !important;
+            font-size: 14px;
+        }
+    </style>
+
+
+    <title>Isuvina</title>
+
+</head>
+@Html.Partial("_HeaderFont")
+
+<div class="breadcrumb-wrap" style="margin-top:120px;margin-bottom:20px">
+    <div class="container">
+        <ul class="breadcrumb">
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Construction</a></li>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Construction</a></li>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+                <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Construction</a></li>
+
+            }
+        </ul>
+    </div>
+</div>
+<div class="container wow fadeInUp" style="position:relative; ">
+
+    <img class="z3" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width:100%;height:auto;" src="~/Content/HomePage/image/slider24.jpg" />
+
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+        <h3 id="dreamup" class="wow fadeInUp" style=" border-radius: 10px; padding: 30px; position: absolute; bottom: 20px; right: 40px !important; background-color: #0f005f !important; color: white ">YOU DREAM, WE BUILD</h3>
+
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+    {
+<h3 id="dreamup" class="wow fadeInUp" style=" border-radius: 10px; padding: 30px; position: absolute; bottom: 20px; right: 40px !important; background-color: #0f005f !important; color: white ">당신이 꿈꾸면, 우리가 만들어 드립니다</h3>
+
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+    {
+<h3 id="dreamup" class="wow fadeInUp" style=" border-radius: 10px; padding: 30px; position: absolute; bottom: 20px; right: 40px !important; background-color: #0f005f !important; color: white ">BẠN MƠ ƯỚC, CHÚNG TÔI XÂY DỰNG</h3>
+
+
+    }
+
+</div>
+<div class="container" style="position:relative; padding-top: 40px !important;  ">
+    <img class="z3 wow fadeInUp" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width:100%;height:auto;margin-top:20px" src="~/Content/HomePage/image/con5.jpg" />
+    <div style=" width:300px;position: absolute; bottom: 20px; right: 60px !important; color: #0f005f !important; ">
+
+        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+        {
+            <div id="ksmfactory" class="row  wow fadeInUp" style="">
+                <h4 style="border-top-left-radius: 10px; border-top-right-radius: 10px; margin-bottom: -2px; padding: 10px; float: left; width: 100%; background-color: #0f005f !important; color: white; text-align: center "> KSM VN Factory</h4>
+                <div class="column" style=" white-space: nowrap; padding: 15px; border-bottom-left-radius: 10px;">
+                    <p>Location</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>Investor</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>Land area</p>
+                    <div class="progressBar" style="margin-top:-12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>Buiding area</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="column" style=" text-align: right; white-space: nowrap; padding: 15px; border-bottom-right-radius: 10px;">
+                    <p>Giang Dien,DN</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>KSM VINA</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>19,742 M2</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>7,863 M2</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </div>
+
+        }
+        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+        {
+            <div id="ksmfactory" class="row  wow fadeInUp" style="">
+                <h4  style="border-top-left-radius: 10px; border-top-right-radius: 10px; margin-bottom: -2px; padding: 10px; float: left; width: 100%; background-color: #0f005f !important; color: white; text-align: center "> KSM VN Factory</h4>
+                <div class="column" style=" white-space: nowrap; padding: 15px; border-bottom-left-radius: 10px;">
+                    <p>위치</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>투자자</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>육지 면적</p>
+                    <div class="progressBar" style="margin-top:-12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>건축면적</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="column" style=" text-align: right; white-space: nowrap; padding: 15px; border-bottom-right-radius: 10px;">
+                    <p>Giang Dien,DN</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>KSM VINA</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>19,742 M2</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>7,863 M2</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </div>
+
+        }
+        else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+        {
+            <div id="ksmfactory" class="row  wow fadeInUp" style="">
+                <h4  style="border-top-left-radius: 10px; border-top-right-radius: 10px; margin-bottom: -2px; padding: 10px; float: left; width: 100%; background-color: #0f005f !important; color: white; text-align: center "> KSM VN Factory</h4>
+                <div class="column" style=" white-space: nowrap; padding: 15px; border-bottom-left-radius: 10px;">
+                    <p>Vị trí</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>Nhà đầu tư</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>Diện tích đất</p>
+                    <div class="progressBar" style="margin-top:-12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>Diện tích đất</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+                <div class="column" style=" text-align: right; white-space: nowrap; padding: 15px; border-bottom-right-radius: 10px;">
+                    <p>Giang Dien,DN</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>KSM VINA</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>19,742 M2</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p>7,863 M2</p>
+                    <div class="progressBar" style="margin-top: -12px">
+                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                </div>
+            </div>
+
+        }
+
+
+
+
+    </div>
+
+
+
+
+</div>
+
+
+<div class="newsletter" data-aos="fade-left" style="margin-top:40px">
+    <div class="container">
+        <div class="section-header">
+            <!-- Replace with session -->
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <h3>   The goal of Construction Division, ISU VINA</h3>
+                <p class="words" style="font-size:18px!important">
+
+                    To create the best space with technology and beauty, ISU VINA constantly strive to manage construction technology and work effictively.
+                    We provides soft landing support for enterprises in Vietnam on a pracical level based on years of experience in construction in Vietnam.
+                    By supporting effiecient communication between clients and relevant agencies in Vietnam, we minimize friction in administration and construction sites and lay the foundation for stable settlement in the local area.
+
+                </p>
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <h3>이스비나 MRO 통합 서비스</h3>
+                <p class="words">
+                    Isubina의 MRO 사업부는 베트남 정부로부터 MRO 소모품 유통 라이센스를 획득한 최초의 외국인 투자 기업입니다
+                </p>
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+                 <h3> Mục tiêu của Ban Xây dựng, ISU VINA </h3>
+                 <p>
+                     Để tạo ra không gian tốt nhất với công nghệ và vẻ đẹp, ISU VINA không ngừng nỗ lực quản lý công nghệ xây dựng và làm việc hiệu quả.
+                     Chúng tôi cung cấp hỗ trợ hạ cánh mềm cho các doanh nghiệp tại Việt Nam ở mức độ thực tế dựa trên nhiều năm kinh nghiệm trong lĩnh vực xây dựng tại Việt Nam.
+                     Bằng cách hỗ trợ giao tiếp hiệu quả giữa khách hàng và các cơ quan có liên quan tại Việt Nam, chúng tôi giảm thiểu sự bất đồng trong quản lý và công trường xây dựng và đặt nền tảng cho việc định cư ổn định tại khu vực địa phương.
+                 </p>
+            }
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+<div class="container-xxl py-6 pb-5" id="skill" style="margin-top:20px">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s" style="padding-top:20px">
+                <img class="z1" id="img6" onmousemove="DivOpacity('img6')" onmouseout="DivOpacityNormal('img6')" style="width:100%;height:auto" src="~/Content/HomePage/image/con1.png" />
+
+                <h5 class="trapezoid wow fadeInUp" style="position: relative; box-shadow: 0 4px 2px -2px gray;">
+                    <span style="position:absolute;top:10px">Assems Factory</span>
+                </h5>
+
+
+
+                <div class="row " style="margin-top:10px!important;padding-top:10px!important" >
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Location</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>위치</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Location</h6>
+
+
+                                }
+
+
+
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    Long Thanh- Dong Nai
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Investor</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 투자자</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Nhà đầu tư</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    Assem
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Land Area</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 육지 면적</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Diện tích đất</h6>
+
+
+                                }
+
+
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+
+                                    1,884 M2
+                                   
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  Buiding Area</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  건물 면적</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  Diện tích </h6>
+
+
+                                }
+
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    900 M2
+                                    
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Duration</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 지속</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Khoảng thời gian</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    2002.09.15- 2003.03.31
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:16px">
+
+                <img class="z4" id="img3" onmousemove="DivOpacity('img3')" onmouseout="DivOpacityNormal('img3')" style="width:100%;height:auto" src="~/Content/HomePage/image/con2.png" />
+
+
+                <h5 class="trapezoid wow fadeInUp" style="position: relative; box-shadow: 0 4px 2px -2px gray;">
+                    <span style="position:absolute;top:10px"> Shinwoo Factory</span>
+                </h5>
+                <div class="row " style="margin-top:10px!important;padding-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Location</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>위치</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Vị trí</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    Long Thanh- Dong Nai
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Investor</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                               <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 투자자</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Nhà đầu tư</h6>
+
+
+                                }
+
+
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    Shinwoo
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Land Area</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 육지 면적</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Diện tích đất</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+
+                                    6,757 M2
+
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  Buiding Area</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  건물 면적</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Diện tích </h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    6,457 M2
+
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Duration</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 지속</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Khoảng thời gian</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    2023.03.01- 2023.10.31
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Expertise End -->
+
+
+<div class="container-fluid bg-light my-5 py-6" id="service" style="">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-lg-6 wow fadeInUp" style="margin-top: -5px !important" data-wow-delay="0.5s">
+
+                <div class="row">
+                    <div class="column">
+                    </div>
+                    <div class="column">
+                    </div>
+
+                </div>
+
+
+
+
+                <img class="z5" id="img4" onmousemove="DivOpacity('img4')" onmouseout="DivOpacityNormal('img4')" style="width:100%;height:auto" src="~/Content/HomePage/image/con3.png" />
+
+
+
+                <h5 class="trapezoid wow fadeInUp" style="position: relative; box-shadow: 0 4px 2px -2px gray;">
+                    <span style="position:absolute;top:10px">  Eudan Factory L.An</span>
+                </h5>
+                <div class="row " style="margin-top:10px!important;padding-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Location</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>위치</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Vị trí</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    Long Hau 3
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Investor</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 투자자</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Nhà đầu tư</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    Eudan
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Land Area</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 육지 면적</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Diện tích đất</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+
+                                   42 Ha
+
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  Buiding Area</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  건물 면적</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  Diện tích </h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    23,500 M2
+
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Duration</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 지속</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Khoảng thời gian</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    2023.06.01- 2024.09.30
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:10px;margin-top: 5px !important">
+                <img class="z6" id="img5" onmousemove="DivOpacity('img5')" onmouseout="DivOpacityNormal('img5')" style="width:100%;height:auto" src="~/Content/HomePage/image/con4.png" />
+                <h5 class="trapezoid wow fadeInUp" style="position: relative; box-shadow: 0 4px 2px -2px gray; ">
+                    <span style="position:absolute;top:10px">   DSR Factory</span>
+                </h5>
+                <div class="row " style="margin-top:10px!important;padding-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Location</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>위치</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>Vị trí</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                   Bau Bang - Binh Duong
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Investor</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 투자자</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Nhà đầu tư</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    DSR
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Land Area</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 육지 면적</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Diện tích đất</h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+
+                                    70,411 M2
+
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  Buiding Area</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  건물 면적</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i>  Diện tích </h6>
+
+
+                                }
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    39,914 M2
+
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row " style="margin-top:10px!important">
+                    <div class="col-md-4">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                {
+                                    <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Duration</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> 지속</h6>
+
+
+                                }
+                                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                {
+                            <h6 class="font-weight-bold"><i class="fa fa-arrow-circle-right cl" style="font-size: 18px!important; margin-right: 5px"></i> Khoảng thời gian</h6>
+
+
+                                }
+
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="font-weight-bold">
+                                    2023.11.01- 2024.05.31
+                                </h6>
+                            </div>
+                            <div class="progressBar">
+                                <div class="progress-bar bg-danger" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="container-fluid blog pb-5">
+    <div class="container pb-5">
+
+
+        <div class="row align-items-center product-slider product-slider-4">
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+
+                            <img src="~/Content/HomePage/image/slider23.jpg" alt="Product Image">
+                        </a>
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img src="~/Content/HomePage/image/slider24.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img src="~/Content/HomePage/image/slider25.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img src="~/Content/HomePage/image/slider24.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img src="~/Content/HomePage/image/slider23.jpg" alt="Product Image">
+
+                        </a>
+
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+                        <div class="ratting">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+<div class="container-fluid bg-light my-5 py-6" id="service" style="margin-top:-20px!important; padding-top:20px!important">
+    <div class="container">
+
+        @Html.Partial("_Partners")
+    </div>
+</div>
+@Html.Partial("_FooterJquery")
+<a style="background-color: #0f005f !important;" href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+<!-- Service Start -->
+<!-- Service End -->
+<!-- Projects Start -->
+<!-- JavaScript Libraries -->
+@*<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>*@
+
+@*<script src="lib/easing/easing.min.js"></script>*@
+<script src="~/Content/SubPages/lib/easing/easing.min.js"></script>
+@*<script src="lib/waypoints/waypoints.min.js"></script>*@
+<script src="~/Content/SubPages/lib/typed/typed.min.js"></script>
+<script src="~/Content/SubPages/lib/waypoints/waypoints.min.js"></script>
+@*<script src="lib/counterup/counterup.min.js"></script>*@
+<script src="~/Content/SubPages/lib/counterup/counterup.min.js"></script>
+@*<script src="lib/owlcarousel/owl.carousel.min.js"></script>*@
+<script src="~/Content/SubPages/lib/owlcarousel/owl.carousel.min.js"></script>
+@*<script src="lib/isotope/isotope.pkgd.min.js"></script>*@
+<script src="~/Content/SubPages/lib/isotope/isotope.pkgd.min.js"></script>
+@*<script src="lib/lightbox/js/lightbox.min.js"></script>*@
+<script src="~/Content/SubPages/lib/lightbox/js/lightbox.min.js"></script>
+<script src="~/Content/SubPages/lib/wow/wow.min.js"></script>
+@*<script src="~/Content/SubPages/lib/easing/easing.min.js"></script>
+    <script src="~/Content/SubPages/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/Content/SubPages/lib/counterup/counterup.min.js"></script>*@
+<script src="~/Content/SubPages/js/main.js"></script>
+
+<!-- Template Javascript -->
+@*<script src="js/main.js"></script>*@
+
+
+<script>
+    function DivOpacity(pic) {
+        document.getElementById(pic).style.opacity = "0.5";
+
+    }
+    function DivOpacityNormal(pic) {
+        document.getElementById(pic).style.opacity = "1";
+
+    }
+</script>
+
+
+
+
+

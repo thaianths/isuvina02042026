@@ -1,0 +1,18 @@
+﻿<div class="sidebar-widget brands">
+    <h2  style=" color: #0f005f!important; " class="title">최근 제품</h2>
+    <ul>
+        @*<li><a  style=" color:#0f005f!important; " href="~/Home/Category/2">3D 프린팅</a><span>(83)</span></li>
+        <li><a  style=" color:#0f005f!important; " href="~/Home/Category/1">문방구</a><span>(198)</span></li>
+        <li><a  style=" color:#0f005f!important; " href="~/Home/Category/4">전자제품</a><span>(95)</span></li>
+        <li><a  style=" color:#0f005f!important; " href="~/Home/Category/3">노동 보호</a><span>(48)</span></li>
+        <li><a  style=" color:#0f005f!important; " href="~/Home/Category/7">건설</a><span>(210)</span></li>
+        <li><a  style=" color:#0f005f!important; " href="~/Home/Category/5">화학적인</a><span>(78)</span></li>
+        <li><a  style=" color:#0f005f!important; " href="~/Home/Category/6">배송-포장</a><span>(78)</span></li>*@
+        @foreach (var p in (IEnumerable<IsuVina.Models.Category>)ViewBag.Categories)
+        {
+            <li><a href="~/Home/Category/@p.MaterialGroupId?SubId1=@p.Id"> @p.NameKorean</a><ul></ul></li>
+
+        }
+    </ul>
+</div>
+

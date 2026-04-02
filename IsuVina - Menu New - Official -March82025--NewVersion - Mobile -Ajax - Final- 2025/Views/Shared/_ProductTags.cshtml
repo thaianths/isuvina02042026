@@ -1,0 +1,37 @@
+﻿
+
+    <div class="sidebar-widget tag" style="margin-bottom:40px">
+        <h2 class="title">
+           
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <span  style=" color: #0f005f!important; " >Product Tags</span>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <span  style=" color: #0f005f!important; ">제품 태그</span>
+
+
+            }
+            else
+            {
+              <span  style=" color: #0f005f!important; ">Thẻ sản phẩm</span>
+
+
+            }
+        </h2>
+        <a style=" color: #0f005f!important; "href="~/Home/Category/3?SubId1=32">Service</a>
+        <a style=" color: #0f005f!important; " href="~/Home/Category/4?SubId1=27" >Packaging</a>
+        <a style=" color: #0f005f!important; " href="~/Home/Category/5?SubId1=28">Medical</a>
+        <a style=" color: #0f005f!important; "href="~/Home/Category/6?SubId1=29">Promotion</a>
+        <a style=" color: #0f005f!important; " href="~/Home/Category/7?SubId1=30">Raw Material</a>
+        <a style=" color: #0f005f!important; " href="~/Home/Category/8?SubId1=31">
+            Spare Part/a>
+            <a style=" color: #0f005f!important; " href="~/Home/Category/1?SubId1=20">Factory Supplies</a>
+            <a style=" color: #0f005f!important; " href="~/Home/Category/2?SubId1=27">Office Supplies equipment</a>
+            <a style=" color: #0f005f!important; " href="#">construction </a>
+            <a style=" color: #0f005f!important; " href="#/Product_detail/9?CategoryId=7">3D Print </a>
+
+</div>

@@ -1,0 +1,559 @@
+﻿
+@{
+    ViewBag.Title = "Product_detail";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+@Html.Partial("_HeaderFont")
+@model IsuVina.Models.ListProductDetail
+<!-- IsuVina Company -->
+<style>
+    .image {
+        opacity: 1;
+        display: block;
+        width: 100%;
+        height: auto;
+        transition: .5s ease;
+        backface-visibility: hidden;
+    }
+    .active {
+        background-color: transparent;
+        color: black;
+    }
+    * {
+        font-family: "pretendard";
+    }
+    .section-header h2, .section-header h3 {
+        position: relative;
+        color: #0f005f !important;
+        font-size: 35px;
+        font-weight: 600;
+    }
+    .product-content .price {
+        color: #0f005f !important;
+    }
+    .c-title {
+        text-align: center;
+        position: relative;
+        text-transform: uppercase;
+        font-size: 1.2em;
+    }
+
+        .c-title::after {
+            content: "";
+            width: 60px;
+            height: .2em;
+            /* background-color: var(--c-title-underline-color); */
+            background: #0f005f !important;
+            position: absolute;
+            bottom: -10px;
+            left: 370px;
+        }
+</style>
+
+<div class="breadcrumb-wrap" style="margin-top:120px">
+        <div class="container">
+            <ul class="breadcrumb">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <li  class="breadcrumb-item"><a style=" color: #0f005f!important;" href="#">Seoheung</a></li>
+                    <li  class="breadcrumb-item"><a style=" color: #0f005f!important;" href="#">Home</a></li>
+                    <li  class="breadcrumb-item active">product details</li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <li   class="breadcrumb-item"><a style=" color: #0f005f!important;" href="#">Seoheung</a></li>
+                    <li   class="breadcrumb-item"><a style=" color: #0f005f!important;" href="#">홈페이지</a></li>
+                    <li   class="breadcrumb-item active">제품 세부정보</li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                {
+                    <li  class="breadcrumb-item"><a style=" color: #0f005f!important;" href="#">Seoheung</a></li>
+                    <li  class="breadcrumb-item"><a style=" color: #0f005f!important;" href="#">Trang chủ</a></li>
+                    <li  class="breadcrumb-item active">Chi tiết sản phẩm</li>
+
+                }
+            </ul>
+        </div>
+    </div>
+@if (Model.product != null)
+{
+    <div class="product-detail" style="margin-top:-45px">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9">
+                    <div class="row align-items-center product-detail-top">
+                        <div class="col-md-5">
+                            @*<div class="product-slider-single">
+                                    <img class="image" src="~/Content/img/@Model.product.Image" alt="Product Image">
+                                </div>*@
+                            <div class="sidebar-widget image">
+
+                                <a href="#">
+                                    <img src="~/Content/img/@Model.product.Image" alt="Image">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="product-content">
+                                <div class="title">
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <h2 style=" color: #0f005f!important; ">@Model.product.NameEn</h2>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <h2 style=" color: #0f005f!important;">@Model.product.NameKorean</h2>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                    {
+                                        <h2 style=" color: #0f005f!important; ">@Model.product.NameVn</h2>
+
+                                    }
+                                </div>
+
+
+                                <div class="title" style="margin-top:10px!important">
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <p style=" color: #0f005f!important;font-size:17px ">@Model.product.noteEn</p>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <p style=" color: #0f005f !important; font-size: 17px">@Model.product.noteKo</p>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                    {
+                                        <p style=" color: #0f005f !important; font-size: 17px ">@Model.product.noteVn</p>
+
+                                    }
+                                </div>
+                                <div class="ratting">
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                    <i style=" color: #0f005f!important;" class="fa fa-star"></i>
+                                </div>
+                                @*<div class="price">@Model.product.Discount <span>@Model.product.UnitPrice</span></div>*@
+
+                                <div class="details">
+
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <p style=" color: #0f005f!important; ">@Model.product.Description</p>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <p style=" color: #0f005f!important; ">@Model.product.DescriptionKorean</p>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                    {
+                                        <p style=" color: #0f005f!important; ">@Model.product.DescriptionVn</p>
+                                    }
+
+                                </div>
+
+                                @*<div class="quantity">
+            <h4  style=" color: #0f005f!important; ">Quantity:</h4>
+            <div class="qty">
+                <button class="btn-minus" disabled><i class="fa fa-minus"></i></button>
+                <input type="text" value="1">
+                <button class="btn-plus" disabled><i class="fa fa-plus"></i></button>
+            </div>
+        </div>*@
+                                <div class="action">
+                                    @*<a href="~/Home/CartList/@Model.product.Id" href="#"><i class="fa fa-cart-plus"></i></a>*@
+                                    @*<a href="~/Home/CartList/@Model.product.Id?PageName=Product_detail&CategoryId=@Model.product.CategoryId"><i class="fa fa-cart-plus"></i></a>*@
+                                    <a href=""><i class="fa fa-cart-plus"></i></a>
+
+                                    <a onclick="Feedback()" href="#"><i class="fa fa-heart"></i></a>
+                                    <a onclick="ShowImageCategory('@Model.product.Image')" href="#"><i class="fa fa-search"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row product-detail-bottom" data-aos="fade-right">
+                        <div class="col-lg-12">
+                            <ul class="nav nav-pills nav-justified">
+                                <li class="nav-item">
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link active" data-toggle="pill" href="#description">Description</a>
+
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link active" data-toggle="pill" href="#description">설명</a>
+
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link active" data-toggle="pill" href="#description">Mô tả</a>
+
+                                    }
+                                </li>
+                                <li class="nav-item">
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link" data-toggle="pill" href="#specification">Specification</a>
+
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link" data-toggle="pill" href="#specification">사양</a>
+
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link" data-toggle="pill" href="#specification">Đặc điểm kỹ thuật</a>
+
+                                    }
+                                </li>
+                                <li class="nav-item">
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link" data-toggle="pill" href="#reviews">Reviews (1)</a>
+
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link" data-toggle="pill" href="#reviews">리뷰 (1)</a>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                                    {
+                                        <a  style=" color: #0f005f!important; " class="nav-link" data-toggle="pill" href="#reviews">Đánh giá (1)</a>
+
+                                    }
+                                </li>
+                            </ul>
+
+                            <div class="tab-content">
+
+                                <div id="description" class="container tab-pane active">
+                                    <br>
+                                    @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+        {
+            <h4 style=" color: #0f005f!important; ">
+
+                @Html.Partial("_ProductDetail")
+            </h4>
+
+        }
+        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+        {
+            <h4  style=" color: #0f005f!important; ">상품 설명</h4>
+
+        }
+        else
+        {
+            <h4  style=" color: #0f005f!important; ">Mô tả sản phẩm</h4>
+
+        }*@
+
+
+
+                                    @Html.Partial("_ProductDetail")
+
+
+
+                                    @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <p style=" color: #0f005f!important; ">@Model.product.Description</p>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <p style=" color: #0f005f!important; ">@Model.product.DescriptionKorean</p>
+
+                                    }
+                                    else
+                                    {
+                                        <p style=" color: #0f005f!important; ">@Model.product.DescriptionVn</p>
+                                    }*@
+
+
+
+
+
+
+
+
+
+
+                                </div>
+                                <div id="specification" class="container tab-pane fade">
+                                    <br>
+
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <h4>Product description</h4>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <h4>제품사양</h4>
+
+                                    }
+                                    else
+                                    {
+                                        <h4>Đặc điểm kỹ thuật </h4>
+
+                                    }
+                                    <ul>
+                                        @*<li>Product specification1</li>
+                                            <li>Product specification2</li>
+                                            <li>Product specification3</li>
+                                            <li>Product specification4</li>
+                                            <li>Product specification5</li>*@
+                                    </ul>
+                                </div>
+                                <div id="reviews" class="container tab-pane fade">
+                                    <br>
+                                    <div class="reviews-submitted">
+                                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                        {
+                                            <div style=" color: #0f005f!important; " class="reviewer">@Model.product.NameEn - <span>19 Sep 2024</span></div>
+
+
+                                        }
+                                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                        {
+                                            <div style=" color: #0f005f!important; " class="reviewer">@Model.product.NameKorean - <span>19 Sep 2024</span></div>
+
+
+                                        }
+                                        else
+                                        {
+                                            <div style=" color: #0f005f!important; " class="reviewer">@Model.product.NameVn - <span>19 Sep 2024</span></div>
+
+
+                                        }
+
+
+
+
+                                        <div class="ratting">
+                                            <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                            <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                            <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                            <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                            <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                        </div>
+
+
+
+
+
+
+
+                                    
+                                       
+
+
+
+                                    </div>
+                                    <div class="reviews-submit">
+                                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                        {
+                                            <h4 style=" color: #0f005f!important; ">Give your Review:</h4>
+
+                                        }
+                                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                        {
+                                            <h4 style=" color: #0f005f!important; ">리뷰를 남겨주세요:</h4>
+
+                                        }
+                                        else
+                                        {
+                                            <h4 style=" color: #0f005f!important; ">Đưa ra đánh giá của bạn:</h4>
+
+                                        }
+
+                                        <div class="ratting">
+                                            <i style=" color: #0f005f!important; " class="fa fa-star-o"></i>
+                                            <i style=" color: #0f005f!important; " class="fa fa-star-o"></i>
+                                            <i style=" color: #0f005f!important; " class="fa fa-star-o"></i>
+                                            <i style=" color: #0f005f!important; " class="fa fa-star-o"></i>
+                                            <i style=" color: #0f005f!important; " class="fa fa-star-o"></i>
+                                        </div>
+                                        <div class="row form">
+                                            <div class="col-sm-6">
+                                                <input id="MailSubject" type="text" placeholder="Name">
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <input id="MailAddress" type="email" placeholder="Email">
+                                            </div>
+                                            <div class="col-sm-12">
+                                                <textarea id="MailBody" placeholder="Review"></textarea>
+                                            </div>
+                                            <div class="col-sm-12">
+                                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                                {
+                                                    @*<button>Submit</button>*@
+                                                    <button class="btn btn-dark" onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value " type="button">Send Mail</button>
+
+
+                                                }
+                                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                                {
+                                                    @*<button>제출</button>*@
+                                                    <button class="btn btn-dark" onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value " type="button">제출</button>
+
+                                                }
+                                                else
+                                                {
+                                                    @*<button>Gửi</button>*@
+                                                    <button class="btn btn-dark" onclick="location.href='/Home/SendMail/?MailAddress=' + document.getElementById('MailAddress').value + '&MailSubject=' + document.getElementById('MailSubject').value + '&MailBody=' + document.getElementById('MailBody').value " type="button">Gửi</button>
+
+                                                }
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+                    <div class="container">
+                        <div class="section-header">
+                            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                            {
+                                <h3 class="c-title"  style=" color: #0f005f!important; ">Related Products</h3>
+                                <p  style=" color: #0f005f!important; ">
+                                    Related Products describes information about the related company that owns or manufactures the product, its main ingredients and uses
+                                </p>
+                            }
+                            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                            {
+                                <h3  style=" color: #0f005f!important; ">관련 제품</h3>
+                                <p  style=" color: #0f005f!important; ">
+                                    관련제품은 해당 제품을 소유하거나 생산하는 관련회사, 주요성분, 용도에 대한 정보를 기재합니다
+                                </p>
+                            }
+                            else
+                            {
+                                <h3  style=" color: #0f005f!important; ">Sản phẩm liên quan</h3>
+                                <p  style=" color: #0f005f!important; ">
+                                    Sản phẩm liên quan mô tả thông tin về công ty liên quan sở hữu hoặc sản xuất sản phẩm, thành phần chính và công dụng của sản phẩm
+                                </p>
+                            }
+
+                        </div>
+                    </div>
+                    @*@Html.Partial("_ProductRelated")*@
+                <div class="row align-items-center product-slider product-slider-3">
+                    @if (Model != null)
+                    {
+                        foreach (var p in Model.lstproduct)
+                        {
+                            //new
+                            if (Model.lstproduct.Count >= 4)
+                            {
+                                <div class="col-lg-3">
+                                    <div class="product-item">
+                                        <div class="product-image">
+                                            <a href="~/Home/Product_detail/@p.Id?CategoryId=@p.CategoryId&&MatGroup=@ViewBag.MateralGroup">
+                                                <img src="~/Content/img/@p.Image" alt="Product Image" height="300" width="200">
+                                            </a>
+                                            <div class="product-action">
+                                                @*<a href="~/Home/CartList/@p.Id" href="#"><i class="fa fa-cart-plus"></i></a>*@
+                                                <a href=""><i class="fa fa-cart-plus"></i></a>
+
+                                                <a onclick="Feedback()" href="#"><i class="fa fa-heart"></i></a>
+                                                <a onclick="ShowImageCategory('@p.Image')" href="#"><i class="fa fa-search"></i></a>
+                                            </div>
+                                        </div>
+                                        <div class="product-content">
+                                            <div class="title">
+
+                                                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                                {
+                                                    <a style=" color: #0f005f!important; " href="#">@p.NameEn</a>
+
+                                                }
+                                                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                                {
+                                                    <a style=" color: #0f005f!important; " href="#">@p.NameKorean</a>
+
+                                                }
+                                                else
+                                                {
+                                                    <a style=" color: #0f005f!important; " href="#">@p.NameVn</a>
+
+                                                }
+                                            </div>
+                                            <div class="ratting">
+                                                <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                                <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                                <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                                <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                                <i style=" color: #0f005f!important; " class="fa fa-star"></i>
+                                            </div>
+                                            @*<div  style=" color: #0f005f!important;" class="price">@p.Discount <span>@p.UnitPrice</span></div>*@
+
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        }
+                    }
+                </div>
+
+                </div>
+                @Html.Partial("_Categories1")
+            </div>
+        </div>
+    </div>
+}
+<div class="container-fluid bg-light my-5 py-6" id="service" style="padding-top:40px">
+    <div class="container">
+
+        @Html.Partial("_Partners")
+    </div>
+</div>
+<a href="#" style="background-color: #0f005f !important;" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+@Html.Partial("_enlarge1")
+@Html.Partial("_feedback")
+@Html.Partial("_FooterJquery")
+@*<input type="text" id="txtName" />
+    <a href="javascript:;" onclick="this.href='/Home/Product_detail/1?CategoryId=' + document.getElementById('txtName').value">Send</a>*@
+

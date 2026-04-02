@@ -1,0 +1,41 @@
+﻿<div class="sidebar-widget brands">
+    <h2  style=" color: #0f005f!important; " class="title">Recent Products</h2>
+    <ul>
+        @*<li><a style=" color: #0f005f!important; " href="~/Home/Category/2">3d Printing</a><span>(83)</span></li>
+        <li><a style=" color: #0f005f!important; " href="~/Home/Category/1">Stationery</a><span>(198)</span></li>
+        <li><a style=" color: #0f005f!important; " href="~/Home/Category/4">Electronics</a><span>(95)</span></li>
+        <li><a style=" color: #0f005f!important; "  href="~/Home/Category/3">Labor Protection</a><span>(48)</span></li>
+        <li><a style=" color: #0f005f!important; " href="~/Home/Category/7">Construction</a><span>(210)</span></li>
+        <li><a style=" color: #0f005f!important; " href="~/Home/Category/5">Chemical</a><span>(78)</span></li>
+        <li><a style=" color:#0f005f!important; "  href="~/Home/Category/6">Shipping - Packagings</a><span>(78)</span></li>*@
+
+
+        <!--<li><a href="~/Home/Category/2">Grinding/Cutting equipment</a><span></span></li>-->
+        @*<li><a href="~/Home/Category/2">Grinding/Cutting equipment & Parts</a><span></span></li>*@
+        <!--<li><a href="~/Home/Category/1">Welding equipment</a><span></span></li>
+    <li><a href="~/Home/Category/4">Hydraulic & Pneumatic</a><span></span></li>
+    <li><a href="~/Home/Category/3">Machine & Parts</a><span></span></li>
+    <li><a href="~/Home/Category/7">Filter</a><span></span></li>
+    <li><a href="~/Home/Category/7">Motor/Pump</a><span></span></li>
+    <li><a href="~/Home/Category/5">Pipe/Valve/Steel</a><span></span></li>
+    <li><a href="~/Home/Category/6">Bearing</a><span></span></li>
+    <li><a href="~/Home/Category/6">Fastener</a><span></span></li>
+    <li><a href="~/Home/Category/6">Electric heating appliance</a><span></span></li>
+    <li><a href="~/Home/Category/6">Electric / Control system</a><span></span></li>-->
+       
+        
+    
+    @*@foreach (var p in (IEnumerable<IsuVina.Models.Category>)ViewBag.Categories)
+        {
+            <li><a href="~/Home/Category/10?SubId1=@p.MaterialGroupId">@p.NameEn</a><span></span></li>
+        }*@
+
+
+        @foreach (var p in (IEnumerable<IsuVina.Models.Category>)ViewBag.Categories)
+        {
+            <li><a href="~/Home/CategoryRecent/@p.MaterialGroupId?SubId1=@p.Id"> @p.NameEn</a><ul></ul></li>
+
+        }
+    </ul>
+</div>
+

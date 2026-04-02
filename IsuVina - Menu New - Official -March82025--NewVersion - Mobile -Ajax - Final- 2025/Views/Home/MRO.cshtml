@@ -1,0 +1,1785 @@
+﻿
+@{
+    ViewBag.Title = "MRO";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+
+<head>
+
+    <style>
+        .progressBar {
+            display: -ms-flexbox;
+            display: flex;
+            height: 0.2rem;
+            overflow: hidden;
+            font-size: .75rem;
+            background-color: #0f005f;
+            border-radius: .25rem;
+        }
+
+        .columnLeftMRO {
+            float: left;
+            width: 33.33%;
+            padding: 10px;
+            height: 300px; /* Should be removed. Only for demonstration */
+            background-color: transparent !important
+        }
+
+        /* Clear floats after the columns */
+        .rowLeftMRO:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .columnRightMRO {
+            float: left;
+            width: 50%;
+            padding: 10px;
+            height: 300px; /* Should be removed. Only for demonstration */
+            background-color: transparent !important
+        }
+
+        /* Clear floats after the columns */
+        .rowRightMRO:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .col-lg-6 .tab-content:hover .image {
+            opacity: 0.3;
+        }
+
+        .newsletter {
+            background: #0f005f !important;
+        }
+
+        #myProgress {
+            width: 100%;
+            background-color: #ddd;
+        }
+
+        #myBar {
+            width: 1%;
+            height: 30px;
+            background-color: #0f005f !important;
+        }
+
+        #myProgress1 {
+            width: 100%;
+            background-color: #ddd;
+        }
+
+        #myBar1 {
+            width: 1%;
+            height: 30px;
+            background-color: #0f005f !important;
+        }
+
+        #myProgress2 {
+            width: 100%;
+            background-color: #ddd;
+        }
+
+        #myBar2 {
+            width: 1%;
+            height: 30px;
+            background-color: #0f005f !important;
+        }
+    </style>
+
+    <title>Isuvina</title>
+</head>
+@Html.Partial("_HeaderFont")
+
+
+
+
+
+<!-- Spinner Start -->
+@*<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>*@
+<!-- Spinner End -->
+<!-- Header Start -->
+@*<div class="container-fluid bg-light my-6 mt-0" id="home" style="padding-top:100px!important">*@
+
+
+<body onload="move()">
+
+<div class="container-xxl py-6 pb-5" style="padding-top:120px">
+    <div class="breadcrumb-wrap">
+        <div class="container">
+            <ul class="breadcrumb">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                    <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">MRO</a></li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">MRO</a></li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                {
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">MRO</a></li>
+
+                }
+            </ul>
+        </div>
+    </div>
+    <div class="container">
+        <div class="row g-5">
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+
+                    <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style="width:100%;height:auto" src="~/Content/HomePage/image/mro.jpg" />
+                    <div class="row " style="margin-top:20px">
+                        <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold">
+                                        Maintenant
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress" class="progressBar">
+                                    <div id="myBar" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="color: black; ">
+                                        Parts/Material/Service required for the planned manual of maintenance.
+
+                                        <br />
+
+                                        Material shall be purchased
+                                        as per the plan for
+                                        prevention & maintenance.
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between" style="">
+                                    <h6 class="font-weight-bold">
+                                        Repair
+                                    </h6>
+
+
+
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress1" class="progressBar">
+                                    <div id="myBar1" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="color: black; ">
+                                        Parts/Material/Service required for
+                                        the unexpected maintenance cases.
+                                        <br />
+                                        Material need urgently
+                                        in the site for the speedy
+                                        supplement and using in.
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 wow fadeInUp" style="background-color:transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+
+                                    <h6 class="font-weight-bold">
+                                        Operation
+                                    </h6>
+
+
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress2" class="progressBar">
+                                    <div id="myBar2" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="padding-bottom: 20px; color: black; height: 140px">
+                                        Direct or indirect materials needed for the other process.
+                                        <br />
+                                        Material in usual, regularly
+                                        providing for working
+                                        environment on
+                                        running business.
+
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div id="division1" onmousemove="changeText('#division1')">
+                        <i class="fa fa-arrow-circle-right" style="font-size:14px"></i> We will enhance the future value of your company
+                        through the efficient MR0 Integrated Purchasing Operation of
+                        ISU VINA.
+                    </div>
+
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+
+                    <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style="width:100%;height:auto" src="~/Content/HomePage/image/mro.jpg" />
+                    <div class="row " style="margin-top:20px">
+                        <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold">
+                                        유지 관리
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress" class="progressBar">
+                                    <div id="myBar" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="color: black; ">
+                                        계획된 유지관리 매뉴얼에 필요한 부품/자재/서비스입니다.
+                                        <br />
+
+                                        자재는 예방 및 유지 관리 계획에 따라 구매해야 합니다.
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between" style="">
+                                    <h6 class="font-weight-bold">
+                                        수리하다
+                                    </h6>
+
+
+
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress1" class="progressBar">
+                                    <div id="myBar1" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="color: black; ">
+                                        예상치 못한 유지 관리 사례에 필요한 부품/자재/서비스
+                                        <br />
+                                        재료가 긴급히 필요합니다.
+                                        사이트에 신속한
+                                        보충 및 사용을 위해.
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 wow fadeInUp" style="background-color:transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+
+                                    <h6 class="font-weight-bold">
+                                        작업
+                                    </h6>
+
+
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress2" class="progressBar">
+                                    <div id="myBar2" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="padding-bottom: 20px; color: black; height: 140px">
+                                        다른 공정에 필요한 직접적 또는 간접적 재료
+                                        <br />
+                                        일반적으로, 정기적으로
+                                        제공
+                                        작업
+                                        환경
+                                        사업 운영.
+
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div id="division1" onmousemove="changeText('#division1')">
+                        <i class="fa fa-arrow-circle-right" style="font-size:14px"></i> ISU VINA의 효율적인 MR0 통합 구매 운영을 통해 귀사의 미래 가치를 높여드리겠습니다.
+                    </div>
+
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+
+                    <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style="width:100%;height:auto" src="~/Content/HomePage/image/mro.jpg" />
+                    <div class="row " style="margin-top:20px">
+                        <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold">
+                                        Bảo trì
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress" class="progressBar">
+                                    <div id="myBar" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="color: black; ">
+                                        Linh kiện/Vật liệu/Dịch vụ cần thiết cho sổ tay bảo trì đã lên kế hoạch.
+                                        <br />
+
+                                        Vật liệu sẽ được mua
+                                        theo kế hoạch
+                                        phòng ngừa & bảo trì.
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 wow fadeInUp" style="background-color: transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between" style="">
+                                    <h6 class="font-weight-bold">
+                                        Sửa chữa
+                                    </h6>
+
+
+
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress1" class="progressBar">
+                                    <div id="myBar1" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="color: black; ">
+                                        Linh kiện/Vật liệu/Dịch vụ cần thiết cho
+                                        các trường hợp bảo trì bất ngờ.
+                                        <br />
+                                        Vật liệu cần gấp
+                                        tại chỗ để bổ sung nhanh chóng và sử dụng.
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="col-md-4 wow fadeInUp" style="background-color:transparent">
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+
+                                    <h6 class="font-weight-bold">
+                                        Hoạt động
+                                    </h6>
+
+
+                                    @*<h6 class="font-weight-bold">95%</h6>*@
+                                </div>
+                                <div id="myProgress2" class="progressBar">
+                                    <div id="myBar2" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                            <div class="skill mb-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="font-weight-bold" style="padding-bottom: 20px; color: black; height: 140px">
+                                        Vật liệu trực tiếp hoặc gián tiếp cần thiết cho quá trình khác.
+                                        <br />
+                                        Vật liệu thường xuyên, thường xuyên
+                                        cung cấp cho
+                                        môi trường làm việc
+                                        trong
+                                        hoạt động kinh doanh.
+
+                                    </h6>
+                                    @*<h6 class="font-weight-bold">85%</h6>*@
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div id="division1" onmousemove="changeText('#division1')">
+                        <i class="fa fa-arrow-circle-right" style="font-size:14px"></i> Chúng tôi sẽ nâng cao giá trị tương lai của công ty bạn
+                        thông qua Hoạt động mua sắm tích hợp MR0 hiệu quả của
+                        ISU VINA.
+                    </div>
+
+
+                </div>
+
+            }
+
+
+
+
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+
+                    <div class="tab-content">
+                        <p>
+                            <span style="font-size:18px;color:black">
+                                <i class="fa fa-arrow-circle-right" style="font-size:14px;margin-right:5px"></i>ISUVINA's MRO
+                            </span> Division is the first foreign-invested company to obtain a license for the distribution of MRO consumable materials from the Vietnamese government.
+                        </p>
+                        <h5> ISUVINA MRO Operation Status</h5>
+
+
+                        <img id="img2" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width:100%;height:auto" src="~/Content/HomePage/image/IMG_7559.jpg" />
+
+
+
+                        <div style="margin-top:20px">
+                            <b>Main Customers:</b><br />
+                            - Shoe Manufacturing Companies: CSG group (Changshin, CSTV) / Taekwang / Beesco / Samduk/ Haksan, etc. <br />
+                            - Other Manufacturing Companies : Hyosung Vina / DRB (Dongil Rubber Belt) / KSM / Kumho Tyre, etc <br />
+
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+
+                    <div class="tab-content">
+                        <p>
+                            <span style="font-size:18px;color:black">
+                                <i class="fa fa-arrow-circle-right" style="font-size:14px;margin-right:5px"></i>SUVINA의 MRO
+                            </span> 디비전은 베트남 정부로부터 MRO 소모품 유통 허가를 취득한 최초의 외국인 투자 기업입니다.
+                        </p>
+                        <h5> ISUVINA MRO 운영 현황</h5>
+
+
+                        <img id="img2" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width:100%;height:auto" src="~/Content/HomePage/image/IMG_7559.jpg" />
+
+
+
+                        <div style="margin-top:20px">
+                            <b>주요 고객:</b><br />
+                            - 신발 제조회사 : CSG그룹(창신, CSTV) / 태광 / 비즈코 / 삼덕 / 학산 등 <br />
+                            - 기타 생산업체 : 효성비나 / DRB(동길고무벨트) / KSM / 금호타이어 등 <br />
+
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+
+                    <div class="tab-content">
+                        <p>
+                            <span style="font-size:18px;color:black">
+                                <i class="fa fa-arrow-circle-right" style="font-size:14px;margin-right:5px"></i>MRO ISUVINA
+                            </span> Division là công ty có vốn đầu tư nước ngoài đầu tiên được chính phủ Việt Nam cấp phép phân phối vật tư tiêu hao MRO.
+                        </p>
+                        <h5> Tình hình hoạt động của ISUVINA MRO</h5>
+
+
+                        <img id="img2" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width:100%;height:auto" src="~/Content/HomePage/image/IMG_7559.jpg" />
+
+
+
+                        <div style="margin-top:20px">
+                            <b>Khách hàng chính:</b><br />
+                            - Công ty sản xuất giày: CSG group (Changshin, CSTV) / Taekwang / Beesco / Samduk/ Haksan, etc. <br />
+                            - Các công ty sản xuất khác : Hyosung Vina / DRB (Dongil Rubber Belt) / KSM / Kumho Tyre, etc <br />
+
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+
+            }
+
+
+
+        </div>
+    </div>
+</div>
+<!-- Expertise End -->
+<!-- Service Start -->
+
+
+
+<div class="container-fluid bg-light my-5 py-6" id="service">
+    <div class="container">
+        <div class="row g-4" style="background-image: url('../Content/img/bg1.jpg;'); background-repeat: repeat; background-position: center; ">
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+
+                    Industrial consumable materials include industrial supplies, general production materials, communication equipment, and packaging materials.
+                    <br />
+                    <br />
+                    ISU VINA can provide the best price for each product and brand that customers require.
+                    <img id="img3" onmousemove="DivOpacity('img3')" onmouseout="DivOpacityNormal('img3')" style="width:100%;height:auto" src="~/Content/HomePage/image/consumable.jpg" />
+                    <h6> Industrial Consumable Products</h6>
+                    <p>
+                        Listed below some industrial consumable products that  ISUVINA provide:
+                    </p>
+                    <div class="rowLeftMRO">
+                        <div class="columnLeftMRO" style="background-color:#aaa;">
+                            <ul>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Brushes</li>
+
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> OPP Tape</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Cutting Plate</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Poly Bag</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Scissors</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Box Pallet</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Fiber</li>
+                            </ul>
+                        </div>
+                        <div class="columnLeftMRO" style="background-color:#bbb;">
+                            <ul>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li>  <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Transfer paper</li>
+                                <li>  <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Insulating paper</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Antirust</li>
+                            </ul>
+                        </div>
+                        <div class="columnLeftMRO" style="background-color:#ccc;">
+                            <ul>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> Bond/ adhesive </li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> Box </li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                    <img id="img9" onmousemove="DivOpacity('img9')" onmouseout="DivOpacityNormal('img9')" class="wow fadeInUp" style="width:100%;height:auto" src="~/Content/HomePage/image/consume_footer.png" />
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+
+                    산업용 소모품에는 산업용품, 일반 생산 자재, 통신 장비, 포장재 등이 포함됩니다.                    <br />
+                    <br />
+                    ISU VINA는 고객이 요구하는 각 제품과 브랜드에 대해 최상의 가격을 제공할 수 있습니다.
+                    <img id="img3" onmousemove="DivOpacity('img3')" onmouseout="DivOpacityNormal('img3')" style="width:100%;height:auto" src="~/Content/HomePage/image/consumable.jpg" />
+                    <h6> 산업용 소모품</h6>
+                    <p>
+                        ISUVINA가 제공하는 일부 산업용 소모품은 다음과 같습니다.
+                    </p>
+                    <div class="rowLeftMRO">
+                        <div class="columnLeftMRO" style="background-color:#aaa;">
+                            <ul>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Brushes</li>
+
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> OPP Tape</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Cutting Plate</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Poly Bag</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Scissors</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Box Pallet</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Fiber</li>
+                            </ul>
+                        </div>
+                        <div class="columnLeftMRO" style="background-color:#bbb;">
+                            <ul>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li>  <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Transfer paper</li>
+                                <li>  <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Insulating paper</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Antirust</li>
+                            </ul>
+                        </div>
+                        <div class="columnLeftMRO" style="background-color:#ccc;">
+                            <ul>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> Bond/ adhesive </li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> Box </li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                                <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                    <img id="img9" onmousemove="DivOpacity('img9')" onmouseout="DivOpacityNormal('img9')" class="wow fadeInUp" style="width:100%;height:auto" src="~/Content/HomePage/image/consume_footer.png" />
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+
+        <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+
+            Vật tư tiêu hao công nghiệp bao gồm vật tư công nghiệp, vật liệu sản xuất chung, thiết bị truyền thông và vật liệu đóng gói.
+            <br />
+            <br />
+            ISU VINA có thể cung cấp mức giá tốt nhất cho từng sản phẩm và thương hiệu mà khách hàng yêu cầu.
+            <img id="img3" onmousemove="DivOpacity('img3')" onmouseout="DivOpacityNormal('img3')" style="width:100%;height:auto" src="~/Content/HomePage/image/consumable.jpg" />
+            <h6>Sản phẩm tiêu dùng công nghiệp</h6>
+            <p>
+                Dưới đây là một số sản phẩm tiêu hao công nghiệp mà ISUVINA cung cấp:
+            </p>
+            <div class="rowLeftMRO">
+                <div class="columnLeftMRO" style="background-color:#aaa;">
+                    <ul>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Brushes</li>
+
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> OPP Tape</li>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Cutting Plate</li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Poly Bag</li>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Scissors</li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Box Pallet</li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Fiber</li>
+                    </ul>
+                </div>
+                <div class="columnLeftMRO" style="background-color:#bbb;">
+                    <ul>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li>  <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Transfer paper</li>
+                        <li>  <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Insulating paper</li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Antirust</li>
+                    </ul>
+                </div>
+                <div class="columnLeftMRO" style="background-color:#ccc;">
+                    <ul>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> Bond/ adhesive </li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li><i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i> Box </li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+                        <li> <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"></i>Marking Pen</li>
+
+                    </ul>
+                </div>
+            </div>
+
+            <img id="img9" onmousemove="DivOpacity('img9')" onmouseout="DivOpacityNormal('img9')" class="wow fadeInUp" style="width:100%;height:auto" src="~/Content/HomePage/image/consume_footer.png" />
+
+        </div>
+
+            }
+
+
+
+
+
+
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+
+                    <h5> INDUSTRIAL SPARE PARTS</h5>
+                    <p>
+                        Industrial Spare Parts focuses on supplying a variety of spare parts to meet our customers' needs.
+                        ISU VINA cooperates with many major distributors of spare parts to ensure the best price and quality for the brands customers require.
+
+                    </p>
+                    <h6>
+                        Industrial Spare Part Products
+                    </h6>
+                    <img id="img4" onmousemove="DivOpacity('img4')" onmouseout="DivOpacityNormal('img4')" style="width:100%;height:auto" src="~/Content/HomePage/image/spair.png" />
+                    <p>
+
+                        Listed below some industrial spare part products that  ISUVINA provide:
+                    </p>
+
+                    <div class="rowRightMRO wow fadeInUp">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+
+
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right:5px"> </i>     Footwear
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Mold products
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Water treatment medicines
+                                </li>
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Grinding/ cutting equipment
+                                </li>
+                                <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>Welding equipment & parts
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i> Heating/ ventilating..
+
+
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Filter
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>    Motor/ pump
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Hand tools
+                                </li>
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Fastener
+                                </li>
+                                <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i> Electrical power equipment
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>     Electric heating appliance
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+
+                    <h5> 산업용 예비 부품</h5>
+                    <p>
+                        Industrial Spare Parts는 고객의 요구를 충족하기 위해 다양한 예비 부품을 공급하는 데 중점을 둡니다.
+                        ISU VINA는 고객이 요구하는 브랜드에 대한 최상의 가격과 품질을 보장하기 위해 많은 주요 예비 부품 유통업체와 협력합니다.
+                    </p>
+                    <h6>
+                        산업용 예비 부품 제품
+                    </h6>
+                    <img id="img4" onmousemove="DivOpacity('img4')" onmouseout="DivOpacityNormal('img4')" style="width:100%;height:auto" src="~/Content/HomePage/image/spair.png" />
+                    <p>
+
+                        ISUVINA에서 제공하는 일부 산업용 예비 부품 제품은 다음과 같습니다.
+                    </p>
+
+                    <div class="rowRightMRO wow fadeInUp">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+
+
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right:5px"> </i>     Footwear
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Mold products
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Water treatment medicines
+                                </li>
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Grinding/ cutting equipment
+                                </li>
+                                <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>Welding equipment & parts
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i> Heating/ ventilating..
+
+
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Filter
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>    Motor/ pump
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Hand tools
+                                </li>
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Fastener
+                                </li>
+                                <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i> Electrical power equipment
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>     Electric heating appliance
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+            {
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+
+                    <h5> PHỤ TÙNG CÔNG NGHIỆP</h5>
+                    <p>
+                        ndustrial Spare Parts tập trung cung cấp nhiều loại phụ tùng thay thế để đáp ứng nhu cầu của khách hàng.
+                        ISU VINA hợp tác với nhiều nhà phân phối phụ tùng lớn để đảm bảo giá cả và chất lượng tốt nhất cho các thương hiệu mà khách hàng yêu cầu.
+                    </p>
+                    <h6>
+                        Sản phẩm phụ tùng công nghiệp
+                    </h6>
+                    <img id="img4" onmousemove="DivOpacity('img4')" onmouseout="DivOpacityNormal('img4')" style="width:100%;height:auto" src="~/Content/HomePage/image/spair.png" />
+                    <p>
+
+                        Dưới đây là một số sản phẩm phụ tùng công nghiệp mà ISUVINA cung cấp:
+                    </p>
+
+                    <div class="rowRightMRO wow fadeInUp">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+
+
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right:5px"> </i>     Footwear
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Mold products
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Water treatment medicines
+                                </li>
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Grinding/ cutting equipment
+                                </li>
+                                <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>Welding equipment & parts
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i> Heating/ ventilating..
+
+
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>  Filter
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>    Motor/ pump
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Hand tools
+                                </li>
+
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>   Fastener
+                                </li>
+                                <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i> Electrical power equipment
+                                <li>
+                                    <i class="fa fa-check" aria-hidden="true" style="color: #0f005f; margin-right: 5px"> </i>     Electric heating appliance
+                                </li>
+
+                            </ul>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+            }
+
+
+
+
+
+
+
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<div class="container-fluid bg-light my-5 py-6" id="service">
+    <div class="container">
+
+        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+        {
+            <div class="row g-4">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+
+                    <h5>
+                        SAFETY EQUIPMENT
+                    </h5>
+                    <br />
+                    <p id="Safety1" onmousemove="changeText('#Safety1')">
+                        Safety equipment was the most important supplies demanded by every company to implement the safety standard regulation. Therefore, ISUVINA provides every safety equipment which has a quality standard needed for the safety standard regulation.
+                    </p>
+                    <img id="img5" onmousemove="DivOpacity('img5')" onmouseout="DivOpacityNormal('img5')" style="width:100%;height:auto" src="~/Content/HomePage/image/labor.jpg" />
+                    <p>
+                        Listed below some safety equipment that  ISUVINA provide:
+
+                    </p>
+
+                    <div class="rowRightMRO">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+
+
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>
+                                    Footwear
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Mold products
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Water treatment medicine
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Grinding/ cutting equipment
+                                </li>
+                                Welding equipment & parts
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Heating..
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>   Bearing
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+
+
+
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Filter
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Motor/ pump
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Hand tools
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fastener
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrical power equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Electric heating appliance
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrics/ electronic/ automatic control system
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Measuring instrument
+                                </li>
+
+
+                            </ul>
+                        </div>
+                        <img id="img6" onmousemove="DivOpacity('img6')" onmouseout="DivOpacityNormal('img6')" style="width:100%;height:auto" src="~/Content/HomePage/image/safe_footer.png" />
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+
+                    <h5>
+                        OFFICE SUPPLIES
+                    </h5>
+                    <p id="focus1" onmousemove="changeText('#focus1')">
+                        We focus on providing the necessary necessities, including daily necessities, furniture and office supplies to support company work, from large items such as cabinets to small items such as pens, at the best price and quality.
+
+
+                    </p>
+                    <h6>
+                        Industrial Spare Part Products
+                    </h6>
+                    <img id="img7" onmousemove="DivOpacity('img7')" onmouseout="DivOpacityNormal('img7')" style="width:100%;height:auto" src="~/Content/HomePage/image/office.jpg" />
+                    <p>
+                        Listed below some office supplies that  ISUVIN provide:
+                    </p>
+                    <div class="rowRightMRO">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>    Footwear
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Mold products
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Water treatment medicines
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Grinding/ cutting equipment
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Welding equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>    Heating/ ventilating
+
+                                    Machine & parts
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>   Bearing
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Filter
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Motor/ pump
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Hand tools
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fastener
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrical power equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Electric heating appliance
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Measuring instrument
+                                </li>
+
+
+                            </ul>
+                        </div>
+
+                    </div>
+
+
+                    <img id="img8" onmousemove="DivOpacity('img8')" onmouseout="DivOpacityNormal('img8')" style="width:100%;height:auto;margin-bottom:20px;margin-top:-20px" src="~/Content/HomePage/image/partner_footer.png" />
+
+
+                </div>
+
+            </div>
+
+        }
+        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+        {
+            <div class="row g-4">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+
+                    <h5>
+                        안전 장비
+                    </h5>
+                    <br />
+                    <p id="Safety1" onmousemove="changeText('#Safety1')">
+                        안전 장비는 모든 회사가 안전 기준 규정을 이행하기 위해 요구하는 가장 중요한 공급품이었습니다. 따라서 ISUVINA는 안전 기준 규정에 필요한 품질 기준을 갖춘 모든 안전 장비를 제공합니다.
+                    </p>
+                    <img id="img5" onmousemove="DivOpacity('img5')" onmouseout="DivOpacityNormal('img5')" style="width:100%;height:auto" src="~/Content/HomePage/image/labor.jpg" />
+                    <p>
+                        ISUVINA가 제공하는 일부 안전 장비는 다음과 같습니다.
+
+                    </p>
+
+                    <div class="rowRightMRO">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+
+
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>
+                                    Footwear
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Mold products
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Water treatment medicine
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Grinding/ cutting equipment
+                                </li>
+                                Welding equipment & parts
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Heating..
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>   Bearing
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+
+
+
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Filter
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Motor/ pump
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Hand tools
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fastener
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrical power equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Electric heating appliance
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrics/ electronic/ automatic control system
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Measuring instrument
+                                </li>
+
+
+                            </ul>
+                        </div>
+                        <img id="img6" onmousemove="DivOpacity('img6')" onmouseout="DivOpacityNormal('img6')" style="width:100%;height:auto" src="~/Content/HomePage/image/safe_footer.png" />
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+
+                    <h5>
+                        사무용품
+                    </h5>
+                    <p id="focus1" onmousemove="changeText('#focus1')">
+                        우리는 캐비닛 등의 대형 품목에서 펜 등의 소형 품목에 이르기까지 회사 업무를 지원하는 일용품, 가구, 사무용품 등 필수품을 최고의 가격과 품질로 제공하는 데 중점을 두고 있습니다.
+
+                    </p>
+                    <h6>
+                        산업용 예비 부품 제품
+                    </h6>
+                    <img id="img7" onmousemove="DivOpacity('img7')" onmouseout="DivOpacityNormal('img7')" style="width:100%;height:auto" src="~/Content/HomePage/image/office.jpg" />
+                    <p>
+                        ISUVIN에서 제공하는 사무용품은 다음과 같습니다.
+                    </p>
+                    <div class="rowRightMRO">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>    Footwear
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Mold products
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Water treatment medicines
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Grinding/ cutting equipment
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Welding equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>    Heating/ ventilating
+
+                                    Machine & parts
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>   Bearing
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Filter
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Motor/ pump
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Hand tools
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fastener
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrical power equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Electric heating appliance
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Measuring instrument
+                                </li>
+
+
+                            </ul>
+                        </div>
+
+                    </div>
+
+
+                    <img id="img8" onmousemove="DivOpacity('img8')" onmouseout="DivOpacityNormal('img8')" style="width:100%;height:auto;margin-bottom:20px;margin-top:-20px" src="~/Content/HomePage/image/partner_footer.png" />
+
+
+                </div>
+
+            </div>
+
+        }
+        else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+        {
+            <div class="row g-4">
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="padding-top:30px">
+
+                    <h5>
+                        THIẾT BỊ AN TOÀN
+                    </h5>
+                    <br />
+                    <p id="Safety1" onmousemove="changeText('#Safety1')">
+                        Thiết bị an toàn là vật tư quan trọng nhất mà mọi công ty đều yêu cầu để thực hiện quy định tiêu chuẩn an toàn. Do đó, ISUVINA cung cấp mọi thiết bị an toàn có tiêu chuẩn chất lượng cần thiết cho quy định tiêu chuẩn an toàn.
+                    </p>
+                    <img id="img5" onmousemove="DivOpacity('img5')" onmouseout="DivOpacityNormal('img5')" style="width:100%;height:auto" src="~/Content/HomePage/image/labor.jpg" />
+                    <p>
+                        Dưới đây là một số thiết bị an toàn mà ISUVINA cung cấp:
+
+                    </p>
+
+                    <div class="rowRightMRO">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+
+
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>
+                                    Footwear
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Mold products
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Water treatment medicine
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Grinding/ cutting equipment
+                                </li>
+                                Welding equipment & parts
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Heating..
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>   Bearing
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+
+
+
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Filter
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Motor/ pump
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Hand tools
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fastener
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrical power equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Electric heating appliance
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrics/ electronic/ automatic control system
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Measuring instrument
+                                </li>
+
+
+                            </ul>
+                        </div>
+                        <img id="img6" onmousemove="DivOpacity('img6')" onmouseout="DivOpacityNormal('img6')" style="width:100%;height:auto" src="~/Content/HomePage/image/safe_footer.png" />
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s" style="padding-top:30px">
+
+                    <h5>
+                        VẬT DỤNG VĂN PHÒNG
+                    </h5>
+                    <p id="focus1" onmousemove="changeText('#focus1')">
+                        Chúng tôi tập trung vào việc cung cấp các nhu yếu phẩm cần thiết, bao gồm nhu yếu phẩm hàng ngày, đồ nội thất và đồ dùng văn phòng để hỗ trợ công việc của công ty, từ những vật dụng lớn như tủ đến những vật dụng nhỏ như bút, với giá cả và chất lượng tốt nhất.
+
+                    </p>
+                    <h6>
+                        Sản phẩm phụ tùng công nghiệp
+                    </h6>
+                    <img id="img7" onmousemove="DivOpacity('img7')" onmouseout="DivOpacityNormal('img7')" style="width:100%;height:auto" src="~/Content/HomePage/image/office.jpg" />
+                    <p>
+                        Dưới đây là một số đồ dùng văn phòng phẩm mà ISUVIN cung cấp:
+                    </p>
+                    <div class="rowRightMRO">
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>    Footwear
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Mold products
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fuel/ energy, lubricant
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Water treatment medicines
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Grinding/ cutting equipment
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Welding equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>    Heating/ ventilating
+
+                                    Machine & parts
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>   Bearing
+                                </li>
+
+                            </ul>
+                        </div>
+
+                        <div class="columnRighMRO" style="float: left; width: 50%; padding: 10px; height: 300px;background-color: transparent !important" ">
+
+                            <ul>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Filter
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Motor/ pump
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Pipe/ valve/ steel
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Hand tools
+                                </li>
+
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Fastener
+                                </li>
+                                <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i> Electrical power equipment
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Electric heating appliance
+                                </li>
+                                <li>
+                                    <i style="font-size: 14px; color: #0f005f !important;" class="fa">&#xf046;</i>  Measuring instrument
+                                </li>
+
+
+                            </ul>
+                        </div>
+
+                    </div>
+
+
+                    <img id="img8" onmousemove="DivOpacity('img8')" onmouseout="DivOpacityNormal('img8')" style="width:100%;height:auto;margin-bottom:20px;margin-top:-20px" src="~/Content/HomePage/image/partner_footer.png" />
+
+
+                </div>
+
+            </div>
+
+        }
+
+
+
+    </div>
+</div>
+
+<div class="container-fluid blog pb-5" style="padding-top:30px!important;margin-bottom:-40px!important">
+    <div class="container pb-5">
+        <div class="row align-items-center product-slider product-slider-4">
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img height="250" src="~/Content/img/product-1.png" alt="Product Image">
+                        </a>
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img height="250" src="~/Content/img/product-2.png" alt="Product Image">
+
+                        </a>
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img height="250" src="~/Content/img/product-3.png" alt="Product Image">
+                        </a>
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img height="250" src="~/Content/img/product-4.png" alt="Product Image">
+                        </a>
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="product-item">
+                    <div class="product-image">
+                        <a href="#">
+                            <img height="250" src="~/Content/img/product-5.png" alt="Product Image">
+                        </a>
+                    </div>
+                    <div class="product-content">
+                        <div class="title"><a href="#">Seoheung Images</a></div>
+                        <div class="ratting">
+
+                        </div>
+                        @*<div class="price">$22 <span>$25</span></div>*@
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script src="~/Content/HomePage/javascript/AnimateText.js"></script>
+<script>
+    var i = 0;
+    var j = 0;
+    var k = 0;
+    function move() {
+        if (i == 0) {
+            i = 1;
+            var elem = document.getElementById("myBar");
+            var width = 1;
+            var id = setInterval(frame, 30);
+            function frame() {
+                if (width >= 100) {
+                    clearInterval(id);
+                    i = 0;
+                } else {
+                    width++;
+                    elem.style.width = width + "%";
+                }
+            }
+        }
+
+        if (j == 0) {
+            j = 1;
+            var elem1 = document.getElementById("myBar1");
+            var width = 1;
+            var id1 = setInterval(frame, 30);
+            function frame() {
+                if (width >= 100) {
+                    clearInterval(id1);
+                    j = 0;
+                } else {
+                    width++;
+                    elem1.style.width = width + "%";
+                }
+            }
+        }
+
+        if (k == 0) {
+            k = 1;
+            var elem2 = document.getElementById("myBar2");
+            var width = 1;
+            var id2 = setInterval(frame, 30);
+            function frame() {
+                if (width >= 100) {
+                    clearInterval(id2);
+                    k = 0;
+                } else {
+                    width++;
+                    elem2.style.width = width + "%";
+                }
+            }
+        }
+    }
+</script>
+
+<div class="container-fluid bg-light my-5 py-6" id="service" style="padding-top:40px">
+    <div class="container">
+
+        @Html.Partial("_Partners")
+    </div>
+</div>
+</body>
+@Html.Partial("_FooterJquery")
+<a style="background-color: #0f005f !important;" href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+<!-- Service End -->
+<!-- Projects Start -->
+<!-- JavaScript Libraries -->
+@*<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>*@
+
+@*<script src="lib/easing/easing.min.js"></script>*@
+<script src="~/Content/SubPages/lib/easing/easing.min.js"></script>
+@*<script src="lib/waypoints/waypoints.min.js"></script>*@
+<script src="~/Content/SubPages/lib/typed/typed.min.js"></script>
+<script src="~/Content/SubPages/lib/waypoints/waypoints.min.js"></script>
+@*<script src="lib/counterup/counterup.min.js"></script>*@
+<script src="~/Content/SubPages/lib/counterup/counterup.min.js"></script>
+@*<script src="lib/owlcarousel/owl.carousel.min.js"></script>*@
+<script src="~/Content/SubPages/lib/owlcarousel/owl.carousel.min.js"></script>
+@*<script src="lib/isotope/isotope.pkgd.min.js"></script>*@
+<script src="~/Content/SubPages/lib/isotope/isotope.pkgd.min.js"></script>
+@*<script src="lib/lightbox/js/lightbox.min.js"></script>*@
+<script src="~/Content/SubPages/lib/lightbox/js/lightbox.min.js"></script>
+<script src="~/Content/SubPages/lib/wow/wow.min.js"></script>
+@*<script src="~/Content/SubPages/lib/easing/easing.min.js"></script>
+    <script src="~/Content/SubPages/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/Content/SubPages/lib/counterup/counterup.min.js"></script>*@
+<script src="~/Content/SubPages/js/main.js"></script>
+
+<!-- Template Javascript -->
+@*<script src="js/main.js"></script>*@
+
+
+
+<script>
+    function DivOpacity(pic) {
+        document.getElementById(pic).style.opacity = "0.5";
+
+    }
+    function DivOpacityNormal(pic) {
+        document.getElementById(pic).style.opacity = "1";
+
+    }
+</script>

@@ -1,0 +1,99 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Index</h2>
+<ul>
+    <li class="page-item">
+        @if (ViewBag.PageNumber > 1)
+        {
+            <a class="page-link" href="@Url.Action("Index", "LocalDaOperacao", new { search= ViewBag.SearchRecord, pageNumber= ViewBag.PageNumber- 1 })"> Anterior</a>
+
+        }
+        else
+        {
+            <a class="page-item disabled">
+                <span class="page-link">Previus</span>
+            </a>
+        }
+    </li>
+
+    @{
+        int currentPage = 3;
+        int pageCount = 6;
+
+        // How many pages views right or left of currentPage
+        const int PageLeft = 2;
+        const int PagesRight = 2;
+
+        // get first page befor ...
+        var fromPage = Math.Max(1, currentPage - PageLeft);
+
+        // get last page after ...
+        var toPage = Math.Min(pageCount, currentPage + PagesRight);
+
+        if (pageCount - toPage == 1)
+        {
+            toPage = pageCount;
+        }
+
+        if (fromPage > 1)
+        {
+            // view First page
+            <li>
+                <a class="page-link" href="@Url.Action("Index", "LocalDaOperacao", new { search= ViewBag.SearchRecord, pageNumber= 1 })">1</a>
+            </li>
+            if (fromPage > 2)
+            {
+                // view first ...
+                // calculate number page for link ..., it's middle between first page and fromPage
+                var middleNumber = (int)Math.Ceiling((double)(fromPage - 2) / 2) + 1;
+                <li>
+                    <a class="page-link" href="@Url.Action("Index", "LocalDaOperacao", new { search= ViewBag.SearchRecord, pageNumber= middleNumber })">...</a>
+                </li>
+            }
+        }
+
+
+        // view paginator between currentPage
+        for (int i = fromPage; i <= toPage; i++)
+        {
+            <li @Html.Raw(currentPage == i ? "class=\"page-item active\"" : "") )>
+                <a class="page-link" href="@Url.Action("Index", "LocalDaOperacao", new { search= ViewBag.SearchRecord, pageNumber= i })">@i</a>
+            </li>
+        }
+
+
+        // view second ...
+        if (toPage < pageCount)
+        {
+            int middleNumber = (int)Math.Ceiling((double)(pageCount - toPage) / 2) + toPage;
+            <li>
+                <a class="page-link" href="@Url.Action("Index", "LocalDaOperacao", new { search= ViewBag.SearchRecord, pageNumber= middleNumber })">...</a>
+            </li>
+            // view last page
+            if (toPage < pageCount - 1)
+            {
+                <li>
+                    <a class="page-link" href="@Url.Action("Index", "LocalDaOperacao", new { search= ViewBag.SearchRecord, pageNumber= pageCount })">@pageCount</a>
+                </li>
+            }
+
+        }
+
+    }
+
+    <li class="page-item">
+        @if (ViewBag.PageNumber < ViewBag.Total)
+        {
+            <a class="page-link" href="@Url.Action(" Index", "LocalDaOperacao" , new { search=ViewBag.SearchRecord, pageNumber=ViewBag.NumeroDePaginas + 1 })">Next</a>
+        }
+        else
+        {
+            <a class="page-item disabled">
+                <span class="page-link">Next</span>
+            </a>
+        }
+</ul>

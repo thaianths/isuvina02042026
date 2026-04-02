@@ -1,0 +1,297 @@
+﻿
+@{
+    ViewBag.Title = "AboutMe";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+   /* img {
+        opacity: 0.5;
+        filter: alpha(opacity=40);
+    }*/
+
+        img:hover {
+            opacity: 0.5;
+            filter: alpha(opacity=100);
+        }
+</style>
+<!--<div style="background-color:white;color:black;margin-top:40px">
+    <div class="container">
+        <div class="section-header" data-aos="fade-left">-->
+            <!-- Replace with session -->
+            <!--@if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <h3>ISUVINA MRO Integrated Service</h3>
+                <p>
+                    ISUVINA's MRO Division is the first foreign-invested company to obtain a license for the distribution of MRO consumable materials from the Vietnamese government.
+                </p>
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <h3>이스비나 MRO 통합 서비스</h3>
+                <p>
+                    Isubina의 MRO 사업부는 베트남 정부로부터 MRO 소모품 유통 라이센스를 획득한 최초의 외국인 투자 기업입니다
+                </p>
+            }
+            else
+            {
+                <h3> Dịch vụ tích hợp ISUVINA MRO </h3>
+                <p>
+                    Bộ phận MRO của ISUVINA là công ty có vốn đầu tư nước ngoài đầu tiên được chính phủ Việt Nam cấp giấy phép phân phối vật tư tiêu hao MRO từ chính phủ Việt Nam.
+                </p>
+            }
+        </div>
+
+    </div>
+</div>-->
+
+
+<!-- Breadcrumb End -->
+<!-- My Account Start -->
+<div class="my-account">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical" data-aos="fade-left">
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <a class="nav-link active" id="dashboard-nav" data-toggle="pill" href="#dashboard-tab" role="tab">Introducing the company</a>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <a class="nav-link active" id="dashboard-nav" data-toggle="pill" href="#dashboard-tab" role="tab">회사 소개</a>
+                    }
+                    else
+                    {
+                        <a class="nav-link active" id="dashboard-nav" data-toggle="pill" href="#dashboard-tab" role="tab">Giới thiệu về công ty </a>
+                    }
+
+
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <a class="nav-link" id="orders-nav" data-toggle="pill" href="#orders-tab" role="tab">Company history</a>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <a class="nav-link" id="orders-nav" data-toggle="pill" href="#orders-tab" role="tab">회사 연혁</a>
+                    }
+                    else
+                    {
+                        <a class="nav-link" id="orders-nav" data-toggle="pill" href="#orders-tab" role="tab"> Lịch sử công ty</a>
+                    }
+
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <a class="nav-link" id="address-nav" data-toggle="pill" href="#address-tab" role="tab">Vision</a>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                <a class="nav-link" id="address-nav" data-toggle="pill" href="#address-tab" role="tab">비전</a>
+                    }
+                    else
+                    {
+                        <a class="nav-link" id="address-nav" data-toggle="pill" href="#address-tab" role="tab">Tầm nhìn</a>
+                    }
+                    @*<a class="nav-link" id="payment-nav" data-toggle="pill" href="#payment-tab" role="tab">Organizational chart</a>*@
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <a class="nav-link" id="account-nav" data-toggle="pill" href="#account-tab" role="tab">Map</a>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                <a class="nav-link" id="account-nav" data-toggle="pill" href="#account-tab" role="tab">지도</a>
+                    }
+                    else
+                    {
+                        <a class="nav-link" id="account-nav" data-toggle="pill" href="#account-tab" role="tab">Bản đồ</a>
+                    }
+                </div>
+            </div>
+            <div class="col-md-9" >
+                <div class="tab-content" data-aos="fade-right">
+                    <div class="tab-pane fade show active" id="dashboard-tab" role="tabpanel" aria-labelledby="dashboard-nav">
+                        <p>
+                            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                            {
+                                <h3>Introducing IsuVina company</h3>
+
+                        <p>
+                            The company has 100% Korean capital and is a subsidiary of SeoHeung Group - a large corporation in Korea. Main business: Producing paper packaging for the leather shoe industry, contracting for construction of projects, factories, and a number of other commercial industries. The company has a staff of 80 people. A sociable and friendly working environment.
+                        </p>
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            <h3>이수비나 회사를 소개합니다</h3>
+                            <p>
+                                이 회사는 100% 한국 자본으로 이루어져 있으며, 한국의 대기업인 서흥그룹의 자회사입니다. 주요 사업: 가죽 신발 산업을 위한 종이 포장 생산, 프로젝트 건설, 공장 건설 및 기타 상업 산업 계약. 이 회사의 직원은 80명입니다. 사교적이고 친근한 근무 환경.
+                            </p>
+                        }
+                        else
+                        {
+                            <h3> Giới  thiệu về công ty IsuVina </h3>
+                            <p>
+                                Công ty có vôn 100% của Hàn Quốc, là công ty con của tập đoàn SeoHeung-Tập đoàn lớn tại Hàn Quốc. Ngành nghề kinh doanh chính: Sản xuất bao bì giấy trong ngành giày da, nhận thầu xây dựng các công trình, nhà máy, và một số ngành nghề thương mại khác. Công ty có đội ngũ nhân viên 80 người. Môi trường làm việc hòa đồng, thân thiện.
+                            </p>
+                        }
+                        </div>
+                    <div class="tab-pane fade" id="orders-tab" role="tabpanel" aria-labelledby="orders-nav">
+
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <p>
+                                MRO specializes in providing industrial raw materials, maintenance and repair of company consumable equipment, information technology products, office supplies, and all necessary equipment for manufacturing companies.
+                                Isu Vina Company guarantees to be responsible for each customer's costs.                                <br />
+                                Lịch sử hình thành Công ty
+                                <b>2004.</b> Thành lập công ty sản xuất 100% vốn đầu tư nước ngoài ISU VINA (Sản xuất Thớt)
+                                <br />
+                                <b>2005.</b> Establishment of KPD Local Distribution Joint Stock Company (MRO Field)
+                                <br />
+                                <b>2008.</b> Seoheung Group: Receiving the merger of ISU VINA & KPD
+                                <br />
+                                <b>2013.</b> Establishment of Construction Department (Licensed & Level 1 Construction Capacity)
+                                Received MRO Business License (First 100% foreign invested company)
+                                <br />
+                                <b>2014.</b> Sản xuất in lụa
+                                <br />
+                                2016. Establishment of air conditioning system & air compressor maintenance team
+                                <br />
+                                <b>2019.</b> Construction of a 3D printing workshop                                <br />
+                            </p>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+                        {
+
+                    <p>
+                           MRO는 산업 원자재 공급, 기업 소모품 장비 유지보수, 정보 기술 제품, 사무용품 및 제조 회사에 필요한 모든 장비를 전문적으로 제공합니다.
+                                이수비나컴퍼니는 각 고객의 비용에 대해 책임을 질 것을 보장합니다.
+                        <br />
+                        회사연혁
+                                2004. 100% 외국인투자 제조회사 이수비나(도마생산) 설립
+
+                        <br />
+                              2005. KPD 현지 유통 합자회사 설립(MRO 분야)
+
+                        <br />
+                                2008. Tập đoàn Seoheung : Tiếp nhận sáp nhập ISU VINA & KPD
+                        <br />
+2013. 건설부 신설(면허 및 1등급 건설능력)
+                                MRO 사업자 등록 (외국인투자기업 최초 100%)
+                        <br />
+
+2014. 스크린 인쇄 생산 <br />
+2016. 공조시스템 및 공기압축기 유지보수팀 신설 <br />
+                              2019. 3D 프린팅 작업장 건립
+                        <br />
+                    </p>
+
+
+                        }
+                        else
+                        {
+                            <p>
+                                MRO là chuyên cung cấp nguyên phụ liệu  dùng trong công nghiệp, bảo trì, sửa chữa thiết bị tiêu hao của công ty, sản phẩm ngành công nghệ thông tin, vật tư văn phòng, tất cả thiết bị cần thiết  cho công ty sản xuất
+                                Công ty Isu Vina đảm bảo sẽ chịu trách nhiệm chi phí của mỗi khách hàng.
+                                <br />
+                                Lịch sử hình thành Công ty
+                                2004. Thành lập công ty sản xuất 100% vốn đầu tư nước ngoài ISU VINA (Sản xuất Thớt)
+                                <br />
+                                2005. Thành lập Công ty Cổ phần Phân phối Địa phương KPD (Lĩnh vực MRO)
+                                <br />
+                                2008. Tập đoàn Seoheung : Tiếp nhận sáp nhập ISU VINA & KPD
+                                <br />
+                                2013. Thành lập Phòng xây dựng (Được cấp giấy phép & Năng lực xây dựng cấp 1)
+                                Nhận được Giấy phép Kinh doanh MRO (Công ty 100% vốn đầu tư nước ngoài đầu tiên)
+                                <br />
+                                2014. Sản xuất in lụa
+                                <br />
+                                2016. Thành lập đội bảo trì hệ thống điều hòa không khí & máy nén khí
+                                <br />
+                                2019. Xây dựng xưởng in 3D
+                                <br />
+                            </p>
+                        }
+
+
+
+
+
+
+                    </div>
+                        @*<div class="tab-pane fade" id="payment-tab" role="tabpanel" aria-labelledby="payment-nav">
+                        <h4>To chuc cong ty</h4>
+                       <div class="row">
+                        <img style="display:block;margin:auto" src="~/Content/img/tochuccty.png" />
+                        </div>
+                         </div>*@
+                <div class="tab-pane fade" id="address-tab" role="tabpanel" aria-labelledby="address-nav">
+
+                    <img style="display:block;margin:auto" src="~/Content/img/VisionVn.png" />
+                    <h2>Vision</h2>
+
+
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <p>
+                            As an essential basis for building the foundation of a business, core values ​​influence the decisions and actions of an organization. The core value of a business must be unique. It not only reflects the unique QUALITY of the business, but also helps the brand stand out and separate itself from competitors in the industry. Building a vision, mission, and core values ​​for an enterprise is a stepping stone and a thorough journey for the operation of the company and business.
+                        </p>
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                <p>
+                    핵심가치는 기업의 기반을 구축하기 위한 필수적인 기반으로서 조직의 의사결정과 행동에 영향을 미칩니다. 기업의 핵심가치는 독특해야 합니다. 이는 비즈니스의 고유한 품질을 반영할 뿐만 아니라 브랜드가 업계 경쟁업체와 차별화되도록 돕습니다. 기업의 비전, 미션, 핵심가치를 구축하는 것은 기업과 사업을 운영하기 위한 디딤돌이자 철저한 여정입니다.
+                </p>
+                    }
+                    else
+                    {
+                <p>
+                    Là cơ sở thiết yếu để xây dựng nền tảng của một doanh nghiệp, các giá trị cốt lõi ảnh hưởng đến các quyết định và hành động của một tổ chức. Giá trị cốt lõi của một doanh nghiệp phải là duy nhất. Nó không chỉ phản ánh CHẤT LƯỢNG độc đáo của doanh nghiệp mà còn giúp thương hiệu nổi bật và khác biệt so với các đối thủ trong ngành. Xây dựng tầm nhìn, sứ mệnh và giá trị cốt lõi cho doanh nghiệp là bước đệm và là hành trình xuyên suốt cho hoạt động của công ty và doanh nghiệp.
+                </p>
+                    }
+
+                </div>
+                <div class="tab-pane fade" id="account-tab" role="tabpanel" aria-labelledby="account-nav">
+                    @*<img style="width:100%" src="~/Content/img/MapIsuVina.PNG" />*@
+                    @*<div id="googleMap" style="width:100%;height:400px;"></div>*@
+
+                    <div id="map" style="width:100%;height:500px"></div>
+
+                    <script>
+                        function myMap() {
+                            var myCenter = new google.maps.LatLng(10.899861, 106.729946);
+                            var mapCanvas = document.getElementById("map");
+                            var mapOptions = { center: myCenter, zoom: 12 };
+                            var map = new google.maps.Map(mapCanvas, mapOptions);
+                            var marker = new google.maps.Marker({ position: myCenter });
+                            marker.setMap(map);
+                        }
+                    </script>
+                    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBqfQ3_7A4GMfGH9ymtYMjRsndi8Rsuc68&callback=myMap"></script>
+
+                </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

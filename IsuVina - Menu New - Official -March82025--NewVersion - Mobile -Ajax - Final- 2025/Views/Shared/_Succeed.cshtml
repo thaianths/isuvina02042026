@@ -1,0 +1,162 @@
+﻿
+<style>
+    input[type=text], input[type=password] {
+        width: 100%;
+        padding: 15px;
+        margin: 5px 0 22px 0;
+        display: inline-block;
+        border: none;
+        background: #f1f1f1;
+    }
+
+        input[type=text]:focus, input[type=password]:focus {
+            background-color: #ddd;
+            outline: none;
+        }
+
+</style>
+<div class="modal" id="succeed">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title"></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                @*@if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <h2 style="text-align:center">Do you want to buy?</h2>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+        <h2 style="text-align:center">
+            사고 싶나요?
+
+        </h2>
+
+            }
+            else
+            {
+        <h2 style="text-align:center">Bạn có muốn mua không?</h2>
+            }*@
+
+                @if (HttpContext.Current.Session["UserInfor"] != null)
+                {
+
+                    if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <div class="container">
+                            <h1>Check Order</h1>
+                            <p>Please check information in this form to purchase</p>
+                            <hr>
+
+                            <label for="name"><b>Name</b></label>
+                            <input type="text" placeholder="@ViewBag.Fullname" name="name" required>
+
+                            <label for="email"><b>Email</b></label>
+                            <input type="text" placeholder="@ViewBag.Email" name="email" required>
+
+                            <label for="address"><b>Address</b></label>
+                            <input type="text" placeholder="@ViewBag.Address" name="address" required>
+
+                            <label for="phone"><b>Phone</b></label>
+                            <input type="text" placeholder="@ViewBag.Phone" name="phone" required>
+
+
+
+                            <p>By confirming the form you agree to our <a href="#" style="color:dodgerblue">Terms & Privacy</a>.</p>
+
+
+
+
+
+                        </div>
+                        <!-- Modal footer -->
+                        <div class="modal-footer">
+                            <a href="~/Home/Succeed" class="btn btn-danger">Confirm</a>
+                        </div>
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+                    {
+                        <div class="container">
+                            <h1>주문 확인</h1>
+                            <p>구매하려면 이 양식에서 정보를 확인하세요</p>
+                            <hr>
+
+                            <label for="name"><b>이름</b></label>
+                            <input type="text" placeholder="@ViewBag.Fullname" name="name" required>
+
+                            <label for="email"><b>이메일</b></label>
+                            <input type="text" placeholder="@ViewBag.Email" name="email" required>
+
+                            <label for="address"><b>주소</b></label>
+                            <input type="text" placeholder="@ViewBag.Address" name="address" required>
+
+                            <label for="phone">
+                                <b>
+                                    핸드폰
+                                </b>
+                            </label>
+                            <input type="text" placeholder="@ViewBag.Phone" name="phone" required>
+
+
+
+                            <p>양식을 확인하면 당사에 동의하는 것으로 간주됩니다 <a href="#" style="color:dodgerblue">이용약관 및 개인정보 보호</a>.</p>
+
+                        </div>
+
+                        <!-- Modal footer -->
+                        <div class="modal-footer">
+                            <a href="~/Home/Succeed" class="btn btn-danger">확인하다</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="container">
+                            <h1>Kiểm tra đơn hàng</h1>
+                            <p>Vui lòng kiểm tra thông tin trong mẫu này để mua hàng</p>
+                            <hr>
+
+                            <label for="name"><b>Name</b></label>
+                            <input type="text" placeholder="@ViewBag.Fullname" name="name" required>
+
+                            <label for="email"><b>Thư điện tử</b></label>
+                            <input type="text" placeholder="@ViewBag.Email" name="email" required>
+
+                            <label for="address"><b>Địa chỉ</b></label>
+                            <input type="text" placeholder="@ViewBag.Address" name="address" required>
+
+                            <label for="phone"><b>Điện thoại</b></label>
+                            <input type="text" placeholder="@ViewBag.Phone" name="phone" required>
+
+                            <p>
+                                Bằng cách xác nhận biểu mẫu, bạn đồng ý với chúng tôi <a href="#" style="color:dodgerblue">Điều khoản sử dụng và bảo vệ quyền riêng tư</a>.
+                            </p>
+                        </div><!-- Modal footer -->
+                        <div class="modal-footer">
+                            <a href="~/Home/Succeed" class="btn btn-danger">Xác nhận</a>
+                        </div>
+                    }
+
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function Showsucceed() {
+
+        //$(".modal-body .modalImg").attr("src", "~/Content/img/product-6.png" );
+        //document.getElementById("modalImg").src = "~/Content/img/" + Image;
+        //alert("/Content/img/" + Image);
+        $("#succeed").modal('show');
+    }
+</script>

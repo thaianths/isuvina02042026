@@ -1,0 +1,32 @@
+﻿<div class="header">
+    <div class="container">
+        <nav class="navbar navbar-expand-md bg-dark navbar-dark">
+            <a href="#" class="navbar-brand">MENU</a>
+            <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                <div class="navbar-nav m-auto">
+                    <a href="~/Home/Index" class="nav-item nav-link active">홈페이지</a>
+                    @*<a href="~/Home/Product" class="nav-item nav-link">제품</a>*@
+                    <div class="nav-item dropdown">
+                        <a href="~/Home/Product" class="nav-link dropdown-toggle" data-toggle="dropdown">제품</a>
+                        <div class="dropdown-menu">
+                            <a href="~/Home/Category/5" class="dropdown-item">화학적인</a>
+                            <a href="~/Home/Category/1" class="dropdown-item">문방구</a>
+                            <a href="~/Home/Category/7" class="dropdown-item">건설</a>
+                            <a href="~/Home/Category/2" class="dropdown-item">3D 프린팅</a>
+                            <a href="~/Home/Category/6" class="dropdown-item">쇼핑-패키지</a>
+                            <a href="~/Home/Category/3" class="dropdown-item">노동 보호</a>
+                            <a href="~/Home/Category/4" class="dropdown-item">전자제품</a>
+                            @*<a href="~/Home/MyAccount" class="dropdown-item">장바구니 목록</a>*@
+                        </div>
+                    </div>
+                    <a href="~/Home/Recruitment" class="nav-item nav-link"> 신병 모집</a>
+                    <a href="~/Home/contact" class="nav-item nav-link">문의하기</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</div>

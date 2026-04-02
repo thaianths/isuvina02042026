@@ -1,0 +1,228 @@
+﻿<div class="top-header">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-3">
+                <div class="logo">
+                    <a href="">
+                        <img src="~/Content/img/logo.png" alt="Logo">
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="search">
+                    @*<input type="text" placeholder="Search">
+        <button><i class="fa fa-search"></i></button>*@
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <input type="text" placeholder="Search" id="txtSearchHeader">
+
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <input type="text" placeholder="찾다" id="txtSearchHeader">
+
+
+                    }
+                    else
+                    {
+                        <input type="text" placeholder="Tìm kiếm" id="txtSearchHeader">
+
+                    }
+                    @*<button><i class="fa fa-search"></i></button>*@
+                    @*<a style="display:inline-block" href="javascript:;" onclick="this.href='/Home/Product_detail/1?CategoryId=' + document.getElementById('txtSearch').value"><i class="fa fa-search"></i></a>*@
+                    <button onclick="location.href='/Home/Search_Category/?Name=' + document.getElementById('txtSearchHeader').value" type="button">
+                        <i class="fa fa-search"></i>
+                    </button>
+
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="user">
+                    <div class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+
+                            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                            {
+                                if (@HttpContext.Current.Session["username"] != null)
+                                {
+                                    <span>Hi @HttpContext.Current.Session["username"]</span>
+                                }
+                                else
+                                {
+                                    <span>My Account</span>
+
+                                }
+
+                            }
+                            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                            {
+                                if (@HttpContext.Current.Session["username"] != null)
+                                {
+                               <span>안녕 @HttpContext.Current.Session["username"]</span>
+                                }
+                                else
+                                {
+                                    <span>계정</span>
+
+                                }
+                            }
+                            else
+                            {
+                                if (@HttpContext.Current.Session["username"] != null)
+                                {
+                                    <span>Chào @HttpContext.Current.Session["username"]</span>
+                                }
+                                else
+                                {
+                                    <span>Tài khoản</span>
+
+                                }
+
+                            }
+                        </a>
+                        <div class="dropdown-menu">
+                            @if (Session["username"] == null)
+                            {
+                                <a href="~/Home/Login" class="dropdown-item">
+
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <span>Login & Register</span>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <span>계정</span>
+
+                                    }
+                                    else
+                                    {
+                                        <span>Đăng nhập</span>
+
+                                    }
+                                </a>
+                            }
+                            @*<a href="~/Home/Login" class="dropdown-item">
+
+            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+            {
+                <span>Register</span>
+
+            }
+            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+            {
+                <span>등록하다</span>
+
+            }
+            else
+            {
+                <span>Đăng ký</span>
+
+            }
+        </a>*@
+                            @if (Session["username"] != null)
+                            {
+                                if ((string)Session["username"] != "admin")
+                                {
+                                    <a href="~/Home/MyAccount" class="dropdown-item">
+
+                                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                        {
+                                            <span>Cart List</span>
+
+                                        }
+                                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                        {
+                                            <span>
+                                                장바구니
+                                            </span>
+
+                                        }
+                                        else
+                                        {
+                                            <span>Giỏ hàng</span>
+
+                                        }
+                                    </a>
+                                    @*<a href="~/Home/MyAccount" class="dropdown-item">CartList</a>*@
+
+
+                                    <a href="~/Home/Customer" class="dropdown-item">
+
+                                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                        {
+                                            <span>Purchase history</span>
+
+                                        }
+                                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                        {
+                                    <span>
+                                        구매 내역
+                                    </span>
+
+                                        }
+                                        else
+                                        {
+                                            <span>Lịch sử mua hàng</span>
+
+                                        }
+                                    </a>
+
+                                }
+                                <a href="~/Home/Logout" class="dropdown-item">
+
+                                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                    {
+                                        <span>Logout</span>
+
+                                    }
+                                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                    {
+                                        <span>
+                                            장바구니
+                                        </span>
+
+                                    }
+                                    else
+                                    {
+                                        <span>Thoát</span>
+
+                                    }
+                                </a>
+                            }
+
+                        </div>
+                    </div>
+                   <div class="cart" style="cursor: pointer; ">
+                    <a href="~/Home/HandleLanguge/vi">
+                        <img src="~/Content/img/vi.png" alt="Logo">
+                    </a>
+
+                    <a href="~/Home/HandleLanguge/en">
+                        <img src="~/Content/img/en.gif" alt="Logo">
+
+                    </a>
+                  
+                    <a href="~/Home/HandleLanguge/ko">
+                        <img src="~/Content/img/ko.gif" alt="Logo">
+                    </a>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+
+ 
+</script>
+<script>
+</script>

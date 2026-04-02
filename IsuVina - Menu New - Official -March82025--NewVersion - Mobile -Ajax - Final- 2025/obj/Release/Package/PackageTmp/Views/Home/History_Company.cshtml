@@ -1,0 +1,1202 @@
+﻿
+@{
+    ViewBag.Title = "HistoryCompany";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+
+<head>
+
+    <link href="~/Content/SubPages/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/SubPages/css/style.css" rel="stylesheet">
+    <style>
+        .c-title {
+            text-align: center;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 1.2em;
+            ;
+            width: fit-content
+        }
+
+            .c-title::after {
+                content: "";
+                width: 60px;
+                height: .2em;
+                /* background-color: var(--c-title-underline-color); */
+                background: #0f005f !important;
+                position: absolute;
+                bottom: -10px;
+                left: 35%
+            }
+
+        .breadcrumb-wrap .breadcrumb {
+            background-color: #f8f9fa !important;
+        }
+    </style>
+
+</head>
+@Html.Partial("_HeaderFont")
+
+<div class="container-fluid about bg-light py-5" style="margin-top:40px;margin-bottom:-40px">
+    <div class="container py-5" style="">
+        <div class="row g-5 align-items-center">
+            <div class="breadcrumb-wrap" style="background-color: #f8f9fa !important;">
+                <div class="container" style="background-color: #f8f9fa !important;">
+                    <ul class="breadcrumb" style="margin-bottom:20px">
+                        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                        {
+                            <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Seoheung</a></li>
+                            <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">About Us</a></li>
+
+                        }
+                        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                        {
+                            <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Seoheung</a></li>
+                            <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">About Us</a></li>
+
+                        }
+                        else
+                        {
+                            <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">Seoheung</a></li>
+                            <li class="breadcrumb-item"><a style="color:#0f005f !important;" href="#">About Us</a></li>
+
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        @if ((string)@HttpContext.Current.Session["lang"] == "en")
+        {
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 col-xl-5 wow fadeInLeft" data-wow-delay="0.1s">
+                    <div class="about-img">
+                        <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style=" height: 400px !important ;position:relative" src="~/Content/img/global.png" class="img-fluid w-100 rounded-bottom" alt="Image">
+                        @*<img src="~/Content/img/global.png" />*@
+                        <h5 style="position:absolute;left:100px;top:30px;">
+                            SEOHEUNG CORPORATION
+                        </h5>
+
+                        <span style="position:absolute;right:70px;bottom:160px">Korea</span>
+                        <span style="position:absolute;right:90px;bottom:100px">Vietnam</span>
+                        <span style="position:absolute;right:50px;bottom:40px">Indonesia</span>
+
+                    </div>
+
+
+                </div>
+                <div class="col-lg-6 col-xl-7 wow fadeInRight" data-wow-delay="0.3s">
+                    <h4 class="text-primary" style="color: #0f005f!important;">
+                        <i class="fa fa-square" style="font-size:14px;margin-right:-2px!important"></i>   Information
+                    </h4>
+                    <div class="display-5 mb-4" style="color: #0f005f !important; font-size: 25px !important">Seoheung Corporation</div>
+                    <p class="text ps-4 mb-4">
+
+                    <p><b style="color: #0f005f !important;"><i class="fa fa-arrow-circle-right" style="font-size: 14px; margin-right: 5px!important"></i>Contact</b></p>
+                    Company : 0274-3765-734
+                    <br /> Construction : Kim Il Ha (0902–705-454)
+                    <br /> MRO & 3D Printing : Ko Se Jin (0937-882-851)
+                    <br />
+                    <br />
+                    <p><b style="color: #0f005f !important;"><i class="fa fa-square" style="font-size: 14px; margin-right: 5px!important"></i>Address</b></p>
+                    <i class="fa fa-arrow-right" style="font-size:14px"></i> Lot D, Road 1, Dong An Industrial Park, Thuan An, Binh Duong, Viet nam
+                    <br />
+                    <br />
+                    <p><b style="color: #0f005f !important; margin-right: 5px !important"> <i class="fa fa-square" style="font-size: 14px; margin-right: 5px!important"></i>Overseas Network</b></p>
+                    <i class="fa fa-arrow-right" style="font-size:14px"></i>
+                    Korea: Head quarters (50 people)
+                    Indonesia: Branch (39 people)
+                    Vietnam: Branch (90 people)
+
+
+                    </p>
+
+
+
+                </div>
+            </div>
+
+        }
+        else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+        {
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 col-xl-5 wow fadeInLeft" data-wow-delay="0.1s">
+                    <div class="about-img">
+                        <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style=" height: 400px !important ;position:relative" src="~/Content/img/global.png" class="img-fluid w-100 rounded-bottom" alt="Image">
+                        @*<img src="~/Content/img/global.png" />*@
+                        <h5 style="position:absolute;left:100px;top:30px;">
+                            서흥 주식회사
+                        </h5>
+
+                        <span style="position:absolute;right:70px;bottom:160px">한국</span>
+                        <span style="position:absolute;right:90px;bottom:100px">베트남</span>
+                        <span style="position:absolute;right:50px;bottom:40px">인도네시아</span>
+
+                    </div>
+
+
+                </div>
+                <div class="col-lg-6 col-xl-7 wow fadeInRight" data-wow-delay="0.3s">
+                    <h4 class="text-primary" style="color: #0f005f!important;">
+                        <i class="fa fa-square" style="font-size:14px;margin-right:-2px!important"></i>   정보
+                    </h4>
+                    <div class="display-5 mb-4" style="color: #0f005f !important; font-size: 25px !important">서흥코퍼레이션</div>
+                    <p class="text ps-4 mb-4">
+
+                    <p><b style="color: #0f005f !important;"><i class="fa fa-arrow-circle-right" style="font-size: 14px; margin-right: 5px!important"></i>연락하다</b></p>
+                    회사 : 0274-3765-734
+                    <br /> 건설 : 김일하 (0902–705-454)
+                    <br /> MRO & 3D 프린팅 : 고세진 (0937-882-851)
+                    <br />
+                    <br />
+                    <p><b style="color: #0f005f !important;"><i class="fa fa-square" style="font-size: 14px; margin-right: 5px!important"></i>주소</b></p>
+                    <i class="fa fa-arrow-right" style="font-size:14px"></i> Lot D, Road 1, Dong An Industrial Park, Thuan An, Binh Duong, Viet nam
+                    <br />
+                    <br />
+                    <p><b style="color: #0f005f !important; margin-right: 5px !important"> <i class="fa fa-square" style="font-size: 14px; margin-right: 5px!important"></i>해외 네트워크</b></p>
+                    <i class="fa fa-arrow-right" style="font-size:14px"></i>
+                    한국 : 본사 (50명)
+                    인도네시아 : 지사 (39명)
+                    베트남 : 지사 (90명)
+
+
+                    </p>
+
+
+
+                </div>
+            </div>
+
+        }
+        else
+        {
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 col-xl-5 wow fadeInLeft" data-wow-delay="0.1s">
+                    <div class="about-img">
+                        <img id="img1" onmousemove="DivOpacity('img1')" onmouseout="DivOpacityNormal('img1')" style=" height: 400px !important ;position:relative" src="~/Content/img/global.png" class="img-fluid w-100 rounded-bottom" alt="Image">
+                        @*<img src="~/Content/img/global.png" />*@
+                        <h5 style="position:absolute;left:100px;top:30px;">
+                            SEOHEUNG TẬP ĐOÀN
+                        </h5>
+
+                        <span style="position:absolute;right:70px;bottom:160px">Korea</span>
+                        <span style="position:absolute;right:90px;bottom:100px">Vietnam</span>
+                        <span style="position:absolute;right:50px;bottom:40px">Indonesia</span>
+
+                    </div>
+
+
+                </div>
+                <div class="col-lg-6 col-xl-7 wow fadeInRight" data-wow-delay="0.3s">
+                    <h4 class="text-primary" style="color: #0f005f!important;">
+                        <i class="fa fa-square" style="font-size:14px;margin-right:-2px!important"></i>   Thông tin
+                    </h4>
+                    <div class="display-5 mb-4" style="color: #0f005f !important; font-size: 25px !important">Seoheung Tập đoàn</div>
+                    <p class="text ps-4 mb-4">
+
+                    <p><b style="color: #0f005f !important;"><i class="fa fa-arrow-circle-right" style="font-size: 14px; margin-right: 5px!important"></i>Liên hệ</b></p>
+                    Company : 0274-3765-734
+                    <br /> Construction : Kim Il Ha (0902–705-454)
+                    <br /> MRO & 3D Printing : Ko Se Jin (0937-882-851)
+                    <br />
+                    <br />
+                    <p><b style="color: #0f005f !important;"><i class="fa fa-square" style="font-size: 14px; margin-right: 5px!important"></i>Địa chỉ</b></p>
+                    <i class="fa fa-arrow-right" style="font-size:14px"></i> Lot D, Road 1, Dong An Industrial Park, Thuan An, Binh Duong, Viet nam
+                    <br />
+                    <br />
+                    <p><b style="color: #0f005f !important; margin-right: 5px !important"> <i class="fa fa-square" style="font-size: 14px; margin-right: 5px!important"></i>Mạng lưới nước ngoài</b></p>
+                    <i class="fa fa-arrow-right" style="font-size:14px"></i>
+                    Korea: rụ sở chính (50 người)
+                    Indonesia: Chi nhánh (39 người)
+                    Vietnam: Chi nhánh (90 người)
+
+
+                    </p>
+
+
+
+                </div>
+            </div>
+
+        }
+
+
+    </div>
+</div>
+<!-- About End -->
+<!-- Services Start -->
+
+<div class="container-fluid service py-5">
+
+    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+    {
+
+
+        <div class="container py-5">
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                @*<h4 class="text-primary c-title" style="color: #0f005f!important;font-family: pretendard">Our History</h4>*@
+                <h4 class="text-primary c-title" style="color: #0f005f!important;font-family: pretendard;margin:auto">Our History</h4>
+                <h5 class="display-4" style="color: #0f005f !important;font-size: 35px !important; font-weight: 35 !important;margin-top:10px "> Explore history of our company - Seoheung company</h5>
+            </div>
+            <div class="row g-4 justify-content-center text-center">
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+                            <img src="~/Content/HomePage/image/IMG_7579.jpg" class="img-fluid w-100 rounded-top" alt="">
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start"><i class="fas fa-donate fa-2x me-2"></i> 2004 - 2008</a>
+                                <p class="mb-4">
+                                    Established ISU VINA:100% Foreign Investment Corporation for Manufacturing (Cutting Board
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+                            <img src="~/Content/HomePage/image/IMG_7559.jpg" class="img-fluid w-100 rounded-top" alt="">
+
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2013 - 2014
+
+                                </a>
+                                <p class="mb-4">
+                                    Launched Construction Division (Licensed & Construction Capacity Grade 1)
+
+                                    Acquired MRO Business License (The first 100% Foreign Investment Corporation)
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+
+                            <img src="~/Content/HomePage/image/IMG_7523.JPG" class="img-fluid w-100 rounded-top" alt="">
+
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2016 - 2019
+                                </a>
+                                <p class="mb-4">
+                                    Launched 3D
+                                    Printing Business
+
+
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+
+                            <img src="~/Content/HomePage/image/slider23.jpg" class="img-fluid w-100 rounded-top" alt="">
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2020 - 2024
+                                </a>
+                                <p class="mb-4">
+                                    Expand MRO business activities with other manufacturing companies:
+
+                                    * Hyosung VN (tirecord)
+                                    * Dongil Rubber Belt (Belting)
+                                    * KSM (Sản xuất Seal)
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="col-12">
+                        <a class="btn btn-primary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="#">Services More</a>
+                    </div>*@
+            </div>
+        </div>
+
+    }
+    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+    {
+
+
+        <div class="container py-5">
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                @*<h4 class="text-primary c-title" style="color: #0f005f!important;font-family: pretendard">Our History</h4>*@
+                <h4 class="text-primary c-title" style="color: #0f005f!important;font-family: pretendard;margin:auto">우리의 역사</h4>
+                <h5 class="display-4" style="color: #0f005f !important;font-size: 35px !important; font-weight: 35 !important;margin-top:10px "> 우리 회사의 역사를 살펴보세요 - 서흥기업</h5>
+            </div>
+            <div class="row g-4 justify-content-center text-center">
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+                            <img src="~/Content/HomePage/image/IMG_7579.jpg" class="img-fluid w-100 rounded-top" alt="">
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start"><i class="fas fa-donate fa-2x me-2"></i> 2004 - 2008</a>
+                                <p class="mb-4">
+                                    ISU VINA 설립: 100% 외국인 투자 기업 제조(도마)
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+                            <img src="~/Content/HomePage/image/IMG_7559.jpg" class="img-fluid w-100 rounded-top" alt="">
+
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2013 - 2014
+
+                                </a>
+                                <p class="mb-4">
+                                    건설사업부 출범(면허 및 건설능력등급 1)
+
+                                    MRO사업면허 취득(최초의 100% 외국인투자법인)
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+
+                            <img src="~/Content/HomePage/image/IMG_7523.JPG" class="img-fluid w-100 rounded-top" alt="">
+
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2016 - 2019
+                                </a>
+                                <p class="mb-4">
+                                    3D
+                                    프린팅 사업 시작
+
+
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+
+                            <img src="~/Content/HomePage/image/slider23.jpg" class="img-fluid w-100 rounded-top" alt="">
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2020 - 2024
+                                </a>
+                                <p class="mb-4">
+                                    다른 제조 회사와 MRO 사업 활동 확대:
+
+                                    * 효성 VN(타이어레코드)
+                                    * 동일 고무 벨트(벨팅)
+                                    * KSM(Sản xuất Seal)
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="col-12">
+                        <a class="btn btn-primary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="#">Services More</a>
+                    </div>*@
+            </div>
+        </div>
+
+    }
+    else
+    {
+
+
+        <div class="container py-5">
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                @*<h4 class="text-primary c-title" style="color: #0f005f!important;font-family: pretendard">Our History</h4>*@
+                <h4 class="text-primary c-title" style="color: #0f005f!important;font-family: pretendard;margin:auto">Lịch sử công ty</h4>
+                <h5 class="display-4" style="color: #0f005f !important;font-size: 35px !important; font-weight: 35 !important;margin-top:10px "> Khám phá lịch sử công ty chúng tôi - Công ty Seoheung</h5>
+            </div>
+            <div class="row g-4 justify-content-center text-center">
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+                            <img src="~/Content/HomePage/image/IMG_7579.jpg" class="img-fluid w-100 rounded-top" alt="">
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start"><i class="fas fa-donate fa-2x me-2"></i> 2004 - 2008</a>
+                                <p class="mb-4">
+                                    Thành lập ISU VINA: Công ty 100% vốn đầu tư nước ngoài chuyên sản xuất (Thớt)
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+                            <img src="~/Content/HomePage/image/IMG_7559.jpg" class="img-fluid w-100 rounded-top" alt="">
+
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2013 - 2014
+
+                                </a>
+                                <p class="mb-4">
+                                    Ra mắt Bộ phận Xây dựng (Được cấp phép & Năng lực xây dựng Hạng 1)
+
+                                    Có được Giấy phép kinh doanh MRO (Công ty đầu tư nước ngoài 100% đầu tiên)
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+
+                            <img src="~/Content/HomePage/image/IMG_7523.JPG" class="img-fluid w-100 rounded-top" alt="">
+
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2016 - 2019
+                                </a>
+                                <p class="mb-4">
+                                    Ra mắt doanh nghiệp in 3D
+
+
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 col-xl-3 wow fadeInUp" data-wow-delay="0.7s">
+                    <div class="service-item bg-light rounded">
+                        <div class="service-img">
+
+                            <img src="~/Content/HomePage/image/slider23.jpg" class="img-fluid w-100 rounded-top" alt="">
+                        </div>
+                        <div class="service-content text-center p-4" style="height:300px">
+                            <div class="service-content-inner">
+                                <a href="#" class="h4 mb-4 d-inline-flex text-start">
+                                    <i class="fas fa-donate fa-2x me-2"></i> 2020 - 2024
+                                </a>
+                                <p class="mb-4">
+                                    Mở rộng hoạt động kinh doan
+
+                                    * Hyosung VN (tirecord)
+                                    * Dongil Rubber Belt (Belting)
+                                    * KSM (Sản xuất Seal)
+                                </p>
+                                @*<a class="btn btn-light rounded-pill py-2 px-4" href="#">Read More</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<div class="col-12">
+                        <a class="btn btn-primary rounded-pill py-3 px-5 wow fadeInUp" data-wow-delay="0.1s" href="#">Services More</a>
+                    </div>*@
+            </div>
+        </div>
+
+    }
+
+
+</div>
+<!-- Services End -->
+<!-- Project Start -->
+
+
+@if ((string)@HttpContext.Current.Session["lang"] == "en")
+{
+    <div class="container-fluid blog pb-5">
+        <div class="container pb-5">
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="">
+                <h4 class="text-primary c-title" style="color: #0f005f !important; margin:auto !important">
+                    Business Field
+                </h4>
+                <h5 class="display-4" style="color: #0f005f !important; font-size: 35px !important; font-weight: 35 !important; margin-top: 12px !important">
+                    Explore ISU VINA Business field
+                </h5>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(~/Content/SubPages/img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                MRO Business
+                            </h5>
+                        </div>
+                        <div class="project-img">
+
+
+                            <img src="~/Content/HomePage/image/IMG_7559.jpg" class="img-fluid w-100 rounded" alt="Image">
+
+
+
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/MRO" class="h6">
+                                Agency for purchasing consumable materials
+                                Consulting related on purchasing
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                Construction
+                            </h5>
+                        </div>
+                        <div class="project-img">
+
+                            <img src="~/Content/HomePage/image/slider23.jpg" class="img-fluid w-100 rounded" alt="Image">
+
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/Construction" class="h6">
+                                Land & Factory purchase consulting
+                                Design, construction, supervision
+                                Safety Diagnosis
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                3D Print
+                            </h5>
+                        </div>
+                        <div class="project-img">
+
+                            <img src="~/Content/HomePage/image/IMG_7588.jpg" class="img-fluid w-100 rounded" alt="Image">
+
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/Print3D" class="h6">
+                                Smaximize production efficiency & ECO -friendly by 3D printersupporting to
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+}
+else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+{
+    <div class="container-fluid blog pb-5">
+        <div class="container pb-5">
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="">
+                <h4 class="text-primary c-title" style="color: #0f005f !important; margin:auto !important">
+                    사업 분야
+                </h4>
+                <h5 class="display-4" style="color: #0f005f !important; font-size: 35px !important; font-weight: 35 !important; margin-top: 12px !important">
+                    ISU VINA 사업 분야를 탐색하세요
+                </h5>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(~/Content/SubPages/img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                MRO 사업
+                            </h5>
+                        </div>
+                        <div class="project-img">
+
+
+                            <img src="~/Content/HomePage/image/IMG_7559.jpg" class="img-fluid w-100 rounded" alt="Image">
+
+
+
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/MRO" class="h6">
+                                Agency for purchasing consumable materials
+                                Consulting related on purchasing
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                Construction
+                            </h5>
+                        </div>
+                        <div class="project-img">
+
+                            <img src="~/Content/HomePage/image/slider23.jpg" class="img-fluid w-100 rounded" alt="Image">
+
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/Construction" class="h6">
+                                소모품 구매대행
+                                구매 관련 컨설팅
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                3D 인쇄
+                            </h5>
+                        </div>
+                        <div class="project-img">
+
+                            <img src="~/Content/HomePage/image/IMG_7588.jpg" class="img-fluid w-100 rounded" alt="Image">
+
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/Print3D" class="h6">
+                                3D 프린터를 지원하여 생산 효율성과 친환경성을 극대화합니다.
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+}
+else
+{
+    <div class="container-fluid blog pb-5">
+        <div class="container pb-5">
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="">
+                <h4 class="text-primary c-title" style="color: #0f005f !important; margin:auto !important">
+                    Lĩnh vực kinh doanh
+                </h4>
+                <h5 class="display-4" style="color: #0f005f !important; font-size: 35px !important; font-weight: 35 !important; margin-top: 12px !important">
+                    Khám phá lĩnh vực kinh doanh của ISU VINA
+                </h5>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(~/Content/SubPages/img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                Kinh doanh MRO
+                            </h5>
+                        </div>
+                        <div class="project-img">
+                            <img src="~/Content/HomePage/image/IMG_7559.jpg" class="img-fluid w-100 rounded" alt="Image">
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/MRO" class="h6">
+                                Đại lý mua vật tư tiêu hao
+                                Tư vấn liên quan đến mua sắm
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                Xây dựng
+                            </h5>
+                        </div>
+                        <div class="project-img">
+
+                            <img src="~/Content/HomePage/image/slider23.jpg" class="img-fluid w-100 rounded" alt="Image">
+
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/Construction" class="h6">
+                                Tư vấn mua đất & nhà máy
+                                Thiết kế, thi công, giám sát
+                                Tư vấn thi công an toàn
+
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="blog-item bg-light rounded p-4" style="background-image: url(img/bg.png);">
+                        <div class="mb-4">
+                            <h5 class="text-primary mb-2" style="color:#0f005f!important">
+                                In 3D
+                            </h5>
+                        </div>
+                        <div class="project-img">
+
+                            <img src="~/Content/HomePage/image/IMG_7588.jpg" class="img-fluid w-100 rounded" alt="Image">
+
+                        </div>
+                        <div class="my-4">
+                            <a href="~/Home/Print3D" class="h6">
+                                Tối đa hóa hiệu quả sản xuất và thân thiện với môi trường bằng máy in 3D hỗ trợ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+}
+
+
+
+<div class="container-fluid blog pb-5 wow fadeInUp">
+    <div class="container pb-5">
+        <img style="width:100%;height:auto" src="~/Content/img/digital-vision22.jpg" />
+    </div>
+</div>
+
+
+@if ((string)@HttpContext.Current.Session["lang"] == "en")
+{
+    <div class="container-fluid blog pb-5">
+        <div class="container pb-5">
+
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                <h4 class="text-primary c-title " style="color: #0f005f!important;margin:auto">Our Images</h4>
+                <h3 class="display-4" style="color: #0f005f !important;font-size:35px!important; font-weight: 35 !important;margin-top:10px">Explore images of our company - Seoheung company</h3>
+            </div>
+
+            <div class="row align-items-center product-slider product-slider-4">
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7523.JPG" alt="Product Image">
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7525.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7530.JPG" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7540.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7559.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+                            <div class="ratting">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+}
+else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+{
+    <div class="container-fluid blog pb-5">
+        <div class="container pb-5">
+
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                <h4 class="text-primary c-title " style="color: #0f005f!important;margin:auto">우리의 이미지</h4>
+                <h3 class="display-4" style="color: #0f005f !important;font-size:35px!important; font-weight: 35 !important;margin-top:10px">우리 회사 이미지 살펴보기 - 서흥기업</h3>
+            </div>
+
+            <div class="row align-items-center product-slider product-slider-4">
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7523.JPG" alt="Product Image">
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">서흥이미지</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7525.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">서흥이미지</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7530.JPG" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">서흥이미지</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7540.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">서흥이미지</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7559.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">서흥이미지</a></div>
+                            <div class="ratting">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+}
+else
+{
+    <div class="container-fluid blog pb-5">
+        <div class="container pb-5">
+
+            <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+                <h4 class="text-primary c-title " style="color: #0f005f!important;margin:auto">Hình ảnh công ty</h4>
+                <h3 class="display-4" style="color: #0f005f !important;font-size:35px!important; font-weight: 35 !important;margin-top:10px">Khám phá hình ảnh công ty chúng tôi - Công ty Seoheung</h3>
+            </div>
+
+            <div class="row align-items-center product-slider product-slider-4">
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7523.JPG" alt="Product Image">
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7525.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7530.JPG" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7540.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a>
+                                <img src="~/Content/HomePage/image/IMG_7559.jpg" alt="Product Image">
+
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+                            <div class="ratting">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+}
+
+
+
+
+
+<div class="container-fluid blog pb-5">
+    <div class="container pb-5">
+
+        @Html.Partial("_Partners")
+    </div>
+</div>
+<a style="background-color: #0f005f !important;" " href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+
+<!--<div class="container-fluid blog pb-5">
+    <div class="container pb-5">
+        <div class="text-center mx-auto pb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h4 class="text-primary" style="color: #0f005f!important">Our Images</h4>
+            <h3 class="display-4" style="color: #0f005f !important;font-size:35px!important; font-weight: 35 !important">Explore images of our company - Seoheung company</h3>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="blog-item bg-light rounded p-4" style="background-image: url(~/Content/SubPages/img/bg.png);">
+                    <div class="mb-4">
+                        <h5 class="text-primary mb-2" style="color:#0f005f!important">3D Print</h5>
+                        <div class="d-flex justify-content-between">
+                            <p class="mb-0"><span class="text-dark fw-bold">On</span> Mar 14, 2024</p>
+                            <p class="mb-0"><span class="text-dark fw-bold">By</span> Seoheung </p>
+                        </div>
+                    </div>
+                    <div class="project-img">
+                        <img src="~/Content/HomePage/image/IMG_7588.jpg" class="img-fluid w-100 rounded" alt="Image">
+@*<div class="blog-plus-icon">
+        <a href="~/Content/SubPages/img/blog-1.jpg" data-lightbox="blog-1" class="btn btn-primary btn-md-square rounded-pill"><i class="fas fa-plus fa-1x"></i></a>
+    </div>*@
+<!--</div>
+<div class="my-4">
+    <a href="#" class="h6">Company Launched 3D For Business</a>
+</div>-->
+@*<a class="btn btn-primary rounded-pill py-2 px-4" href="#">Explore More</a>*@
+<!--</div>
+</div>
+<div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+    <div class="blog-item bg-light rounded p-4" style="background-image: url(img/bg.png);">
+        <div class="mb-4">
+            <h5 class="text-primary mb-2" style="color:#0f005f!important">Warehouse</h5>
+            <div class="d-flex justify-content-between">
+                <p class="mb-0"><span class="text-dark fw-bold">On</span> Mar 14, 2024</p>
+                <p class="mb-0"><span class="text-dark fw-bold">By</span> Seoheung </p>
+            </div>
+        </div>
+        <div class="project-img">
+            <img src="~/Content/HomePage/image/IMG_7559.jpg" class="img-fluid w-100 rounded" alt="Image">-->
+@*<div class="blog-plus-icon">
+        <a href="~/Content/SubPages/img/blog-2.jpg" data-lightbox="blog-2" class="btn btn-primary btn-md-square rounded-pill"><i class="fas fa-plus fa-1x"></i></a>
+    </div>*@
+<!--</div>
+<div class="my-4">
+    <a href="#" class="h6">
+        Company Launched Company Warehouse
+
+    </a>
+</div>-->
+@*<a class="btn btn-primary rounded-pill py-2 px-4" href="#">Explore More</a>*@
+<!--</div>
+</div>
+<div class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp" data-wow-delay="0.3s">
+    <div class="blog-item bg-light rounded p-4" style="background-image: url(img/bg.png);">
+        <div class="mb-4">
+            <h5 class="text-primary mb-2" style="color:#0f005f!important">Construction</h5>
+            <div class="d-flex justify-content-between">
+                <p class="mb-0"><span class="text-dark fw-bold">On</span> Mar 14, 2024</p>
+                <p class="mb-0"><span class="text-dark fw-bold">By</span> Seoheung </p>
+            </div>
+        </div>
+        <div class="project-img">
+
+            <img src="~/Content/HomePage/image/slider23.jpg" class="img-fluid w-100 rounded" alt="Image">-->
+@*<div class="blog-plus-icon">
+        <a href="~/Content/SubPages/img/blog-2.jpg" data-lightbox="blog-2" class="btn btn-primary btn-md-square rounded-pill"><i class="fas fa-plus fa-1x"></i></a>
+    </div>*@
+<!--</div>
+<div class="my-4">
+    <a href="#" class="h6">Company Launched Construction Business</a>
+</div>-->
+@*<a class="btn btn-primary rounded-pill py-2 px-4" href="#">Explore More</a>*@
+<!--</div>
+            </div>
+
+        </div>
+
+    </div>
+</div>-->
+
+
+
+<script src="~/Content/SubPages/lib/wow/wow.min.js"></script>
+
+<script src="~/Content/SubPages/js/main.js"></script>
+
+<!-- Template Javascript -->
+@Html.Partial("_FooterJquery")
+<script>
+    function DivOpacity(pic) {
+        document.getElementById(pic).style.opacity = "0.5";
+
+    }
+    function DivOpacityNormal(pic) {
+        document.getElementById(pic).style.opacity = "1";
+
+    }
+</script>

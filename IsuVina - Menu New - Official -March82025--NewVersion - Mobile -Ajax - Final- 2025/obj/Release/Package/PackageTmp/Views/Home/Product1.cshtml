@@ -1,0 +1,178 @@
+﻿<!-- IsuVina Company -->
+<!-- Breadcrumb Start -->
+@using (Html.BeginForm("Product", "Home", FormMethod.Post))
+{
+    <div class="breadcrumb-wrap">
+        <div class="container">
+            <ul class="breadcrumb">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Products</a></li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <li class="breadcrumb-item"><a href="#">홈페이지</a></li>
+                    <li class="breadcrumb-item"><a href="#">제품</a></li>
+
+                }
+                else
+                {
+                    <li class="breadcrumb-item"><a href="#">Trang chủ</a></li>
+                    <li class="breadcrumb-item"><a href="#">Sản phẩm</a></li>
+
+                }
+            </ul>
+        </div>
+    </div>
+    <!-- Breadcrumb End -->
+    <!-- Product List Start -->
+    <div class="product-view">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-9">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="product-search">
+                                        <input type="email" value="Search" id="txtSearchProduct">
+                                        @*<button><i class="fa fa-search"></i></button>*@
+                                        @*<a style="display:inline-block" href="javascript:;" onclick="this.href='/Home/Product_detail/1?CategoryId=' + document.getElementById('txtSearch').value"><i class="fa fa-search"></i></a>*@
+                                        <button onclick="location.href='/Home/Search_Category/?Name=' + document.getElementById('txtSearchProduct').value" type="button">
+                                            <i class="fa fa-search"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="product-short">
+                                        <div class="dropdown">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown">Product short by</a>
+                                            <div class="dropdown-menu dropdown-menu-right">
+                                                <a href="~/Home/Newest/66" class="dropdown-item">Newest</a>
+                                                <a href="~/Home/Popular/80" class="dropdown-item">Popular</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @foreach (var p in Model)
+                        {
+                            <div class="col-lg-4">
+                                <div class="product-item">
+                                    <div class="product-image">
+                                        <a href="~/Home/Product_detail/@p.Id?CategoryId=@p.CategoryId">
+                                            <img src="~/Content/img/@p.Image" alt="Product Image">
+                                        </a>
+                                        <div class="product-action">
+                                            <a href="~/Home/CartList/@p.Id" href="#"><i class="fa fa-cart-plus"></i></a>
+                                            <a onclick="Feedback()" href="#"><i class="fa fa-heart"></i></a>
+                                            <a onclick="ShowImage('@p.Image')" href="#"><i class="fa fa-search"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="product-content">
+                                        <div class="title">
+                                            @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                                            {
+                                                <a href="#">@p.NameEn</a>
+
+                                            }
+                                            else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                                            {
+                                                <a href="#">@p.NameKorean</a>
+
+                                            }
+                                            else
+                                            {
+                                                <a href="#">@p.NameVn</a>
+
+                                            }
+                                        </div>
+                                        <div class="ratting">
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                            <i class="fa fa-star"></i>
+                                        </div>
+                                        <div class="price">$23 <span>$25</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="col-lg-12">
+                        <nav aria-label="Page navigation example">
+                            <ul class="pagination justify-content-center">
+                                <li class="page-item">
+                                    <a class="page-link" href="javascript:PagerClick(@IsuVina.Models.PageModel.CurrentPageIndex - 1);">Previous</a>
+                                </li>
+                                @for (int i = 1; i <= IsuVina.Models.PageModel.PageCount; i++)
+                                {
+                                    if (IsuVina.Models.PageModel.PageCount > 1)
+                                    {
+                                        if (i != IsuVina.Models.PageModel.CurrentPageIndex)
+                                        {
+                                            <li class="page-item" style=""><a class="page-link" href="javascript:PagerClick(@i);">@i</a></li>
+                                        }
+                                        else
+                                        {
+                                            <li class="page-item"><a class="page-link" style="color: white !important; background-color: #3F69AA !important" href="javascript:PagerClick(@i);">@i</a></li>
+                                        }
+                                    }
+                                }
+                                <li class="page-item">
+                                    <a class="page-link" href="javascript:PagerClick(@IsuVina.Models.PageModel.CurrentPageIndex + 1);">Next</a>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+                @Html.Partial("_Categories")
+            </div>
+        </div>
+    </div>
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+    @Html.Partial("_enlarge")
+    @Html.Partial("_feedback")
+
+    @*<ul class="pagination" style=" margin-left:130px;background-color:#e1f3b6">
+
+            @for (int i = 1; i <= IsuVina.Models.PageModel.PageCount; i++)
+            {
+                if (IsuVina.Models.PageModel.PageCount > 1)
+                {
+
+                    <li style="background-color: #e1f3b6">
+                        @if (i != IsuVina.Models.PageModel.CurrentPageIndex)
+                        {
+                            <a href="javascript:PagerClick(@i);">@i</a>
+                        }
+                        else
+                        {
+                            <span style="background-color: #e1f3b6">@i</span>
+                        }
+
+                    </li>
+                }
+            }
+        </ul>*@
+
+    <input type="hidden" id="hfCurrentPageIndex" name="currentPageIndex" />
+
+}
+<script type="text/javascript">
+    function PagerClick(index) {
+        document.getElementById("hfCurrentPageIndex").value = index;
+        document.forms[0].submit();
+    }
+</script>
+
+
+

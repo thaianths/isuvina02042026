@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Recruitment";
+    Layout = "~/Views/Shared/_Layout1.cshtml";
+}
+@Html.Partial("_HeaderFont")
+
+@if ((string)@HttpContext.Current.Session["lang"] == "en")
+{
+
+    @Html.Partial("_Recruitment_En")
+
+
+}
+else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+{
+    @Html.Partial("_Recruitment_Ko")
+
+
+}
+else
+{
+    @Html.Partial("_Recruitment_Vn")
+
+
+}
+@Html.Partial("_FooterJquery")
+
+
+
+
+

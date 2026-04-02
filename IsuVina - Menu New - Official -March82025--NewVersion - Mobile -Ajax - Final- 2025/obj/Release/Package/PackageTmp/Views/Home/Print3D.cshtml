@@ -1,0 +1,954 @@
+﻿
+@{
+    ViewBag.Title = "3D Print";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+<head>
+
+    <style>
+
+        .progressBar {
+            display: -ms-flexbox;
+            display: flex;
+            height: 0.2rem;
+            overflow: hidden;
+            font-size: .75rem;
+            background-color: #0f005f;
+            border-radius: .25rem;
+        }
+
+        .columnLeftMRO {
+            float: left;
+            width: 33.33%;
+            padding: 20px;
+            /* Should be removed. Only for demonstration */
+            background-color: transparent !important
+        }
+
+        /* Clear floats after the columns */
+        .rowLeftMRO:after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+    </style>
+
+    <title>Isuvina</title>
+
+</head>
+@Html.Partial("_HeaderFont")
+
+<body onload="move()">
+
+
+
+    <!-- Spinner Start -->
+    @*<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>*@
+    <!-- Spinner End -->
+    <!-- Expertise Start -->
+    <div class="breadcrumb-wrap" style="margin-top:120px;margin-bottom:20px">
+        <div class="container">
+            <ul class="breadcrumb">
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">MRO</a></li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">MRO</a></li>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                {
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">Isuvina</a></li>
+                    <li class="breadcrumb-item" style="color:#0f005f !important;"><a style="color:#0f005f !important;" href="#">MRO</a></li>
+
+                }
+            </ul>
+        </div>
+    </div>
+
+    <div class="container-xxl py-6 pb-5" id="skill">
+        <div class="container" style="margin-top:10px">
+            <div class="row g-5">
+
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s" style="background-image: url('../Content/HomePage/image/3dprint.png'); background-size: cover; height: 600px; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); border-radius: 10px !important; ">
+
+                    @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                    {
+                        <p id="adopted1" onmousemove="changeText('#adopted1')" style="color:white;font-size:20px;margin-top:40px;margin-left:14px">
+                            We actively adopted the sustainable and innovative technologies to participate in the global environmental protection movement.
+                            With 3D printing facilities using bioplastic for the zero solid waste mitted from the conventional manufacturing industry.
+                        </p>
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                    {
+                        <p id="adopted1" onmousemove="changeText('#adopted1')" style="color:white;font-size:20px;margin-top:40px;margin-left:14px">
+                            우리는 지속 가능하고 혁신적인 기술을 적극적으로 채택하여 글로벌 환경 보호 운동에 참여합니다.
+                            바이오플라스틱을 사용한 3D 프린팅 시설로 기존 제조 산업에서 발생하는 고형 폐기물을 제로로 줄였습니다.
+                        </p>
+
+                    }
+                    else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                    {
+
+                <p id="adopted1" onmousemove="changeText('#adopted1')" style="color:white;font-size:20px;margin-top:40px;margin-left:14px">
+                    Chúng tôi đã tích cực áp dụng các công nghệ bền vững và sáng tạo để tham gia vào phong trào bảo vệ môi trường toàn cầu.
+                    Với các cơ sở in 3D sử dụng nhựa sinh học để không phát sinh chất thải rắn từ ngành sản xuất thông thường.
+                </p>
+                    }
+
+
+
+
+
+                </div>
+
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <div id="progressBarDiv" onmousemove="changeText('#progressBarDiv')" class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+
+                        <h4 class="mb-4">
+                            3D Printers & Facilities
+                        </h4>
+
+                        <h5 class="mb-4">
+                            3D Printer Specifications
+                        </h5>
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>Supplier</h6>
+                                        @*<h6 class="font-weight-bold">95%</h6>*@
+                                    </div>
+                                    <div id="myProgress1" class="progressBar">
+                                        <div id="myBar1" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>Size</h6>
+                                        @*<h6 class="font-weight-bold">85%</h6>*@
+                                    </div>
+                                    <div id="myProgress2" class="progressBar">
+                                        <div id="myBar2" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>Speed</h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div id="myProgress3" class="progressBar">
+                                        <div id="myBar3" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>Filament</h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 wow fadeInUp">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            Sindoh 3D Wox 30X Printer
+                                        </h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            1,200 x 1,050 x 1,120 mm
+                                        </h6>
+                                        @*<h6 class="font-weight-bold">95%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            Maximum 300 mm/s
+                                        </h6>
+
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            PLA, TPU, ASA, ABS..
+
+
+                                        </h6>
+
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <p>
+                            Printer Status
+                        </p>
+
+
+
+                        <div class="rowLeftMRO">
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style=" border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px">
+                                    <p id="sets1" onmousemove="changeText('#sets1')">
+                                        72 sets
+                                        Seo Heung Vietnam
+
+                                    </p>
+                                </div>
+
+                            </div>
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style="border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px ">
+                                    <p id="sets2" onmousemove="changeText('#sets2')">
+                                        14 Sets
+                                        Seo Heung  Korea
+                                    </p>
+                                </div>
+
+                            </div>
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style="border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px ">
+                                    <p id="sets3" onmousemove="changeText('#sets3')">
+                                        24 Sets
+                                        Seo Heung
+                                        Indonesia
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <div id="progressBarDiv" onmousemove="changeText('#progressBarDiv')" class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+
+                        <h4 class="mb-4">
+                            3D 프린터 및 시설
+                        </h4>
+
+                        <h5 class="mb-4">
+                            3D 프린터 사양
+                        </h5>
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>공급업체</h6>
+                                        @*<h6 class="font-weight-bold">95%</h6>*@
+                                    </div>
+                                    <div id="myProgress1" class="progressBar">
+                                        <div id="myBar1" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>크기</h6>
+                                        @*<h6 class="font-weight-bold">85%</h6>*@
+                                    </div>
+                                    <div id="myProgress2" class="progressBar">
+                                        <div id="myBar2" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>속도</h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div id="myProgress3" class="progressBar">
+                                        <div id="myBar3" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>필라멘트</h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 wow fadeInUp">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            Sindoh 3D Wox 30X Printer
+                                        </h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            1,200 x 1,050 x 1,120 mm
+                                        </h6>
+                                        @*<h6 class="font-weight-bold">95%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            Maximum 300 mm/s
+                                        </h6>
+
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            PLA, TPU, ASA, ABS..
+
+
+                                        </h6>
+
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <p>
+                            프린터 상태
+                        </p>
+
+
+
+                        <div class="rowLeftMRO">
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style=" border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px">
+                                    <p id="sets1" onmousemove="changeText('#sets1')">
+                                        72 sets
+                                        Seo Heung Vietnam
+
+                                    </p>
+                                </div>
+
+                            </div>
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style="border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px ">
+                                    <p id="sets2" onmousemove="changeText('#sets2')">
+                                        14 Sets
+                                        Seo Heung  Korea
+                                    </p>
+                                </div>
+
+                            </div>
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style="border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px ">
+                                    <p id="sets3" onmousemove="changeText('#sets3')">
+                                        24 Sets
+                                        Seo Heung
+                                        Indonesia
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                {
+                    <div id="progressBarDiv" onmousemove="changeText('#progressBarDiv')" class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+
+                        <h4 class="mb-4">
+                            Máy in 3D & Cơ sở vật chất
+                        </h4>
+
+                        <h5 class="mb-4">
+                            Thông số kỹ thuật máy in 3D
+                        </h5>
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>Supplier</h6>
+                                        @*<h6 class="font-weight-bold">95%</h6>*@
+                                    </div>
+                                    <div id="myProgress1" class="progressBar">
+                                        <div id="myBar1" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>Size</h6>
+                                        @*<h6 class="font-weight-bold">85%</h6>*@
+                                    </div>
+                                    <div id="myProgress2" class="progressBar">
+                                        <div id="myBar2" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>Speed</h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div id="myProgress3" class="progressBar">
+                                        <div id="myBar3" class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold"><i class="fa fa-check-square-o" style="font-size:14px;margin-right:5px"></i>Filament</h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 wow fadeInUp">
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            Sindoh 3D Wox 30X Printer
+                                        </h6>
+                                        @*<h6 class="font-weight-bold">90%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            1,200 x 1,050 x 1,120 mm
+                                        </h6>
+                                        @*<h6 class="font-weight-bold">95%</h6>*@
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            Maximum 300 mm/s
+                                        </h6>
+
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+
+                                <div class="skill mb-4">
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="font-weight-bold">
+                                            PLA, TPU, ASA, ABS..
+
+
+                                        </h6>
+
+                                    </div>
+                                    <div class="progressBar">
+                                        <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <p>
+                            Printer Status
+                        </p>
+
+
+
+                        <div class="rowLeftMRO">
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style=" border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px">
+                                    <p id="sets1" onmousemove="changeText('#sets1')">
+                                        72 sets
+                                        Seo Heung Vietnam
+
+                                    </p>
+                                </div>
+
+                            </div>
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style="border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px ">
+                                    <p id="sets2" onmousemove="changeText('#sets2')">
+                                        14 Sets
+                                        Seo Heung  Korea
+                                    </p>
+                                </div>
+
+                            </div>
+                            <div class="columnLeftMRO wow fadeInRight" style="text-align:center">
+                                <div style="border: 1px solid black; padding: 5px; height: 100px; margin: 5px; background-color: transparent !important; border-radius: 10px ">
+                                    <p id="sets3" onmousemove="changeText('#sets3')">
+                                        24 Sets
+                                        Seo Heung
+                                        Indonesia
+                                    </p>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                }
+
+
+
+            </div>
+        </div>
+    </div>
+
+    @*<div id="newspic" class="newsletter" data-aos="fade-left" style="background-color: transparent; padding-bottom: 220px!important;">
+            <div class="container">
+
+                <img src="~/Content/img/pattern.jpg" />
+
+            </div>
+        </div>*@
+
+    <!-- Expertise End -->
+    <div class="container-fluid bg-light my-5 py-6" id="service" style="padding-top:30px">
+        <div class="container ">
+            <div class="row g-5 mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="col-lg-6 ">
+                    <h1 class="display-5 mb-0" style="font-size: 24px !important; padding: 10px !important;">
+                        <img id="img2" onmousemove="DivOpacity('img2')" onmouseout="DivOpacityNormal('img2')" style="width: 98%; height: auto; " src="~/Content/HomePage/image/3dprint1.png" />
+                        <img id="img3" onmousemove="DivOpacity('img3')" onmouseout="DivOpacityNormal('img3')" style="width: 100%!important; height: auto; margin-top: 10px; " src="~/Content/HomePage/image/3dprint2.png" />
+
+
+                    </h1>
+                </div>
+
+                @if ((string)@HttpContext.Current.Session["lang"] == "en")
+                {
+                    <div class="col-lg-6 text-lg-end">
+                        <h5>
+
+                            <b>3D Printer development for supplying JIG</b>
+                        </h5>
+                        <br />
+                        <br />
+                        <h6>
+                            <b>Quality Improvement</b>
+                        </h6>
+                        <br />
+                        <p id="design1" onmousemove="changeText('#design1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i>   Various types of JIG design can be implemented for quality improvement by making JIG through 3D printer.
+                            Able to design JIGS suitable for its purpose due to we can use various types of materials.
+                        </p>
+                        <br />
+                        <h6>
+
+                            <b> Competitive Delivery Time</b>
+                        </h6>
+                        <br />
+                        <p id="printer1" onmousemove="changeText('#printer1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i>  FDM 3D Printer with high speed and high quality developed exclusive in cooperation with Sindoh.
+                            Direct printing/ delivery, save time/cost for logistic by establishing a mass production facility in Vietnam.
+                        </p>
+                        <br />
+                        <br />
+                        <h6>
+
+                            <b> Eco-Friendly Material</b>
+                        </h6>
+                        <br />
+                        <p id="printing1" onmousemove="changeText('#printing1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i> PLA (Poly Lactic Acid) used in printing JIG is an eco-friendly biodegradable material such as corn & cassavas.
+                            Able to be general waste, then if necessary, can be recycled through plastic recycling companies.
+                        </p>
+                        <br />
+
+                        <h6>
+
+                            <b> Price Competitiveness</b>
+
+                        </h6>
+                        <br />
+
+
+                        <br />
+                        <p id="customers1" onmousemove="changeText('#customers1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i>  Producing 3D printing JIG with FDM (Fused Depostion Modeling) method which is widely used.
+                            Providing 10-20% cost saving to customers by achieving lower manufacturing cost than conventional.
+                        </p>
+                        <br />
+
+
+                    </div>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "ko")
+
+                {
+                    <div class="col-lg-6 text-lg-end">
+                        <h5>
+
+                            <b>JIG 공급을 위한 3D 프린터 개발</b>
+                        </h5>
+                        <br />
+                        <br />
+                        <h6>
+                            <b>품질 개선</b>
+                        </h6>
+                        <br />
+                        <p id="design1" onmousemove="changeText('#design1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i>  3D 프린터를 통해 JIG를 제작하여 품질 향상을 위해 다양한 유형의 JIG 설계를 구현할 수 있습니다.
+                            다양한 유형의 재료를 사용할 수 있으므로 목적에 적합한 JIG를 설계할 수 있습니다
+                        </p>
+                        <br />
+                        <h6>
+
+                            <b> 경쟁력 있는 배송 시간</b>
+                        </h6>
+                        <br />
+                        <p id="printer1" onmousemove="changeText('#printer1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i>  Sindoh와 협력하여 독점적으로 개발한 고속, 고품질의 FDM 3D 프린터.
+                            직접 인쇄/배송, 베트남에 대량 생산 시설을 설립하여 물류에 드는 시간/비용을 절감합니다.
+                        </p>
+                        <br />
+                        <br />
+                        <h6>
+
+                            <b> 친환경 소재</b>
+                        </h6>
+                        <br />
+                        <p id="printing1" onmousemove="changeText('#printing1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i> JIG 인쇄에 사용되는 PLA(폴리락틱산)는 옥수수 및 카사바와 같은 친환경 생분해성 소재입니다.
+                            일반 폐기물이 될 수 있으며, 필요한 경우 플라스틱 재활용 회사를 통해 재활용할 수 있습니다.
+                        </p>
+                        <br />
+
+                        <h6>
+
+                            <b> 가격 경쟁력</b>
+
+                        </h6>
+                        <br />
+
+
+                        <br />
+                        <p id="customers1" onmousemove="changeText('#customers1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i>  널리 사용되는 FDM(Fused Deposition Modeling) 방식으로 3D 프린팅 JIG를 제작합니다.
+                            기존 방식보다 제조 비용을 낮춰 고객에게 10~20%의 비용 절감을 제공합니다.
+                        </p>
+                        <br />
+
+
+                    </div>
+
+                }
+                else if ((string)@HttpContext.Current.Session["lang"] == "vn")
+                {
+                    <div class="col-lg-6 text-lg-end">
+                        <h5>
+
+                            <b>Phát triển máy in 3D để cung cấp JIG</b>
+                        </h5>
+                        <br />
+                        <br />
+                        <h6>
+                            <b>Cải thiện chất lượng</b>
+                        </h6>
+                        <br />
+                        <p id="design1" onmousemove="changeText('#design1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i> Nhiều loại thiết kế JIG có thể được triển khai để cải thiện chất lượng bằng cách tạo JIG thông qua máy in 3D.
+                            Có thể thiết kế JIG phù hợp với mục đích của nó vì chúng ta có thể sử dụng nhiều loại vật liệu khác nhau.
+                        </p>
+                        <br />
+                        <h6>
+
+                            <b> Competitive Delivery Time</b>
+                        </h6>
+                        <br />
+                        <p id="printer1" onmousemove="changeText('#printer1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i> Máy in 3D FDM tốc độ cao và chất lượng cao được phát triển độc quyền hợp tác với Sindoh.
+                            In trực tiếp/giao hàng, tiết kiệm thời gian/chi phí hậu cần bằng cách thành lập cơ sở sản xuất hàng loạt tại Việt Nam.
+                        </p>
+                        <br />
+                        <br />
+                        <h6>
+
+                            <b> Vật liệu thân thiện với môi trường</b>
+                        </h6>
+                        <br />
+                        <p id="printing1" onmousemove="changeText('#printing1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i> PLA (Poly Lactic Acid) dùng trong in JIG là vật liệu phân hủy sinh học thân thiện với môi trường như ngô và sắn.
+                            Có thể là rác thải thông thường, sau đó nếu cần thiết, có thể tái chế thông qua các công ty tái chế nhựa.
+                        </p>
+                        <br />
+
+                        <h6>
+
+                            <b> Giá cả cạnh tranh</b>
+
+                        </h6>
+                        <br />
+
+
+                        <br />
+                        <p id="customers1" onmousemove="changeText('#customers1')">
+                            <i class="fa fa-arrow-circle-o-right" style="font-size:14px;margin-right:5px"></i> Sản xuất JIG in 3D bằng phương pháp FDM (Fused Depostion Modeling) được sử dụng rộng rãi.
+                            Tiết kiệm chi phí cho khách hàng 10-20% bằng cách đạt được chi phí sản xuất thấp hơn so với thông thường.
+                        </p>
+                        <br />
+
+
+                    </div>
+
+                }
+
+
+
+            </div>
+
+        </div>
+    </div>
+
+    <!--<div class="container-fluid bg-light my-5 py-6" style="background-color: #0f005f !important;">
+        <div class="company-sec-2" >
+            <div class="career-txt crt-1 aos-init aos-animate" data-aos="fade-down" data-aos-duration="700">
+                <span class="t-1" style="width:100%">
+                    JIG Manufacturing Process with 3D Printing
+                </span>
+                <span  style="font-size:30px;color:white">
+                    (Note) Printing hours for 6040 Size (Different as per its shape & pattems)
+                </span>-->
+                @*<span class="t-3 new_t3">년</span>*@
+            <!--</div>
+            <div class="career-txt crt-2 aos-init aos-animate" data-aos="fade-down" data-aos-duration="900">
+                <span class="t-1">
+                    Deverse applying for manufacturing JIG 3D Printing
+                </span>
+                <span  style="font-size:30px;color:white">
+                    Saving Cost
+
+                    20%
+                </span>-->
+                @*<span class="t-3 new_t3">명</span>*@
+            <!--</div>
+
+
+            <div class="career-txt crt-3 aos-init aos-animate" data-aos="fade-down" data-aos-duration="1100">
+                <span class="t-1">
+                    Eco-friendly Business for Zero Wastes
+                </span>
+
+                <div class="t-5">
+                    <span style="font-size:30px;color:white">
+                        Eco-Friendly Raw Material
+                    </span>
+                    <span style="font-size:30px;color:white">
+                        Recycling (Goal)
+                    </span>
+
+                </div>
+            </div>
+
+        </div>
+    </div>-->
+
+    <div class="container-fluid blog pb-5">
+        <div class="container pb-5">
+
+
+            <div class="row align-items-center product-slider product-slider-4">
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/IMG_7523.JPG" alt="Product Image">
+                            </a>
+
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/IMG_7525.jpg" alt="Product Image">
+
+                            </a>
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/IMG_7530.JPG" alt="Product Image">
+
+                            </a>
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/IMG_7540.jpg" alt="Product Image">
+
+                            </a>
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="product-item">
+                        <div class="product-image">
+                            <a href="#">
+                                <img src="~/Content/HomePage/image/IMG_7523.jpg" alt="Product Image">
+
+                            </a>
+                        </div>
+                        <div class="product-content">
+                            <div class="title"><a href="#">Seoheung Images</a></div>
+                            <div class="ratting">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div class="container-fluid bg-light my-5 py-6" id="service" style="padding-top:40px;margin-top:-20px!important">
+        <div class="container">
+
+            @Html.Partial("_Partners")
+        </div>
+    </div>
+    @Html.Partial("_FooterJquery")
+
+    <a style="background-color: #0f005f !important;" href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+</body>
+<!-- Service Start -->
+<!-- Service End -->
+<!-- Projects Start -->
+<!-- JavaScript Libraries -->
+@*<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>*@
+
+@*<script src="lib/easing/easing.min.js"></script>*@
+<script src="~/Content/SubPages/lib/easing/easing.min.js"></script>
+@*<script src="lib/waypoints/waypoints.min.js"></script>*@
+<script src="~/Content/SubPages/lib/typed/typed.min.js"></script>
+<script src="~/Content/SubPages/lib/waypoints/waypoints.min.js"></script>
+@*<script src="lib/counterup/counterup.min.js"></script>*@
+<script src="~/Content/SubPages/lib/counterup/counterup.min.js"></script>
+@*<script src="lib/owlcarousel/owl.carousel.min.js"></script>*@
+<script src="~/Content/SubPages/lib/owlcarousel/owl.carousel.min.js"></script>
+@*<script src="lib/isotope/isotope.pkgd.min.js"></script>*@
+<script src="~/Content/SubPages/lib/isotope/isotope.pkgd.min.js"></script>
+@*<script src="lib/lightbox/js/lightbox.min.js"></script>*@
+<script src="~/Content/SubPages/lib/lightbox/js/lightbox.min.js"></script>
+<script src="~/Content/SubPages/lib/wow/wow.min.js"></script>
+@*<script src="~/Content/SubPages/lib/easing/easing.min.js"></script>
+    <script src="~/Content/SubPages/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/Content/SubPages/lib/counterup/counterup.min.js"></script>*@
+<script src="~/Content/SubPages/js/main.js"></script>
+<script src="~/Content/HomePage/javascript/AnimateText.js"></script>
+<!-- Template Javascript -->
+@*<script src="js/main.js"></script>*@
+<script>
+    function DivOpacity(pic) {
+        document.getElementById(pic).style.opacity = "0.5";
+
+    }
+    function DivOpacityNormal(pic) {
+        document.getElementById(pic).style.opacity = "1";
+
+    }
+</script>
+
+
+
+
+
+
+
+

@@ -1,0 +1,35 @@
+﻿
+<div class="modal" id="magnifyCategory">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title"></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Modal body -->
+            <div class="modal-body">
+                <img id="modalImageCategory" src="" width="100%">
+
+            </div>
+
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+    function ShowImageCategory(Image) {
+     
+        //$(".modal-body .modalImg").attr("src", "~/Content/img/product-6.png" );
+        //document.getElementById("modalImg").src = "~/Content/img/" + Image;
+        //alert("/Content/img/" + Image);
+        $("#modalImageCategory").attr('src', "/Content/img/" + Image)
+        $("#magnifyCategory").modal('show');
+    }
+</script>

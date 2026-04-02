@@ -1,0 +1,662 @@
+﻿@{
+
+    var categories = ViewBag.AllCategories as List<IsuVina.Models.Material_Group>;
+}
+<!DOCTYPE html>
+<html>
+<head>
+
+    @*<meta name="viewport" content="width=device-width, initial-scale=1">*@
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        /*body {
+          font-family: Arial;
+          font-size: 17px;
+          padding: 8px;
+        }*/
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .row {
+            display: -ms-flexbox; /* IE10 */
+            display: flex;
+            -ms-flex-wrap: wrap; /* IE10 */
+            flex-wrap: wrap;
+            margin: 0 -16px;
+        }
+
+        .col-25 {
+            -ms-flex: 25%; /* IE10 */
+            flex: 25%;
+        }
+
+        .col-50 {
+            -ms-flex: 50%; /* IE10 */
+            flex: 50%;
+        }
+
+        .col-75 {
+            -ms-flex: 75%; /* IE10 */
+            flex: 75%;
+        }
+
+        .col-25,
+        .col-50,
+        .col-75 {
+            padding: 0 16px;
+        }
+
+        .container {
+            background-color: #f2f2f2;
+            padding: 5px 20px 15px 20px;
+            border: 1px solid lightgrey;
+            border-radius: 3px;
+        }
+
+        input[type=text] {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        label {
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .icon-container {
+            margin-bottom: 20px;
+            padding: 7px 0;
+            font-size: 24px;
+        }
+
+        .btn {
+            background-color: #04AA6D;
+            color: white;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            width: 100%;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        input[type=select], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            margin-top: 6px;
+            margin-bottom: 16px;
+            resize: vertical;
+        }
+
+
+        .btn:hover {
+            background-color: #45a049;
+        }
+
+        a {
+            color: #2196F3;
+        }
+
+        hr {
+            border: 1px solid lightgrey;
+        }
+
+        span.price {
+            float: right;
+            color: grey;
+        }
+
+
+        #enLang:focus {
+            color: darkblue;
+        }
+
+        #koLang:focus {
+            color: darkblue;
+        }
+
+        #vnLang:focus {
+            color: darkblue;
+        }
+
+
+
+
+
+        /* Style the tab */
+        .tab {
+            overflow: hidden;
+            border: 1px solid #ccc;
+            background-color: #f1f1f1;
+        }
+
+            /* Style the buttons inside the tab */
+            .tab button {
+                background-color: inherit;
+                float: left;
+                border: none;
+                outline: none;
+                cursor: pointer;
+                padding: 14px 16px;
+                transition: 0.3s;
+                font-size: 17px;
+            }
+
+                /* Change background color of buttons on hover */
+                .tab button:hover {
+                    background-color: #ddd;
+                }
+
+                /* Create an active/current tablink class */
+                .tab button.active {
+                    background-color: #ccc;
+                }
+
+
+        .tabcontent {
+            display: none;
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-top: none;
+        }
+
+        .category-item {
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border-radius: 6px;
+        }
+
+            .category-item:hover {
+                background-color: #1a1a80;
+                transform: translateX(5px);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            }
+
+
+        /* Responsive layout - when the screen is less than 800px wide, make the two columns stack on top of each other instead of next to each other (also change the direction - make the "cart" column go on top) */
+        @@media (max-width: 800px) {
+            .row {
+                flex-direction: column-reverse;
+            }
+
+            .col-25 {
+                margin-bottom: 20px;
+            }
+        }
+        /*.dropbtn {
+                    background-color: #4CAF50;
+
+                    padding: 16px;
+                    font-size: 16px;
+                    border: none;
+                    cursor: pointer;
+                }*/
+
+        /* The container <div> - needed to position the dropdown content */
+        /*.dropdown {
+                    position: relative;
+                    display: inline-block;
+                }*/
+
+        /* Dropdown Content (Hidden by Default) */
+        /*.dropdown-content {
+                    display: none;
+                    position: absolute;
+                    background-color: #f9f9f9;
+                    min-width: 160px;
+                    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+                    z-index: 1;
+                }*/
+
+        /* Links inside the dropdown */
+        /*.dropdown-content a {
+                        color: black;
+                        padding: 12px 16px;
+                        text-decoration: none;
+                        display: block;
+                    }*/
+
+        /* Change color of dropdown links on hover */
+        /* .dropdown-content a:hover {
+                            background-color: #f1f1f1
+                        }*/
+
+        /* Show the dropdown menu on hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Change the background color of the dropdown button when the dropdown content is shown */
+        .dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+        }
+
+
+        summary:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+            transform: translateY(-1px);
+            transition: all 0.2s ease;
+        }
+    </style>
+
+    </style>
+    <!-- Thêm thư viện AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container-fluid about bg-light py-5" style="margin-top:120px;margin-bottom:40px">
+
+
+        @*<div class="container py-5" style="position: relative">*@
+        <div class="container py-5" style="position: relative; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); border-radius: 12px; background: white;">
+
+
+            <div style="position:absolute;left:20px;top:20px">
+                <a href="~/MaterialGroup/Index" style="font-size: 20px; color: darkblue "><i class="fa fa-folder-open"></i> Main categories</a> | <a href="~/MenuCategories/Index" style="font-size: 20px; color: red "><i class="fa fa-folder"></i> Sub categories</a>
+            </div>
+
+            @if (ViewBag.Error == "T")
+            {
+                <div style="position:absolute;left:500px;top:20px">
+                    <span style="color:darkblue"><b>Upload!</b> </span><span style="color:red"><b>Success!</b> </span>
+                </div>
+            }
+
+            <div style="position:absolute;right:20px;top:20px">
+                <span>
+                    <span style="margin-right: 10px; color: #0f005f;">
+                        👤 Admin
+                    </span>
+                </span> | <a href="~/Home/Login" style="font-size: 20px; color: #0f005f "><i class="fa fa-right-from-bracket"></i>🚪 Logout</a>
+            </div>
+            <form action="/Categories/FileUpload" method="post" enctype="multipart/form-data" style="padding-top:20px">
+
+                <div class="row" style="padding-left:15px">
+                    <div class="col-50" data-aos="flip-left" style="background-color: white; padding-left: 20px !important; padding-top: 20px">
+                        <img id="imagenFondo" src="" alt="No Image" style="height: auto; width: 100%; ">
+
+                    </div>
+
+                    <div class="col-50" data-aos="flip-left">
+
+                        <div class="dropdown" style="width:100%!important;margin-bottom:10px">
+
+
+
+
+                            @*<a style="width: 100% !important; margin-top: 20px" href="~/Categories/Index/1">Factory Supplies</a>
+                                    <a href="~/Categories/Index/2">Office Supplies equipment</a>
+                                    <a href="~/Categories/Index/3">Service</a>
+
+                                    <a href="~/Categories/Index/4">Packaging</a>
+                                    <a href="~/Categories/Index/5">Medical</a>
+                                    <a href="~/Categories/Index/6">Promotion</a>
+
+                                    <a href="~/Categories/Index/7">Raw Material</a>
+                                    <a style="margin-bottom:20px" href="~/Categories/Index/8">Spare Part</a>
+                                </div>*@
+
+
+                            <details style="margin-bottom: 15px;">
+                                <summary style="
+    background-color: #0f005f;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+">
+                                    <i class="fa fa-cogs"></i>
+                                    <span style="margin-left: 10px">@ViewBag.MaterialGroupName</span>
+                                </summary>
+
+
+                                <div style="background-color: #0f005f; padding: 8px; border-radius: 4px; margin-top: 4px;">
+
+                                    @foreach (var cat in categories)
+                                    {
+                                        var icon = "fa-cube"; // icon mặc định
+                                        switch (cat.MaterialGroupNameNameEn?.ToLower())
+                                        {
+                                            case string s when s.Contains("factory"):
+                                                icon = "fa-industry";
+                                                break;
+                                            case string s when s.Contains("office"):
+                                                icon = "fa-briefcase";
+                                                break;
+                                            case string s when s.Contains("service"):
+                                                icon = "fa-wrench";
+                                                break;
+                                            case string s when s.Contains("packaging"):
+                                                icon = "fa-bullhorn";
+                                                break;
+                                            case string s when s.Contains("medical"):
+                                                icon = "fa-medkit";
+                                                break;
+                                            case string s when s.Contains("promotion"):
+                                                icon = "fa-bullhorn";
+                                                break;
+                                            case string s when s.Contains("raw"):
+                                                icon = "fa-cubes";
+                                                break;
+                                            case string s when s.Contains("spare"):
+                                                icon = "fa-cogs";
+                                                break;
+
+                                            case string s when s.Contains("packaging"):
+                                                icon = "fa-cogs";
+                                                break;
+                                        }
+
+                                        <a class="category-item" href="~/Categories/Index/@cat.id"
+                                           style="display: flex; align-items: center; color: white; padding: 6px 10px; text-decoration: none; border-bottom: 1px solid #333;">
+                                            <i class="fa @icon" style="margin-right: 10px;"></i>
+                                            @cat.MaterialGroupNameNameEn
+                                        </a>
+                                    }
+
+
+
+
+
+                                </div>
+                            </details>
+
+
+
+
+
+                            <label for="">🌐 Sourcing Group</label>
+                            @*@Html.DropDownList("SourcingGroup", (IEnumerable<SelectListItem>)ViewBag.Accounts, null, new { @class = "form-control" })*@
+                            @if (ViewBag.Accounts != null)
+                            {
+
+                                @*@Html.DropDownList("Id", (IEnumerable<SelectListItem>)ViewBag.Accounts, "")*@
+
+                                <select name="Id" id="Id" class="form-control">
+                                    <option value=""></option>
+                                    @foreach (var item in (IEnumerable<SelectListItem>)ViewBag.Accounts)
+                                    {
+                                        <option value="@item.Value" @(item.Selected ? "selected" : "")>
+                                            🖥️ @item.Text
+                                        </option>
+                                    }
+                                </select>
+
+
+
+
+
+                            }
+
+                            <div class="tab">
+                                <button type="button" id="enLang" class="tablinks" onclick="openLanguage(event, 'English')"><i class="fa fa-language" aria-hidden="true"><span style="margin-left:10px">English</span></i></button>
+                                <button id="koLang" type="button" class="tablinks" onclick="openLanguage(event, 'Korean')">
+                                    <i class="fa fa-cube" aria-hidden="true">
+                                        <span style="margin-left:8px">Korean</span>
+                                    </i>
+                                </button>
+                                <button id="vnLang" type="button" class="tablinks" onclick="openLanguage(event, 'Vietnamese')">
+                                    <i class="fa fa-edit" aria-hidden="true" style="margin-left:-10px">
+                                        <span style="margin-left:6px">Vietnamese</span>
+                                    </i>
+                                </button>
+                            </div>
+
+
+
+
+
+
+
+                            @*<div id="English" class="tabcontent">
+
+                                    <label for="cname">Name </label>
+                                    <input type="text" id="name" name="name" placeholder="Name">
+                                    <label for="ccnum">Branch</label>
+                                    <input type="text" id="branch" name="branch" placeholder="Branch">
+                                    <label for="expmonth">SPEC</label>
+                                    <input type="text" id="spec" name="spec" placeholder="SPEC">
+
+                                    <label for="cname">Model</label>
+                                    <input type="text" id="cmodel" name="cmodel" placeholder="Model">
+                                    <label for="ccnum">Origin</label>
+                                    <input type="text" id="origin" name="origin" placeholder="Origin">
+                                    <label for="expmonth">Package</label>
+                                    <input type="text" id="package" name="package" placeholder="Package">
+
+                                    <label for="expmonth">Note</label>
+                                    <textarea id="noteEn" name="noteEn" rows="4" cols="50">This product is provided by MRO which belongs to IsuVina company .If you have some thing to give comment, please send email to the company</textarea>
+
+
+
+                                    <br>
+                                </div>*@
+
+                            <div id="English" class="tabcontent">
+
+                                <label for="name">🧾 Name</label>
+                                <input type="text" id="name" name="name" placeholder="Name">
+
+                                <label for="branch">🌿 Branch</label>
+                                <input type="text" id="branch" name="branch" placeholder="Branch">
+
+                                <label for="spec">📄 SPEC</label>
+                                <input type="text" id="spec" name="spec" placeholder="SPEC">
+
+                                <label for="cmodel">🛠️ Model</label>
+                                <input type="text" id="cmodel" name="cmodel" placeholder="Model">
+
+                                <label for="origin">🌍 Origin</label>
+                                <input type="text" id="origin" name="origin" placeholder="Origin">
+
+                                <label for="package">📦 Package</label>
+                                <input type="text" id="package" name="package" placeholder="Package">
+
+                                <label for="noteEn">📝 Note</label>
+                                <textarea id="noteEn" name="noteEn" rows="4" cols="50">
+This product is provided by MRO which belongs to IsuVina company. If you have something to give comment, please send email to the company.
+    </textarea>
+
+                                <br>
+
+                            </div>
+
+
+
+
+
+                            @*<div id="Korean" class="tabcontent">
+                                    <label for="Kocname">Name </label>
+                                    <input type="text" id="Koname" name="Koname" placeholder="Name">
+                                    <label for="ccnum">Branch</label>
+                                    <input type="text" id="Kobranch" name="Kobranch" placeholder="Branch">
+                                    <label for="expmonth">SPEC</label>
+                                    <input type="text" id="Kospec" name="Kospec" placeholder="SPEC">
+
+                                    <label for="cname">Model</label>
+                                    <input type="text" id="Kocmodel" name="Kocmodel" placeholder="Model">
+                                    <label for="ccnum">Origin</label>
+                                    <input type="text" id="Koorigin" name="Koorigin" placeholder="Origin">
+                                    <label for="expmonth">Package</label>
+                                    <input type="text" id="Kopackage" name="Kopackage" placeholder="Package">
+                                    <label for="expmonth">Note</label>
+                                    <textarea id="noteKo" name="noteKo" rows="4" cols="50">This product is provided by MRO which belongs to IsuVina company .If you have some thing to give comment, please send email to the company</textarea>
+
+
+                                </div>*@
+
+                            <div id="Korean" class="tabcontent">
+
+                                <label for="Koname">🔖 Name</label>
+                                <input type="text" id="Koname" name="Koname" placeholder="Name">
+
+                                <label for="Kobranch">🏢 Branch</label>
+                                <input type="text" id="Kobranch" name="Kobranch" placeholder="Branch">
+
+                                <label for="Kospec">📘 SPEC</label>
+                                <input type="text" id="Kospec" name="Kospec" placeholder="SPEC">
+
+                                <label for="Kocmodel">⚙️ Model</label>
+                                <input type="text" id="Kocmodel" name="Kocmodel" placeholder="Model">
+
+                                <label for="Koorigin">🗺️ Origin</label>
+                                <input type="text" id="Koorigin" name="Koorigin" placeholder="Origin">
+
+                                <label for="Kopackage">🎁 Package</label>
+                                <input type="text" id="Kopackage" name="Kopackage" placeholder="Package">
+
+                                <label for="noteKo">🗒️ Note</label>
+                                <textarea id="noteKo" name="noteKo" rows="4" cols="50">
+This product is provided by MRO which belongs to IsuVina company. If you have something to give comment, please send email to the company.
+    </textarea>
+
+                            </div>
+
+
+
+
+                            @*<div id="Vietnamese" class="tabcontent">
+
+                                    <label for="Vncname">Name </label>
+                                    <input type="text" id="Vnname" name="Vnname" placeholder="Name">
+                                    <label for="ccnum">Branch</label>
+                                    <input type="text" id="Vnbranch" name="Vnbranch" placeholder="Branch">
+                                    <label for="expmonth">SPEC</label>
+                                    <input type="text" id="Vnspec" name="Vnspec" placeholder="SPEC">
+
+                                    <label for="cname">Model</label>
+                                    <input type="text" id="Vncmodel" name="Vncmodel" placeholder="Model">
+                                    <label for="ccnum">Origin</label>
+                                    <input type="text" id="Vnorigin" name="Vnorigin" placeholder="Origin">
+                                    <label for="expmonth">Package</label>
+                                    <input type="text" id="Vnpackage" name="Vnpackage" placeholder="Package">
+                                    <label for="expmonth">Note</label>
+                                    <textarea id="noteVn" name="noteVn" rows="4" cols="50">This product is provided by MRO which belongs to IsuVina company .If you have some thing to give comment, please send email to the company</textarea>
+
+
+                                </div>*@
+
+
+                            <div id="Vietnamese" class="tabcontent">
+
+                                <label for="Vnname">📛 Tên (Name)</label>
+                                <input type="text" id="Vnname" name="Vnname" placeholder="Name">
+
+                                <label for="Vnbranch">🏬 Chi nhánh (Branch)</label>
+                                <input type="text" id="Vnbranch" name="Vnbranch" placeholder="Branch">
+
+                                <label for="Vnspec">📑 Thông số (SPEC)</label>
+                                <input type="text" id="Vnspec" name="Vnspec" placeholder="SPEC">
+
+                                <label for="Vncmodel">🔧 Mô hình (Model)</label>
+                                <input type="text" id="Vncmodel" name="Vncmodel" placeholder="Model">
+
+                                <label for="Vnorigin">🇻🇳 Xuất xứ (Origin)</label>
+                                <input type="text" id="Vnorigin" name="Vnorigin" placeholder="Origin">
+
+                                <label for="Vnpackage">🧳 Đóng gói (Package)</label>
+                                <input type="text" id="Vnpackage" name="Vnpackage" placeholder="Package">
+
+                                <label for="noteVn">🖋️ Ghi chú (Note)</label>
+                                <textarea id="noteVn" name="noteVn" rows="4" cols="50">
+This product is provided by MRO which belongs to IsuVina company. If you have something to give comment, please send email to the company.
+    </textarea>
+
+                            </div>
+
+                            <input type="file" name="file" id="file" onChange="preview_2(this);"><br>
+
+                            <button type="submit" class="btn" style="
+    background-color: #0f005f !important;
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-size: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+">
+                                💾 Save
+                            </button>
+
+
+
+                            <script>
+                                function closeDropdown() {
+                                    const menu = document.getElementById("dropdownMenu");
+                                    menu.style.display = "none";
+                                }
+                                function openLanguage(evt, cityName) {
+                                    var i, tabcontent, tablinks;
+                                    tabcontent = document.getElementsByClassName("tabcontent");
+                                    for (i = 0; i < tabcontent.length; i++) {
+                                        tabcontent[i].style.display = "none";
+                                    }
+                                    tablinks = document.getElementsByClassName("tablinks");
+                                    for (i = 0; i < tablinks.length; i++) {
+                                        tablinks[i].className = tablinks[i].className.replace(" active", "");
+                                    }
+                                    document.getElementById(cityName).style.display = "block";
+                                    evt.currentTarget.className += " active";
+                                }
+                            </script>
+
+                        </div>
+
+                    </div>
+                    <label>
+                        @*<a href="">Browse </a>*@
+                        @*<input type="checkbox" checked="checked" name="sameadr"> Upload material group content to website*@
+                    </label>
+                    @*<input type="submit" value="Continue to checkout" class="btn">*@
+                    <input type="hidden" value="@ViewBag.Material" id="Material" name="Material" />
+
+
+            </form>
+
+        </div>
+
+
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+        <script>
+            var outImage = "imagenFondo";
+            function preview_2(obj) {
+                if (FileReader) {
+                    var reader = new FileReader();
+                    reader.readAsDataURL(obj.files[0]);
+                    reader.onload = function (e) {
+                        var image = new Image();
+                        image.src = e.target.result;
+                        image.onload = function () {
+                            document.getElementById(outImage).src = image.src;
+                        };
+                    }
+                }
+                else {
+                    // Not supported
+                }
+            }
+
+        </script>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+
+</body>
+</html>
